@@ -115,7 +115,10 @@
 
   document.addEventListener("DOMContentLoaded", async () => {
     const stage = document.getElementById("viz-stage");
-    if (!stage || !AGG.Visualiser) return;
+    if (!stage) return;
+    if (!window.AGG || !AGG.Visualiser) {
+      await new Promise((res) => window.addEventListener("agg-viz-ready", res, { once: true }));
+    }
     const params = new URLSearchParams(location.search);
     const act = params.get("act") || "play";
     const viz = AGG.Visualiser.mount(stage, { demo: true });

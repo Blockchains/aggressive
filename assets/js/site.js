@@ -382,6 +382,9 @@
   AGG.bindDashboard = function () {
     const root = document.getElementById("dashboard");
     if (!root) return;
+    if (document.getElementById("viz-stage") && !AGG.Visualiser) {
+      window.addEventListener("agg-viz-ready", () => {}, { once: true });
+    }
     const preview = AGG.session.isPreview();
     const session = AGG.session.peek();
     const banner = document.getElementById("dash-banner");
@@ -585,7 +588,8 @@
   
   AGG.bindHomePreview = function () {
     const stage = document.getElementById("home-viz");
-    if (!stage || !AGG.Visualiser) return;
+    if (!stage) return;
+    if (!AGG.Visualiser) { window.addEventListener("agg-viz-ready", () => AGG.bindHomePreview(), { once: true }); return; }
     const viz = AGG.Visualiser.mount(stage, { preview: true });
     window.__aggHomeViz = viz;
     viz.setTarget("atlas-health.example");

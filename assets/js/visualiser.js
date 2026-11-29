@@ -1,46 +1,116 @@
-/* Aggressive.ai live scan visualiser. No secrets. Graceful 2D fallback. */
-(function (global) {
-  const AGG = (global.AGG = global.AGG || {});
-  const reduce = !!(global.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const mobile = Math.min(screen.width, document.documentElement.clientWidth || 800) < 720;
+/* Aggressive.ai cinematic WebGL visualiser. Three.js + bloom / grain / CA / vignette. */
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
 
-  function el(tag, attrs, kids) {
-    const n = document.createElement(tag);
-    Object.entries(attrs || {}).forEach(([k, v]) => {
-      if (k === "class") n.className = v;
-      else if (k === "text") n.textContent = v;
-      else if (v != null) n.setAttribute(k, v);
-    });
-    (kids || []).forEach((c) => n.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
-    return n;
-  }
+const ACCENT = 0xfcee0a;
+const CYAN = 0x9af6ff;
+const CORAL = 0xff6b57;
+const BG = 0x05060a;
 
-  function Visualiser(stage, opts) {
+const FXShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    time: { value: 0 },
+    grain: { value: 0.07 },
+    scan: { value: 0.05 },
+    chroma: { value: 0.0016 },
+    vignette: { value: 0.5 },
+    alert: { value: 0 }
+  },
+  vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float time,grain,scan,chroma,vignette,alert;
+    varying vec2 vUv;
+    float rand(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+    void main(){
+      vec2 uv = vUv;
+      float ca = chroma * (1.0 + alert);
+      vec4 c = vec4(
+        texture2D(tDiffuse, uv + vec2(ca, 0.0)).r,
+        texture2D(tDiffuse, uv).g,
+        texture2D(tDiffuse, uv - vec2(ca, 0.0)).b,
+        1.0
+      );
+      c.rgb += (rand(uv * vec2(1.9, 2.4) + time) - 0.5) * grain;
+      c.rgb += sin((uv.y + time * 0.08) * 980.0) * scan;
+      float v = smoothstep(0.92, 0.18, length(uv - 0.5));
+      c.rgb *= mix(1.0 - vignette, 1.0, v);
+      c.rgb = mix(c.rgb, vec3(0.85, 0.08, 0.06) * (c.r + c.g), alert * 0.5);
+      gl_FragColor = c;
+    }`
+};
+
+function el(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (v != null) n.setAttribute(k, v);
+  });
+  (kids || []).forEach((c) => n.appendChild(typeof c === "string" ? document.createTextNode(c) : c));
+  return n;
+}
+
+function preferReduced() {
+  return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+class Visualiser {
+  constructor(stage, opts) {
     this.opts = opts || {};
     this.stage = stage;
     this.score = 0;
+    this.displayScore = 0;
     this.target = "target";
     this.tools = {};
     this.nodes = [];
-    this.running = false;
-    this._raf = 0;
-    this._t0 = performance.now();
+    this.edges = [];
     this._flares = [];
+    this._bursts = [];
+    this._shake = 0;
+    this._alert = 0;
     this._finished = false;
+    this._finale = 0;
+    this._t0 = performance.now();
+    this._scanStart = 0;
+    this.counts = { hosts: 0, ports: 0, findings: 0 };
+    this.displayCounts = { hosts: 0, ports: 0, findings: 0 };
+    this._termQueue = [];
+    this._termShown = "";
+    this._quality = 1;
+    this._slow = 0;
+    this._dragging = false;
+    this.reduce = preferReduced();
+    this.narrow = () => (this.stage.getBoundingClientRect().width || window.innerWidth) <= 480;
     this._build();
-    this._initGfx();
+    const ok = this._initGfx();
     this._loop = this._loop.bind(this);
-    this._raf = requestAnimationFrame(this._loop);
+    if (this.reduce) {
+      this.stage.classList.add("viz-reduced");
+      if (ok) this._renderFrame(0, this._t0);
+      this._showPoster();
+    } else {
+      this._raf = requestAnimationFrame(this._loop);
+    }
   }
 
-  Visualiser.prototype._build = function () {
+  _build() {
     const s = this.stage;
-    s.classList.add("viz-shell", "bracket");
+    s.classList.add("viz-shell");
     s.replaceChildren();
     const layout = el("div", { class: "viz-layout" });
-    this.canvasWrap = el("div", { class: "viz-stage", "aria-hidden": "true" });
+    this.canvasWrap = el("div", { class: "viz-stage" });
     this.canvas = el("canvas");
+    this.canvas.setAttribute("aria-hidden", "true");
     this.canvasWrap.appendChild(this.canvas);
+    this.labelLayer = el("div", { class: "viz-label-layer" });
+    this.canvasWrap.appendChild(this.labelLayer);
     this.finishEl = el("div", { class: "finish-flare" }, [
       el("div", {}, [
         el("p", { class: "eyebrow", text: "Scan complete" }),
@@ -48,22 +118,32 @@
       ])
     ]);
     this.canvasWrap.appendChild(this.finishEl);
+    if (this.opts.demo || this.opts.preview) {
+      this.canvasWrap.appendChild(el("p", { class: "viz-demo-chip", text: this.opts.preview ? "Preview · sample animation" : "Demo data only" }));
+    }
     layout.appendChild(this.canvasWrap);
 
     const hud = el("div", { class: "viz-hud" });
+    const top = el("div", { class: "viz-hud-top" });
+    this.dialWrap = el("div", { class: "risk-dial" });
+    this.dialWrap.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dial-track" cx="50" cy="50" r="40"/><circle class="dial-arc" cx="50" cy="50" r="40" pathLength="100"/></svg>';
     this.scoreEl = el("div", { class: "score-num", text: "00" });
     this.scoreLabel = el("div", { class: "score-label", text: "Risk" });
-    hud.appendChild(el("div", { class: "score-wrap" }, [
-      this.scoreEl,
-      el("div", {}, [
-        this.scoreLabel,
-        el("p", { class: "meta", text: "Live merge of every tool that applies" })
-      ])
-    ]));
-    this.toolName = el("p", { class: "kicker", text: "Idle" });
+    this.dialWrap.appendChild(this.scoreEl);
+    top.appendChild(this.dialWrap);
+    const meta = el("div", { class: "viz-meta" });
+    this.timerEl = el("div", { class: "viz-timer", text: "00:00" });
+    this.countersEl = el("div", { class: "viz-counters" });
+    this.countersEl.innerHTML = '<span data-k="hosts">0 hosts</span><span data-k="ports">0 ports</span><span data-k="findings">0 findings</span>';
+    this.toolName = el("p", { class: "kicker viz-phase", text: "Idle" });
+    meta.appendChild(this.timerEl);
+    meta.appendChild(this.countersEl);
+    meta.appendChild(this.toolName);
+    top.appendChild(meta);
+    hud.appendChild(top);
+
     this.ioIn = el("div", { class: "io-box" }, [el("p", { class: "kicker", text: "Input" }), el("p", { "data-io": "in", text: "—" })]);
     this.ioOut = el("div", { class: "io-box" }, [el("p", { class: "kicker", text: "Output" }), el("p", { "data-io": "out", text: "—" })]);
-    hud.appendChild(this.toolName);
     hud.appendChild(el("div", { class: "io-grid" }, [this.ioIn, this.ioOut]));
     this.lanesEl = el("div", { class: "lanes viz-lanes" });
     hud.appendChild(this.lanesEl);
@@ -73,286 +153,678 @@
     s.appendChild(layout);
     this._onResize = this._resize.bind(this);
     addEventListener("resize", this._onResize, { passive: true });
-  };
+    this._ro = new ResizeObserver(() => this._resize());
+    this._ro.observe(this.canvasWrap);
+  }
 
-  Visualiser.prototype._resize = function () {
-    const r = this.canvasWrap.getBoundingClientRect();
-    const dpr = mobile ? 1 : Math.min(1.5, devicePixelRatio || 1);
-    this.w = Math.max(1, r.width);
-    this.h = Math.max(1, r.height);
-    this.canvas.width = Math.floor(this.w * dpr);
-    this.canvas.height = Math.floor(this.h * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (this._threeRenderer) {
-      this._threeRenderer.setPixelRatio(dpr);
-      this._threeRenderer.setSize(this.w, this.h, false);
+  _showPoster() {
+    this.canvasWrap.classList.add("is-poster");
+    const poster = el("div", { class: "viz-poster" }, [
+      el("p", { class: "kicker", text: this.target }),
+      el("p", { class: "disclaimer", text: "Static preview. Motion is reduced by your system settings." })
+    ]);
+    this.canvasWrap.appendChild(poster);
+  }
+
+  _resize() {
+    const box = this.canvasWrap.getBoundingClientRect();
+    const side = Math.max(160, Math.min(box.width || 320, box.height || box.width || 320));
+    const cap = this._quality < 1 || box.width <= 480 ? 1 : Math.min(1.5, devicePixelRatio || 1);
+    this.w = Math.max(1, Math.floor(box.width || side));
+    this.h = Math.max(1, Math.floor(box.height || side));
+    this.dpr = cap;
+    if (this.renderer) {
+      this.renderer.setPixelRatio(this.dpr);
+      this.renderer.setSize(this.w, this.h, false);
+      if (this.composer) this.composer.setSize(this.w, this.h);
+      if (this.labelRenderer) this.labelRenderer.setSize(this.w, this.h);
+      this.camera.aspect = this.w / this.h;
+      this.camera.updateProjectionMatrix();
+      if (this.bloom) this.bloom.resolution.set(this.w, this.h);
     }
-  };
+  }
 
-  Visualiser.prototype._initGfx = function () {
-    this.ctx = this.canvas.getContext("2d");
-    this.use3d = false;
-    this._resize();
-    const THREE = global.THREE;
-    if (THREE && !mobile && !reduce) {
-      try {
-        const renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: !mobile, alpha: true, powerPreference: "high-performance" });
-        renderer.setClearColor(0x05060a, 1);
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(42, this.w / Math.max(1, this.h), 0.1, 80);
-        camera.position.set(0, 0.35, 6.2);
-        scene.add(new THREE.AmbientLight(0x9af6ff, 0.35));
-        const key = new THREE.PointLight(0xfcee0a, 1.4, 20);
-        key.position.set(3, 3, 4);
-        scene.add(key);
-        const globe = new THREE.Mesh(
-          new THREE.IcosahedronGeometry(1.15, 2),
-          new THREE.MeshBasicMaterial({ color: 0x9af6ff, wireframe: true, transparent: true, opacity: 0.55 })
+  _initGfx() {
+    try {
+      const renderer = new THREE.WebGLRenderer({
+        canvas: this.canvas,
+        antialias: this._quality >= 1 && this.canvasWrap.clientWidth > 480,
+        alpha: false,
+        powerPreference: "high-performance"
+      });
+      renderer.setClearColor(BG, 1);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(BG, 0.045);
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
+      camera.position.set(0, 1.15, 7.2);
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.minDistance = 3.6;
+      controls.maxDistance = 14;
+      controls.autoRotate = !this.reduce;
+      controls.autoRotateSpeed = 0.45;
+      controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+      controls.addEventListener("start", () => { this._dragging = true; });
+      controls.addEventListener("end", () => { this._dragging = false; });
+
+      scene.add(new THREE.AmbientLight(CYAN, 0.22));
+      const key = new THREE.PointLight(ACCENT, 2.2, 24);
+      key.position.set(2.2, 2.4, 3.2);
+      scene.add(key);
+      const fill = new THREE.PointLight(CYAN, 1.1, 20);
+      fill.position.set(-3, -1, 2);
+      scene.add(fill);
+      this._coreLight = key;
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      const core = new THREE.Mesh(
+        new THREE.SphereGeometry(0.28, 32, 32),
+        new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.95 })
+      );
+      const coreGlow = new THREE.Mesh(
+        new THREE.SphereGeometry(0.48, 24, 24),
+        new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      root.add(core, coreGlow);
+
+      const shield = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.35, 1),
+        new THREE.MeshBasicMaterial({ color: CYAN, wireframe: true, transparent: true, opacity: 0.55 })
+      );
+      const hex = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(1.52, 0),
+        new THREE.MeshBasicMaterial({ color: ACCENT, wireframe: true, transparent: true, opacity: 0.18 })
+      );
+      root.add(shield, hex);
+
+      const beamGeom = new THREE.CircleGeometry(6.5, 64, 0, Math.PI * 0.18);
+      const beamMat = new THREE.MeshBasicMaterial({
+        color: ACCENT, transparent: true, opacity: 0.14,
+        side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const beam = new THREE.Mesh(beamGeom, beamMat);
+      beam.rotation.x = -Math.PI / 2;
+      root.add(beam);
+
+      const rings = [];
+      for (let i = 0; i < 6; i++) {
+        const r = new THREE.Mesh(
+          new THREE.TorusGeometry(2.05 + i * 0.38, 0.012, 6, 96),
+          new THREE.MeshBasicMaterial({ color: i % 2 ? CYAN : ACCENT, transparent: true, opacity: 0.22 })
         );
-        scene.add(globe);
-        const core = new THREE.Mesh(
-          new THREE.SphereGeometry(0.22, 16, 16),
-          new THREE.MeshBasicMaterial({ color: 0xfcee0a })
-        );
-        scene.add(core);
-        const rings = [];
-        const cats = 8;
-        for (let i = 0; i < cats; i++) {
-          const t = new THREE.Mesh(
-            new THREE.TorusGeometry(1.45 + i * 0.22, 0.012, 8, 80),
-            new THREE.MeshBasicMaterial({ color: i % 2 ? 0x9af6ff : 0xfcee0a, transparent: true, opacity: 0.35 })
-          );
-          t.rotation.x = Math.PI / 2.4 + i * 0.08;
-          t.rotation.y = i * 0.2;
-          scene.add(t);
-          rings.push(t);
-        }
-        const nodeGroup = new THREE.Group();
-        scene.add(nodeGroup);
-        this._three = { THREE, renderer, scene, camera, globe, core, rings, nodeGroup, nodeMeshes: [] };
-        this._threeRenderer = renderer;
-        this.use3d = true;
-        this._resize();
-      } catch (e) {
-        this.use3d = false;
+        r.rotation.x = Math.PI / 2.15 + i * 0.07;
+        root.add(r);
+        rings.push(r);
       }
-    }
-  };
 
-  Visualiser.prototype.setTarget = function (host) {
+      const starCount = this.narrow() ? 900 : 2200;
+      const starPos = new Float32Array(starCount * 3);
+      for (let i = 0; i < starCount; i++) {
+        const r = 16 + Math.random() * 28;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        starPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        starPos[i * 3 + 1] = r * Math.cos(ph);
+        starPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+      }
+      const stars = new THREE.Points(
+        new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(starPos, 3)),
+        new THREE.PointsMaterial({ color: 0xc5d4de, size: 0.035, sizeAttenuation: true, transparent: true, opacity: 0.85 })
+      );
+      scene.add(stars);
+
+      const rainCount = this.narrow() ? 280 : 700;
+      const rainPos = new Float32Array(rainCount * 3);
+      for (let i = 0; i < rainCount; i++) {
+        rainPos[i * 3] = (Math.random() - 0.5) * 22;
+        rainPos[i * 3 + 1] = (Math.random() - 0.5) * 16;
+        rainPos[i * 3 + 2] = (Math.random() - 0.5) * 22;
+      }
+      const rain = new THREE.Points(
+        new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(rainPos, 3)),
+        new THREE.PointsMaterial({ color: CYAN, size: 0.03, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      scene.add(rain);
+
+      const nodeGroup = new THREE.Group();
+      root.add(nodeGroup);
+      const trailGeom = new THREE.BufferGeometry();
+      trailGeom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3 * 240), 3));
+      const trails = new THREE.Points(
+        trailGeom,
+        new THREE.PointsMaterial({ color: ACCENT, size: 0.045, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      root.add(trails);
+
+      const burstGeom = new THREE.BufferGeometry();
+      burstGeom.setAttribute("position", new THREE.BufferAttribute(new Float32Array(3 * 400), 3));
+      const bursts = new THREE.Points(
+        burstGeom,
+        new THREE.PointsMaterial({ color: CORAL, size: 0.06, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      root.add(bursts);
+
+      const shockwaves = [];
+
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.85, 0.55, 0.18);
+      composer.addPass(bloom);
+      const fx = new ShaderPass(FXShader);
+      composer.addPass(fx);
+      composer.addPass(new OutputPass());
+
+      const labelRenderer = new CSS2DRenderer();
+      labelRenderer.domElement.className = "viz-css2d";
+      this.canvasWrap.appendChild(labelRenderer.domElement);
+
+      this.renderer = renderer;
+      this.scene = scene;
+      this.camera = camera;
+      this.controls = controls;
+      this.composer = composer;
+      this.bloom = bloom;
+      this.fx = fx;
+      this.labelRenderer = labelRenderer;
+      this.root = root;
+      this.core = core;
+      this.coreGlow = coreGlow;
+      this.shield = shield;
+      this.hex = hex;
+      this.beam = beam;
+      this.rings = rings;
+      this.stars = stars;
+      this.rain = rain;
+      this.rainPos = rainPos;
+      this.nodeGroup = nodeGroup;
+      this.trails = trails;
+      this.burstsMesh = bursts;
+      this.shockwaves = shockwaves;
+      this._lineGroup = new THREE.Group();
+      root.add(this._lineGroup);
+      this._resize();
+      return true;
+    } catch (err) {
+      console.warn("WebGL visualiser fell back:", err);
+      this._initFallback2d();
+      return false;
+    }
+  }
+
+  _initFallback2d() {
+    this.fallback2d = true;
+    this.ctx = this.canvas.getContext("2d");
+    this._resize = () => {
+      const box = this.canvasWrap.getBoundingClientRect();
+      const dpr = 1;
+      this.w = Math.max(1, box.width);
+      this.h = Math.max(1, box.height);
+      this.canvas.width = Math.floor(this.w * dpr);
+      this.canvas.height = Math.floor(this.h * dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    this._resize();
+  }
+
+  setTarget(host) {
     this.target = host || "target";
     this.addTerminal("target " + this.target, "in");
-  };
+    this._setCoreLabel();
+  }
 
-  Visualiser.prototype.setGraph = function (graph) {
+  _setCoreLabel() {
+    if (!this.labelRenderer) return;
+    if (this._coreLabel) this.core.remove(this._coreLabel);
+    const div = el("div", { class: "viz-label viz-label-core", text: this.target });
+    const obj = new CSS2DObject(div);
+    obj.position.set(0, 0.7, 0);
+    this.core.add(obj);
+    this._coreLabel = obj;
+  }
+
+  setGraph(graph) {
     const g = graph || {};
-    const subs = (g.subdomains || []).slice(0, mobile ? 24 : 80);
-    const ports = (g.ports || []).slice(0, 12);
-    const services = (g.services || []).slice(0, 16);
+    const mobile = this.narrow();
+    const subs = (g.subdomains || []).slice(0, mobile ? 16 : 36);
+    const ports = (g.ports || []).slice(0, mobile ? 6 : 12);
+    const services = (g.services || []).slice(0, mobile ? 6 : 12);
+    this.counts.hosts = Math.max(this.counts.hosts, 1 + subs.length);
+    this.counts.ports = Math.max(this.counts.ports, ports.length);
     this.nodes = [];
-    let i = 0;
-    function push(kind, label) {
-      const a = (i * 2.399) % (Math.PI * 2);
-      const r = 1.7 + (i % 5) * 0.28;
-      this.nodes.push({ kind, label, a, r, pulse: 0, sev: null });
-      i++;
-    }
-    push.call(this, "core", this.target);
-    subs.forEach((s) => push.call(this, "sub", s));
-    ports.forEach((p) => push.call(this, "port", String(p)));
-    services.forEach((s) => push.call(this, "svc", s));
-    if (this.use3d) this._sync3dNodes();
-  };
-
-  Visualiser.prototype._sync3dNodes = function () {
-    const T = this._three;
-    if (!T) return;
-    T.nodeMeshes.forEach((m) => T.nodeGroup.remove(m));
-    T.nodeMeshes = [];
-    const geo = new T.THREE.SphereGeometry(0.045, 8, 8);
-    this.nodes.forEach((n, i) => {
-      if (n.kind === "core") return;
-      const mat = new T.THREE.MeshBasicMaterial({ color: n.kind === "sub" ? 0x9af6ff : n.kind === "port" ? 0xfcee0a : 0xd4e2b8 });
-      const m = new T.THREE.Mesh(geo, mat);
-      const phi = n.a;
-      const th = 0.4 + (i % 7) * 0.18;
-      m.position.set(Math.cos(phi) * n.r, Math.sin(th) * 0.7, Math.sin(phi) * n.r);
-      T.nodeGroup.add(m);
-      T.nodeMeshes.push(m);
-      n._mesh = m;
+    const kinds = [];
+    kinds.push({ kind: "core", label: this.target });
+    subs.forEach((s) => kinds.push({ kind: "sub", label: s }));
+    ports.forEach((p) => kinds.push({ kind: "port", label: String(p) }));
+    services.forEach((s) => kinds.push({ kind: "svc", label: s }));
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    kinds.forEach((k, i) => {
+      const y = 1 - (i / Math.max(1, kinds.length - 1)) * 2;
+      const r = Math.sqrt(Math.max(0, 1 - y * y));
+      const th = i * golden;
+      const radius = k.kind === "core" ? 0 : 2.35 + (i % 5) * 0.22;
+      this.nodes.push({
+        kind: k.kind, label: k.label,
+        dest: new THREE.Vector3(Math.cos(th) * r * radius, y * radius * 0.55, Math.sin(th) * r * radius),
+        pos: new THREE.Vector3(0, 0, 0),
+        fly: 0, pulse: 0, sev: null, mesh: null, labelObj: null, div: null
+      });
     });
-  };
+    this.edges = [];
+    for (let i = 1; i < this.nodes.length; i++) {
+      this.edges.push({ a: 0, b: i, t: Math.random() });
+      if (i < this.nodes.length - 1 && i % 3 === 0) this.edges.push({ a: i, b: i + 1, t: Math.random() });
+    }
+    this._sync3dNodes();
+  }
 
-  Visualiser.prototype.ensureLane = function (id, name) {
+  _sync3dNodes() {
+    if (!this.nodeGroup) return;
+    while (this.nodeGroup.children.length) this.nodeGroup.remove(this.nodeGroup.children[0]);
+    while (this._lineGroup.children.length) this._lineGroup.remove(this._lineGroup.children[0]);
+    const geo = new THREE.SphereGeometry(0.055, 12, 12);
+    this.nodes.forEach((n) => {
+      if (n.kind === "core") return;
+      const color = n.kind === "sub" ? CYAN : n.kind === "port" ? ACCENT : 0xd4e2b8;
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95 }));
+      this.nodeGroup.add(mesh);
+      n.mesh = mesh;
+      const show = this.nodes.filter((x) => x.kind !== "core").indexOf(n) < (this.narrow() ? 8 : 14);
+      if (show) {
+        const div = el("div", { class: "viz-label", text: n.label });
+        const obj = new CSS2DObject(div);
+        mesh.add(obj);
+        n.labelObj = obj;
+        n.div = div;
+      }
+    });
+    const pts = [];
+    this.edges.forEach((e) => {
+      pts.push(0, 0, 0, 0, 0, 0);
+    });
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(Math.max(6, pts.length)), 3));
+    this._edgeLine = new THREE.LineSegments(
+      lg,
+      new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.28 })
+    );
+    this._lineGroup.add(this._edgeLine);
+  }
+
+  ensureLane(id, name) {
     if (this.tools[id]) return this.tools[id];
-    const lane = el("span", { class: "lane", text: name || id });
+    const lane = el("span", { class: "lane" });
+    const label = el("span", { class: "lane-name", text: name || id });
+    const spark = el("canvas", { class: "lane-spark", width: "48", height: "14" });
+    spark.width = 48; spark.height = 14;
+    lane.appendChild(label);
+    lane.appendChild(spark);
     this.lanesEl.appendChild(lane);
-    this.tools[id] = { id, name: name || id, state: "idle", lane };
+    this.tools[id] = { id, name: name || id, state: "idle", lane, spark, activity: new Array(24).fill(0) };
     return this.tools[id];
-  };
+  }
 
-  Visualiser.prototype.toolStart = function (t) {
+  toolStart(t) {
+    if (!this._scanStart) this._scanStart = performance.now();
     const rec = this.ensureLane(t.id, t.name);
     rec.state = "run";
     rec.lane.className = "lane run";
+    rec.activity.push(1);
     this.toolName.textContent = (t.name || t.id) + (t.category ? " · " + t.category : "");
     this.ioIn.querySelector("[data-io]").textContent = t.input || "—";
     this.ioOut.querySelector("[data-io]").textContent = "running…";
     this.addTerminal("> " + (t.name || t.id) + "  " + (t.input || ""), "in");
-  };
+    this._beamBoost = 1;
+    const idx = Object.keys(this.tools).length % (this.rings ? this.rings.length : 1);
+    this._hotRing = idx;
+  }
 
-  Visualiser.prototype.toolOutput = function (t) {
+  toolOutput(t) {
     if (t.output) {
       this.ioOut.querySelector("[data-io]").textContent = t.output;
       this.addTerminal(t.output, "out");
     }
     if (t.finding) this._finding(t.finding);
-  };
+  }
 
-  Visualiser.prototype.toolDone = function (t) {
+  toolDone(t) {
     const rec = this.ensureLane(t.id, t.name);
     rec.state = t.status || "ok";
     rec.lane.className = "lane " + (t.status === "skip" ? "skip" : t.status === "warn" || t.status === "err" ? "warn" : "ok");
+    rec.activity.push(t.status === "run" || t.status === "warn" ? 1 : 0.4);
     if (t.output) this.ioOut.querySelector("[data-io]").textContent = t.output;
     (t.findings || []).forEach((f) => this._finding(f));
     this.addTerminal((t.status === "skip" ? "skip " : "done ") + (t.name || t.id) + (t.reason ? " — " + t.reason : ""), t.status === "skip" ? "skip" : "ok");
-  };
+  }
 
-  Visualiser.prototype._finding = function (f) {
+  _finding(f) {
     const sev = (f.sev || f.severity || "info").toLowerCase();
     this.addTerminal("[" + sev + "] " + (f.title || f.message || "finding"), "find-" + sev);
-    this._flares.push({ t: performance.now(), sev, a: Math.random() * Math.PI * 2 });
-    if (this.nodes.length) {
-      const n = this.nodes[1 + Math.floor(Math.random() * Math.max(1, this.nodes.length - 1))];
-      n.pulse = 1;
-      n.sev = sev;
-    }
+    this.counts.findings += 1;
     const bump = ({ crit: 12, high: 8, med: 4, low: 2, info: 1 })[sev] || 1;
     this.setScore(Math.min(99, this.score + bump));
-  };
+    const origin = this.nodes[1 + Math.floor(Math.random() * Math.max(1, this.nodes.length - 1))] || this.nodes[0];
+    if (origin) origin.pulse = 1;
+    if (origin) origin.sev = sev;
+    this._spawnBurst(origin ? origin.pos : new THREE.Vector3(), sev);
+    if (sev === "crit" || sev === "high") {
+      if (sev === "crit") {
+        this._alert = 1;
+        this._shake = this.reduce ? 0 : 1;
+      }
+    }
+  }
 
-  Visualiser.prototype.setScore = function (n) {
+  _spawnBurst(origin, sev) {
+    if (!this.scene) return;
+    const n = this.narrow() ? 18 : 36;
+    const col = (sev === "crit" || sev === "high") ? CORAL : (sev === "med" ? ACCENT : CYAN);
+    this._bursts.push({ o: origin.clone ? origin.clone() : new THREE.Vector3(), t: 0, n, col, sev });
+    if (this.shockwaves) {
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.12, 0.18, 48),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      ring.position.copy(origin);
+      ring.lookAt(0, 0, 0);
+      this.root.add(ring);
+      this.shockwaves.push({ mesh: ring, t: 0 });
+    }
+  }
+
+  setScore(n) {
     this.score = Math.max(0, Math.min(99, n));
-    const s = String(Math.round(this.score)).padStart(2, "0");
-    this.scoreEl.textContent = s;
-    this.scoreEl.classList.toggle("hot", this.score >= 40);
     this.scoreLabel.textContent = this.score >= 70 ? "Critical risk" : this.score >= 40 ? "Elevated risk" : "Risk";
-  };
+    this.scoreEl.classList.toggle("hot", this.score >= 40);
+  }
 
-  Visualiser.prototype.addTerminal = function (line, kind) {
-    const row = el("div", { class: kind || "", text: line });
-    this.term.appendChild(row);
-    while (this.term.childNodes.length > 80) this.term.removeChild(this.term.firstChild);
-    this.term.scrollTop = this.term.scrollHeight;
-  };
+  addTerminal(line, kind) {
+    this._termQueue.push({ line: String(line), kind: kind || "", shown: this.reduce ? String(line).length : 0 });
+    if (this.reduce) this._flushTerm();
+  }
 
-  Visualiser.prototype.finish = function () {
-    this._finished = true;
-    this.toolName.textContent = "Complete";
-    this.finishEl.classList.add("show");
-    this.addTerminal("full scan merged — report ready", "ok");
-  };
-
-  Visualiser.prototype._loop = function (now) {
-    this._raf = requestAnimationFrame(this._loop);
-    const t = (now - this._t0) / 1000;
-    if (this.use3d) this._draw3d(t, now);
-    else this._draw2d(t, now);
-  };
-
-  Visualiser.prototype._draw3d = function (t, now) {
-    const T = this._three;
-    if (!reduce) {
-      T.globe.rotation.y = t * 0.12;
-      T.core.rotation.y = t * 0.4;
-      T.rings.forEach((r, i) => { r.rotation.z = t * (0.08 + i * 0.01); });
-      T.nodeGroup.rotation.y = t * 0.07;
-    }
-    const running = Object.keys(this.tools).some((k) => this.tools[k].state === "run");
-    T.rings.forEach((r, i) => { r.material.opacity = running ? 0.35 + 0.35 * Math.abs(Math.sin(t * 3 + i)) : 0.28; });
-    T.camera.position.x = reduce ? 0 : Math.sin(t * 0.15) * 0.45;
-    T.camera.lookAt(0, 0, 0);
-    T.renderer.render(T.scene, T.camera);
-    /* HUD flares remain 2d-free; 3d is the globe */
-  };
-
-  Visualiser.prototype._draw2d = function (t, now) {
-    const ctx = this.ctx, w = this.w, h = this.h;
-    ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.5, cy = h * 0.5;
-    const maxR = Math.min(w, h) * 0.42;
-    ctx.strokeStyle = "rgba(252,238,10,0.12)";
-    ctx.lineWidth = 1;
-    for (let i = 1; i <= 6; i++) {
-      ctx.beginPath();
-      ctx.arc(cx, cy, maxR * (0.25 + i * 0.12), 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    const rot = reduce ? 0 : t * 0.15;
-    /* lanes as arcs */
-    let li = 0;
-    Object.keys(this.tools).forEach((id) => {
-      const tool = this.tools[id];
-      const a0 = rot + li * 0.4;
-      ctx.strokeStyle = tool.state === "run" ? "#fcee0a" : tool.state === "warn" ? "#ff4d3a" : "rgba(154,246,255,0.35)";
-      ctx.lineWidth = tool.state === "run" ? 3 : 1.2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, maxR * (0.55 + (li % 5) * 0.07), a0, a0 + 0.9);
-      ctx.stroke();
-      li++;
+  _flushTerm() {
+    while (this.term.childNodes.length > 60) this.term.removeChild(this.term.firstChild);
+    this._termQueue.forEach((q) => {
+      if (q.el) return;
+      q.el = el("div", { class: q.kind });
+      this.term.appendChild(q.el);
     });
-    /* core */
-    ctx.fillStyle = "#fcee0a";
-    ctx.shadowColor = "#fcee0a";
-    ctx.shadowBlur = reduce ? 0 : 16;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#d4e2b8";
-    ctx.font = "11px 'Share Tech Mono', monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(this.target, cx, cy + 22);
-    this.nodes.forEach((n, i) => {
+    this._termQueue.forEach((q) => {
+      const slice = q.line.slice(0, q.shown);
+      if (q.el && q.el.textContent !== slice) q.el.textContent = slice;
+    });
+    this.term.scrollTop = this.term.scrollHeight;
+  }
+
+  finish() {
+    this._finished = true;
+    this._finale = 0.001;
+    this.toolName.textContent = "Complete";
+    this.addTerminal("full scan merged — report ready", "ok");
+  }
+
+  _loop(now) {
+    this._raf = requestAnimationFrame(this._loop);
+    const dt = Math.min(0.05, (now - (this._last || now)) / 1000);
+    this._last = now;
+    if (dt > 0.022) this._slow++;
+    else this._slow = Math.max(0, this._slow - 1);
+    if (this._slow > 45 && this._quality > 0) {
+      this._quality = 0;
+      if (this.bloom) this.bloom.strength = 0.35;
+      if (this.fx) {
+        this.fx.uniforms.grain.value = 0.03;
+        this.fx.uniforms.scan.value = 0.02;
+      }
+    }
+    this._renderFrame((now - this._t0) / 1000, now, dt);
+  }
+
+  _renderFrame(t, now, dt) {
+    dt = dt || 0.016;
+    this._updateHud(t, dt);
+    if (this.fallback2d) return this._draw2d(t);
+    if (!this.composer) return;
+
+    const pulse = 1 + Math.sin(t * 3.2) * 0.08;
+    this.core.scale.setScalar(pulse);
+    this.coreGlow.scale.setScalar(1 + Math.sin(t * 2.4) * 0.12);
+    this._coreLight.intensity = 1.8 + Math.sin(t * 3.2) * 0.5;
+    this.shield.rotation.y = t * 0.18;
+    this.hex.rotation.y = -t * 0.12;
+    this.hex.rotation.x = t * 0.05;
+    this.beam.rotation.z = t * 1.6;
+    this.beam.material.opacity = 0.1 + (this._beamBoost || 0) * 0.22;
+    this._beamBoost = Math.max(0, (this._beamBoost || 0) - dt * 0.7);
+    this.rings.forEach((r, i) => {
+      r.rotation.z = t * (0.05 + i * 0.015);
+      const hot = this._hotRing === i;
+      r.material.opacity = hot ? 0.55 + Math.abs(Math.sin(t * 6)) * 0.4 : 0.18;
+    });
+    this.stars.rotation.y = t * 0.01;
+
+    const rp = this.rainPos;
+    if (rp && this._quality >= 1) {
+      for (let i = 1; i < rp.length; i += 3) {
+        rp[i] -= dt * 1.8;
+        if (rp[i] < -8) rp[i] = 8;
+      }
+      this.rain.geometry.attributes.position.needsUpdate = true;
+    }
+
+    this.nodes.forEach((n) => {
       if (n.kind === "core") return;
-      const a = n.a + rot * 0.6;
-      const rr = maxR * (0.38 + (n.r - 1.7) * 0.18);
-      const x = cx + Math.cos(a) * rr;
-      const y = cy + Math.sin(a) * rr * 0.72;
-      n.pulse *= 0.92;
-      const sevCol = n.sev === "crit" || n.sev === "high" ? "#ff4d3a" : n.sev === "med" ? "#fcee0a" : "#9af6ff";
-      ctx.fillStyle = sevCol;
-      ctx.beginPath();
-      ctx.arc(x, y, 2.4 + n.pulse * 5, 0, Math.PI * 2);
-      ctx.fill();
-      if (!mobile && i < 28) {
-        ctx.strokeStyle = "rgba(154,246,255,0.18)";
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(x, y);
-        ctx.stroke();
+      n.fly = Math.min(1, n.fly + dt * 1.4);
+      const k = 1 - Math.pow(1 - n.fly, 3);
+      const collapse = this._finale > 0 ? Math.min(1, this._finale) : 0;
+      n.pos.lerpVectors(new THREE.Vector3(0, 0, 0), n.dest, k * (1 - collapse));
+      if (n.mesh) {
+        n.mesh.position.copy(n.pos);
+        const s = 1 + n.pulse * 1.6;
+        n.mesh.scale.setScalar(s);
+        if (n.sev === "crit" || n.sev === "high") n.mesh.material.color.setHex(CORAL);
+      }
+      n.pulse *= Math.pow(0.12, dt * 4);
+    });
+
+    if (this._edgeLine) {
+      const arr = this._edgeLine.geometry.attributes.position.array;
+      let p = 0;
+      this.edges.forEach((e) => {
+        const a = this.nodes[e.a] ? this.nodes[e.a].pos : new THREE.Vector3();
+        const b = this.nodes[e.b] ? this.nodes[e.b].pos : new THREE.Vector3();
+        arr[p++] = a.x; arr[p++] = a.y; arr[p++] = a.z;
+        arr[p++] = b.x; arr[p++] = b.y; arr[p++] = b.z;
+      });
+      this._edgeLine.geometry.attributes.position.needsUpdate = true;
+    }
+    if (this.trails) {
+      const arr = this.trails.geometry.attributes.position.array;
+      arr.fill(0);
+      let p = 0;
+      this.edges.forEach((e) => {
+        e.t = (e.t + dt * 0.35) % 1;
+        const a = this.nodes[e.a] ? this.nodes[e.a].pos : new THREE.Vector3();
+        const b = this.nodes[e.b] ? this.nodes[e.b].pos : new THREE.Vector3();
+        for (let k = 0; k < 3 && p < arr.length - 3; k++) {
+          const u = (e.t + k * 0.22) % 1;
+          arr[p++] = a.x + (b.x - a.x) * u;
+          arr[p++] = a.y + (b.y - a.y) * u;
+          arr[p++] = a.z + (b.z - a.z) * u;
+        }
+      });
+      this.trails.geometry.attributes.position.needsUpdate = true;
+    }
+
+    const bpos = this.burstsMesh.geometry.attributes.position.array;
+    bpos.fill(0);
+    let bp = 0;
+    this._bursts = this._bursts.filter((b) => b.t < 1);
+    this._bursts.forEach((b) => {
+      b.t += dt * 1.3;
+      for (let i = 0; i < b.n && bp < bpos.length - 3; i++) {
+        const a = i * 2.4;
+        const r = b.t * 1.4;
+        bpos[bp++] = b.o.x + Math.cos(a) * r;
+        bpos[bp++] = b.o.y + Math.sin(a * 1.3) * r;
+        bpos[bp++] = b.o.z + Math.sin(a) * r;
       }
     });
-    this._flares = this._flares.filter((f) => now - f.t < 700);
-    this._flares.forEach((f) => {
-      const p = (now - f.t) / 700;
-      ctx.strokeStyle = (f.sev === "crit" || f.sev === "high") ? "rgba(255,77,58," + (1 - p) + ")" : "rgba(252,238,10," + (1 - p) + ")";
-      ctx.lineWidth = 2;
+    this.burstsMesh.geometry.attributes.position.needsUpdate = true;
+
+    this.shockwaves = (this.shockwaves || []).filter((s) => {
+      s.t += dt * 1.5;
+      const sc = 1 + s.t * 8;
+      s.mesh.scale.set(sc, sc, sc);
+      s.mesh.material.opacity = Math.max(0, 0.85 - s.t);
+      if (s.t >= 1) {
+        this.root.remove(s.mesh);
+        s.mesh.geometry.dispose();
+        return false;
+      }
+      return true;
+    });
+
+    this._alert = Math.max(0, this._alert - dt * 0.8);
+    this._shake = Math.max(0, this._shake - dt * 2.2);
+    if (this._finale > 0) {
+      this._finale += dt * 0.55;
+      if (this._finale > 1 && !this.finishEl.classList.contains("show")) this.finishEl.classList.add("show");
+    }
+
+    if (this.fx) {
+      this.fx.uniforms.time.value = t;
+      this.fx.uniforms.alert.value = this._alert;
+    }
+    const ox = this.camera.position.x, oy = this.camera.position.y, oz = this.camera.position.z;
+    if (this._shake > 0) {
+      this.camera.position.x += (Math.random() - 0.5) * 0.12 * this._shake;
+      this.camera.position.y += (Math.random() - 0.5) * 0.08 * this._shake;
+    }
+    if (!this._dragging && !this.reduce) {
+      const dolly = Math.sin(t * 0.18) * 0.15;
+      this.controls.minDistance = 3.6;
+      this.camera.position.multiplyScalar(1 + dolly * 0.002);
+    }
+    this.controls.update();
+    this._solveLabels();
+    if (this._quality < 1) this.renderer.render(this.scene, this.camera);
+    else this.composer.render();
+    this.labelRenderer.render(this.scene, this.camera);
+    if (this._shake > 0) this.camera.position.set(ox, oy, oz);
+  }
+
+  _solveLabels() {
+    const labels = this.nodes.map((n) => n.div).filter(Boolean);
+    const rects = labels.map((d) => {
+      const r = d.getBoundingClientRect();
+      return { d, x: r.left, y: r.top, w: r.width, h: r.height };
+    });
+    for (let i = 0; i < rects.length; i++) {
+      for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i], b = rects[j];
+        if (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y) {
+          b.d.style.transform = "translate(-50%, " + (18 + (j * 5) % 28) + "px)";
+        }
+      }
+    }
+  }
+
+  _updateHud(t, dt) {
+    this.displayScore += (this.score - this.displayScore) * Math.min(1, dt * 5);
+    const s = String(Math.round(this.displayScore)).padStart(2, "0");
+    this.scoreEl.textContent = s;
+    const arc = this.dialWrap.querySelector(".dial-arc");
+    if (arc) arc.style.strokeDashoffset = String(100 - Math.round(this.displayScore));
+    ["hosts", "ports", "findings"].forEach((k) => {
+      this.displayCounts[k] += (this.counts[k] - this.displayCounts[k]) * Math.min(1, dt * 6);
+      const n = Math.round(this.displayCounts[k]);
+      const eln = this.countersEl.querySelector('[data-k="' + k + '"]');
+      if (eln) eln.textContent = n + " " + k;
+    });
+    const start = this._scanStart || this._t0;
+    const sec = Math.max(0, Math.floor((performance.now() - start) / 1000));
+    this.timerEl.textContent = String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0");
+    if (!this.reduce) {
+      this._termQueue.forEach((q) => {
+        if (q.shown < q.line.length) q.shown = Math.min(q.line.length, q.shown + (q.kind === "in" ? 2 : 3));
+      });
+    }
+    this._flushTerm();
+    Object.values(this.tools).forEach((tool) => {
+      if (tool.activity.length > 24) tool.activity = tool.activity.slice(-24);
+      if (tool.state === "run") tool.activity.push(1);
+      else tool.activity.push(Math.max(0, (tool.activity[tool.activity.length - 1] || 0) * 0.86));
+      const ctx = tool.spark.getContext("2d");
+      const w = tool.spark.width, h = tool.spark.height;
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = tool.state === "warn" ? "#ff6b57" : "#fcee0a";
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.arc(cx, cy, maxR * (0.2 + p * 0.7), 0, Math.PI * 2);
+      tool.activity.forEach((v, i) => {
+        const x = (i / 23) * w;
+        const y = h - 2 - v * (h - 4);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
       ctx.stroke();
     });
-  };
+  }
 
-  Visualiser.prototype.destroy = function () {
+  _draw2d(t) {
+    const ctx = this.ctx, w = this.w, h = this.h;
+    if (!ctx) return;
+    ctx.fillStyle = "#05060a";
+    ctx.fillRect(0, 0, w, h);
+    const side = Math.min(w, h);
+    const cx = w * 0.5, cy = h * 0.5;
+    const maxR = side * 0.38;
+    ctx.strokeStyle = "rgba(154,246,255,0.2)";
+    for (let i = 1; i <= 5; i++) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR * (0.35 + i * 0.14), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#fcee0a";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 8 + Math.sin(t * 3) * 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    this.nodes.forEach((n) => {
+      if (n.kind === "core") return;
+      const k = n.fly || 1;
+      const x = cx + (n.dest.x / 4) * maxR * k;
+      const y = cy + (n.dest.y / 4) * maxR * k;
+      ctx.fillStyle = n.kind === "sub" ? "#9af6ff" : "#fcee0a";
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  destroy() {
     cancelAnimationFrame(this._raf);
     removeEventListener("resize", this._onResize);
-    if (this._threeRenderer) {
-      this._threeRenderer.dispose();
+    if (this._ro) this._ro.disconnect();
+    if (this.controls) this.controls.dispose();
+    if (this.composer) this.composer.dispose();
+    if (this.renderer) this.renderer.dispose();
+    if (this.labelRenderer && this.labelRenderer.domElement.parentNode) {
+      this.labelRenderer.domElement.parentNode.removeChild(this.labelRenderer.domElement);
     }
-  };
+  }
+}
 
-  AGG.Visualiser = {
-    mount: function (stage, opts) { return new Visualiser(stage, opts || {}); }
-  };
-})(window);
+const AGG = (window.AGG = window.AGG || {});
+AGG.Visualiser = {
+  mount: function (stage, opts) { return new Visualiser(stage, opts || {}); }
+};
+AGG.whenVisualiser = function (cb) {
+  if (AGG.Visualiser) cb();
+};
+window.dispatchEvent(new Event("agg-viz-ready"));
