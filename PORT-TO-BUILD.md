@@ -1,0 +1,45 @@
+# Port Aggressive.ai to Build
+
+Build chat: https://grok.com/c/33b95027-5cba-4ef1-b26e-aafdfde83558
+
+This repository is the source to import or match: https://github.com/Blockchains/aggressive
+
+Live preview (GitHub Pages): https://blockchains.github.io/aggressive/
+
+Internal visualiser demo (noindex): https://blockchains.github.io/aggressive/demo/
+
+Do not start from a blank app. Import or faithfully match this repo, then publish to the already-connected custom domain https://aggressive.ai.
+
+## Product shape
+
+- Positioning: “Find what attackers see before they do.” Built to be the sharpest public-surface audit for SMBs and MSPs, and the single most comprehensive automated scan you can run on a host you own.
+- No-login public scan on `/` (passive, CORS-friendly public APIs only).
+- Signed-in operators prove ownership (DNS TXT `aggressive-verify=<token>` or `/.well-known/aggressive-verify.txt`). Proof is re-checked before every full scan. Consent is required. Rate limit: one full scan per domain per 6 hours, three per account per day.
+- One **Run full scan** button. There are no add-on modules and nothing to select. The whole catalogue in `data/tools.json` is queued. Tools that do not apply (no WordPress, no Kubernetes, no cloud role, no linked repo) auto-skip. Tools with no non-destructive mode (injection, exploit, wordlist brute force) are skipped and listed with the reason.
+- Live visualiser while the full scan runs (Three.js globe with a 2D fallback, 60fps, no horizontal scroll from 320px, honours `prefers-reduced-motion`). Stream job progress from Actions via the backend (`GET /api/scans/:id`). Findings flare by severity, with a terminal feed, input/output stream, animated risk score, and a finish sequence that resolves into the report.
+- One merged, deduplicated, prioritised report (severity, evidence, copy-paste fixes). Export Markdown, JSON, print-to-PDF.
+- `/tools` is informational only.
+- `/demo/` is an internal, noindex walk-through with labelled sample data. Keep it off the sitemap and out of production nav, or protect it.
+- `/compare`, `/pricing`, `/msp`, `/login`, `/app`, `/terms`.
+- Scout is free. Watch $29 / domain / month and Command $99 / month for 10 domains, then $8 each, are **starter figures** — keep them in one config and confirm before taking payment.
+
+## Backend the static Pages demo cannot do
+
+Put secrets only in Build env or Actions secrets. Never in the browser bundle.
+
+- `GET/POST /api/auth/github` and `POST /api/auth/magic` — httpOnly session cookie. No OAuth client secret in the page.
+- `POST /api/active/scan` — requires session, consent, ownership re-check, rate limit, then `repository_dispatch` type `verified-full-scan` using `ACTIVE_SCAN_DISPATCH_TOKEN` (Actions secret / Build env only).
+- `GET /api/scans/:id` — progress for the visualiser.
+- `GET /api/visits` — durable visitor counter. Seed `BASE_VISITS = 0`. The number must never reset and only ever add. Hide the counter rather than invent a figure. No `/traffic` page. Footer label `Visitors: N`.
+- Mail for magic links and monitoring alerts. If mail is not connected, say so honestly; never pretend a message was sent.
+- Store full-scan reports privately. Do not rely on public Actions logs.
+
+The workflow is `.github/workflows/verified-full-scan.yml`. Safe defaults only. Do not enable exploit, injection, or brute-force tools.
+
+## SEO and domain
+
+Keep the SEO already shipped on aggressive.ai: apex canonical, `og:url`, `og:image` at `https://aggressive.ai/og.jpg`, twitter tags, WebSite and Organization JSON-LD, `robots.txt` with a Sitemap line, `sitemap.xml` of all public routes (not `/demo/`), `/favicon.ico` 200, unique title and description per route. After port, retarget every canonical, og:url, sitemap and robots line from `https://blockchains.github.io/aggressive/` to `https://aggressive.ai/`. Clean routes (`/pricing` not `/pricing.html`) are preferred on Build. Update `/og.jpg` if it still says only “SURFACE AUDIT” so it matches the new headline.
+
+Mobile-native from 320px, no horizontal scroll, empty inputs with grey hint text, no filler copy.
+
+**Leave Domain settings unchanged.**

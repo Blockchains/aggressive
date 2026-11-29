@@ -1,0 +1,1840 @@
+{
+  "generated": "2026-11-29",
+  "org": "Blockchains",
+  "count": 122,
+  "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues every tool. Tools auto-skip when they do not apply or have no non-destructive mode.",
+  "tools": [
+    {
+      "id": "rustscan",
+      "name": "RustScan",
+      "category": "network-port",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/bee-san/RustScan",
+      "fork": "https://github.com/Blockchains/RustScan",
+      "stars": 20857,
+      "safe_defaults": "Verified host only, ports 80,443,8080,8443, rate-limited. No full-range sweep.",
+      "execution": "limited-ports",
+      "owner": "bee-san",
+      "repo": "bee-san/RustScan"
+    },
+    {
+      "id": "naabu",
+      "name": "naabu",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/naabu",
+      "fork": "https://github.com/Blockchains/naabu",
+      "stars": 6418,
+      "safe_defaults": "Verified host only, ports 80,443,8080,8443, rate-limited. No full-range sweep.",
+      "execution": "limited-ports",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/naabu"
+    },
+    {
+      "id": "masscan",
+      "name": "masscan",
+      "category": "network-port",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/robertdavidgraham/masscan",
+      "fork": "https://github.com/Blockchains/masscan",
+      "stars": 26196,
+      "safe_defaults": "Never used for internet-wide or full-range sweeps. At most a rate-limited check of 80/443 on the verified host; otherwise skipped.",
+      "execution": "fingerprint-skip-or-limited",
+      "owner": "robertdavidgraham",
+      "repo": "robertdavidgraham/masscan"
+    },
+    {
+      "id": "cdncheck",
+      "name": "cdncheck",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/cdncheck",
+      "fork": "https://github.com/Blockchains/cdncheck",
+      "stars": 1001,
+      "safe_defaults": "CDN/WAF classification, non-destructive",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/cdncheck"
+    },
+    {
+      "id": "mapcidr",
+      "name": "mapcidr",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/mapcidr",
+      "fork": "https://github.com/Blockchains/mapcidr",
+      "stars": 1248,
+      "safe_defaults": "CIDR expansion helper; no scanning by itself",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/mapcidr"
+    },
+    {
+      "id": "uncover",
+      "name": "uncover",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/uncover",
+      "fork": "https://github.com/Blockchains/uncover",
+      "stars": 3130,
+      "safe_defaults": "passive internet-DB lookup; APIs if keys present, else skip",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/uncover"
+    },
+    {
+      "id": "zaproxy",
+      "name": "zaproxy",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/zaproxy/zaproxy",
+      "fork": "https://github.com/Blockchains/zaproxy",
+      "stars": 16323,
+      "safe_defaults": "Official ZAP baseline, time-capped, non-destructive policy, verified host only.",
+      "execution": "baseline-capped",
+      "owner": "zaproxy",
+      "repo": "zaproxy/zaproxy"
+    },
+    {
+      "id": "nuclei",
+      "name": "nuclei",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/nuclei",
+      "fork": "https://github.com/Blockchains/nuclei",
+      "stars": 33433,
+      "safe_defaults": "Passive and info templates only. Excludes exploit, rce, sqli, intrusive, dos, fuzz, takeover and injection tags. Rate-limited against the verified host.",
+      "execution": "passive-only",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/nuclei"
+    },
+    {
+      "id": "nuclei-templates",
+      "name": "nuclei-templates",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/nuclei-templates",
+      "fork": "https://github.com/Blockchains/nuclei-templates",
+      "stars": 13435,
+      "safe_defaults": "Template library. Only passive/info templates are loaded; exploit templates are never executed.",
+      "execution": "reference-passive",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/nuclei-templates"
+    },
+    {
+      "id": "httpx",
+      "name": "httpx",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/httpx",
+      "fork": "https://github.com/Blockchains/httpx",
+      "stars": 10672,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/httpx"
+    },
+    {
+      "id": "wapiti",
+      "name": "wapiti",
+      "category": "web-dast",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/wapiti-scanner/wapiti",
+      "fork": "https://github.com/Blockchains/wapiti",
+      "stars": 1921,
+      "safe_defaults": "no destructive modules; skip if no non-destructive mode",
+      "execution": "safe-default",
+      "owner": "wapiti-scanner",
+      "repo": "wapiti-scanner/wapiti"
+    },
+    {
+      "id": "dalfox",
+      "name": "dalfox",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/hahwul/dalfox",
+      "fork": "https://github.com/Blockchains/dalfox",
+      "stars": 5404,
+      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "execution": "skip-no-safe-mode",
+      "owner": "hahwul",
+      "repo": "hahwul/dalfox"
+    },
+    {
+      "id": "xsstrike",
+      "name": "XSStrike",
+      "category": "web-dast",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/s0md3v/XSStrike",
+      "fork": "https://github.com/Blockchains/XSStrike",
+      "stars": 15292,
+      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "execution": "skip-no-safe-mode",
+      "owner": "s0md3v",
+      "repo": "s0md3v/XSStrike"
+    },
+    {
+      "id": "wafw00f",
+      "name": "wafw00f",
+      "category": "web-dast",
+      "license": "BSD-3-Clause",
+      "upstream": "https://github.com/EnableSecurity/wafw00f",
+      "fork": "https://github.com/Blockchains/wafw00f",
+      "stars": 6611,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "EnableSecurity",
+      "repo": "EnableSecurity/wafw00f"
+    },
+    {
+      "id": "corsy",
+      "name": "Corsy",
+      "category": "web-dast",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/s0md3v/Corsy",
+      "fork": "https://github.com/Blockchains/Corsy",
+      "stars": 1545,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "s0md3v",
+      "repo": "s0md3v/Corsy"
+    },
+    {
+      "id": "jaeles",
+      "name": "jaeles",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/jaeles-project/jaeles",
+      "fork": "https://github.com/Blockchains/jaeles",
+      "stars": 2386,
+      "safe_defaults": "only non-intrusive signatures if any; else skip",
+      "execution": "safe-default",
+      "owner": "jaeles-project",
+      "repo": "jaeles-project/jaeles"
+    },
+    {
+      "id": "tsunami-security-scanner",
+      "name": "tsunami-security-scanner",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/google/tsunami-security-scanner",
+      "fork": "https://github.com/Blockchains/tsunami-security-scanner",
+      "stars": 8631,
+      "safe_defaults": "safe plugins only if available",
+      "execution": "safe-default",
+      "owner": "google",
+      "repo": "google/tsunami-security-scanner"
+    },
+    {
+      "id": "nettacker",
+      "name": "Nettacker",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/OWASP/Nettacker",
+      "fork": "https://github.com/Blockchains/Nettacker",
+      "stars": 5770,
+      "safe_defaults": "safe/info modules only",
+      "execution": "safe-default",
+      "owner": "OWASP",
+      "repo": "OWASP/Nettacker"
+    },
+    {
+      "id": "wappalyzergo",
+      "name": "wappalyzergo",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/wappalyzergo",
+      "fork": "https://github.com/Blockchains/wappalyzergo",
+      "stars": 1140,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/wappalyzergo"
+    },
+    {
+      "id": "arjun",
+      "name": "Arjun",
+      "category": "web-dast",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/s0md3v/Arjun",
+      "fork": "https://github.com/Blockchains/Arjun",
+      "stars": 6459,
+      "safe_defaults": "HTTP parameter discovery; rate-limited, verified host only, no fuzz payloads",
+      "execution": "safe-default",
+      "owner": "s0md3v",
+      "repo": "s0md3v/Arjun"
+    },
+    {
+      "id": "jsluice",
+      "name": "jsluice",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/BishopFox/jsluice",
+      "fork": "https://github.com/Blockchains/jsluice",
+      "stars": 1982,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "BishopFox",
+      "repo": "BishopFox/jsluice"
+    },
+    {
+      "id": "interactsh",
+      "name": "interactsh",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/interactsh",
+      "fork": "https://github.com/Blockchains/interactsh",
+      "stars": 4674,
+      "safe_defaults": "OOB helper; not used to attack third parties",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/interactsh"
+    },
+    {
+      "id": "ffuf",
+      "name": "ffuf",
+      "category": "fuzzing",
+      "license": "MIT",
+      "upstream": "https://github.com/ffuf/ffuf",
+      "fork": "https://github.com/Blockchains/ffuf",
+      "stars": 17133,
+      "safe_defaults": "Not used for wordlist brute force. If run, only a tiny well-known path allowlist (robots.txt, security.txt, sitemap.xml) on the verified host; otherwise skipped.",
+      "execution": "allowlist-or-skip",
+      "owner": "ffuf",
+      "repo": "ffuf/ffuf"
+    },
+    {
+      "id": "feroxbuster",
+      "name": "feroxbuster",
+      "category": "fuzzing",
+      "license": "MIT",
+      "upstream": "https://github.com/epi052/feroxbuster",
+      "fork": "https://github.com/Blockchains/feroxbuster",
+      "stars": 8207,
+      "safe_defaults": "Not used for wordlist brute force. If run, only a tiny well-known path allowlist (robots.txt, security.txt, sitemap.xml) on the verified host; otherwise skipped.",
+      "execution": "allowlist-or-skip",
+      "owner": "epi052",
+      "repo": "epi052/feroxbuster"
+    },
+    {
+      "id": "gobuster",
+      "name": "gobuster",
+      "category": "fuzzing",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/OJ/gobuster",
+      "fork": "https://github.com/Blockchains/gobuster",
+      "stars": 14366,
+      "safe_defaults": "Not used for wordlist brute force. If run, only a tiny well-known path allowlist (robots.txt, security.txt, sitemap.xml) on the verified host; otherwise skipped.",
+      "execution": "allowlist-or-skip",
+      "owner": "OJ",
+      "repo": "OJ/gobuster"
+    },
+    {
+      "id": "wfuzz",
+      "name": "wfuzz",
+      "category": "fuzzing",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/xmendez/wfuzz",
+      "fork": "https://github.com/Blockchains/wfuzz",
+      "stars": 6611,
+      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "execution": "skip-no-safe-mode",
+      "owner": "xmendez",
+      "repo": "xmendez/wfuzz"
+    },
+    {
+      "id": "meg",
+      "name": "meg",
+      "category": "fuzzing",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/meg",
+      "fork": "https://github.com/Blockchains/meg",
+      "stars": 1717,
+      "safe_defaults": "fetch known URL lists already discovered passively, rate-limited",
+      "execution": "safe-default",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/meg"
+    },
+    {
+      "id": "seclists",
+      "name": "SecLists",
+      "category": "fuzzing",
+      "license": "MIT",
+      "upstream": "https://github.com/danielmiessler/SecLists",
+      "fork": "https://github.com/Blockchains/SecLists",
+      "stars": 75032,
+      "safe_defaults": "wordlist data repo; not executed against targets",
+      "execution": "safe-default",
+      "owner": "danielmiessler",
+      "repo": "danielmiessler/SecLists"
+    },
+    {
+      "id": "katana",
+      "name": "katana",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/katana",
+      "fork": "https://github.com/Blockchains/katana",
+      "stars": 17911,
+      "safe_defaults": "Same-origin crawl, depth 1, no form submission, rate-limited, verified host only.",
+      "execution": "same-origin-crawl",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/katana"
+    },
+    {
+      "id": "gospider",
+      "name": "gospider",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/jaeles-project/gospider",
+      "fork": "https://github.com/Blockchains/gospider",
+      "stars": 3022,
+      "safe_defaults": "Same-origin crawl, depth 1, no form submission, rate-limited, verified host only.",
+      "execution": "same-origin-crawl",
+      "owner": "jaeles-project",
+      "repo": "jaeles-project/gospider"
+    },
+    {
+      "id": "hakrawler",
+      "name": "hakrawler",
+      "category": "crawling",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/hakluke/hakrawler",
+      "fork": "https://github.com/Blockchains/hakrawler",
+      "stars": 5174,
+      "safe_defaults": "Same-origin crawl, depth 1, no form submission, rate-limited, verified host only.",
+      "execution": "same-origin-crawl",
+      "owner": "hakluke",
+      "repo": "hakluke/hakrawler"
+    },
+    {
+      "id": "gau",
+      "name": "gau",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/lc/gau",
+      "fork": "https://github.com/Blockchains/gau",
+      "stars": 5190,
+      "safe_defaults": "Passive URL discovery from public archives for the verified registrable domain.",
+      "execution": "passive-archives",
+      "owner": "lc",
+      "repo": "lc/gau"
+    },
+    {
+      "id": "subjs",
+      "name": "subjs",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/lc/subjs",
+      "fork": "https://github.com/Blockchains/subjs",
+      "stars": 871,
+      "safe_defaults": "Passive URL discovery from public archives for the verified registrable domain.",
+      "execution": "passive-archives",
+      "owner": "lc",
+      "repo": "lc/subjs"
+    },
+    {
+      "id": "cariddi",
+      "name": "cariddi",
+      "category": "crawling",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/edoardottt/cariddi",
+      "fork": "https://github.com/Blockchains/cariddi",
+      "stars": 3971,
+      "safe_defaults": "Same-origin crawl, depth 1, no form submission, rate-limited, verified host only.",
+      "execution": "same-origin-crawl",
+      "owner": "edoardottt",
+      "repo": "edoardottt/cariddi"
+    },
+    {
+      "id": "urlfinder",
+      "name": "urlfinder",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/urlfinder",
+      "fork": "https://github.com/Blockchains/urlfinder",
+      "stars": 924,
+      "safe_defaults": "Passive URL discovery from public archives for the verified registrable domain.",
+      "execution": "passive-archives",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/urlfinder"
+    },
+    {
+      "id": "httprobe",
+      "name": "httprobe",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/httprobe",
+      "fork": "https://github.com/Blockchains/httprobe",
+      "stars": 3124,
+      "safe_defaults": "DNS lookups or resolution only for names already in the verified scope, rate-limited.",
+      "execution": "dns-resolve-scope",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/httprobe"
+    },
+    {
+      "id": "unfurl",
+      "name": "unfurl",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/unfurl",
+      "fork": "https://github.com/Blockchains/unfurl",
+      "stars": 1344,
+      "safe_defaults": "URL parse helper",
+      "execution": "safe-default",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/unfurl"
+    },
+    {
+      "id": "anew",
+      "name": "anew",
+      "category": "crawling",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/anew",
+      "fork": "https://github.com/Blockchains/anew",
+      "stars": 1657,
+      "safe_defaults": "dedup helper",
+      "execution": "safe-default",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/anew"
+    },
+    {
+      "id": "kiterunner",
+      "name": "kiterunner",
+      "category": "api",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/assetnote/kiterunner",
+      "fork": "https://github.com/Blockchains/kiterunner",
+      "stars": 3310,
+      "safe_defaults": "Not used for wordlist brute force. If run, only a tiny well-known path allowlist (robots.txt, security.txt, sitemap.xml) on the verified host; otherwise skipped.",
+      "execution": "allowlist-or-skip",
+      "owner": "assetnote",
+      "repo": "assetnote/kiterunner"
+    },
+    {
+      "id": "graphql-cop",
+      "name": "graphql-cop",
+      "category": "api",
+      "license": "MIT",
+      "upstream": "https://github.com/dolevf/graphql-cop",
+      "fork": "https://github.com/Blockchains/graphql-cop",
+      "stars": 704,
+      "safe_defaults": "Runs only if a GraphQL endpoint is fingerprinted on the verified host. Fingerprint/info only; no attack queries.",
+      "execution": "fingerprint-api",
+      "owner": "dolevf",
+      "repo": "dolevf/graphql-cop"
+    },
+    {
+      "id": "clairvoyance",
+      "name": "clairvoyance",
+      "category": "api",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/nikitastupin/clairvoyance",
+      "fork": "https://github.com/Blockchains/clairvoyance",
+      "stars": 1561,
+      "safe_defaults": "Runs only if a GraphQL endpoint is fingerprinted on the verified host. Fingerprint/info only; no attack queries.",
+      "execution": "fingerprint-api",
+      "owner": "nikitastupin",
+      "repo": "nikitastupin/clairvoyance"
+    },
+    {
+      "id": "restler-fuzzer",
+      "name": "restler-fuzzer",
+      "category": "api",
+      "license": "MIT",
+      "upstream": "https://github.com/microsoft/restler-fuzzer",
+      "fork": "https://github.com/Blockchains/restler-fuzzer",
+      "stars": 2975,
+      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "execution": "skip-no-safe-mode",
+      "owner": "microsoft",
+      "repo": "microsoft/restler-fuzzer"
+    },
+    {
+      "id": "graphw00f",
+      "name": "graphw00f",
+      "category": "api",
+      "license": "BSD-3-Clause",
+      "upstream": "https://github.com/dolevf/graphw00f",
+      "fork": "https://github.com/Blockchains/graphw00f",
+      "stars": 922,
+      "safe_defaults": "Runs only if a GraphQL endpoint is fingerprinted on the verified host. Fingerprint/info only; no attack queries.",
+      "execution": "fingerprint-api",
+      "owner": "dolevf",
+      "repo": "dolevf/graphw00f"
+    },
+    {
+      "id": "testssl.sh",
+      "name": "testssl.sh",
+      "category": "tls",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/testssl/testssl.sh",
+      "fork": "https://github.com/Blockchains/testssl.sh",
+      "stars": 9287,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "testssl",
+      "repo": "testssl/testssl.sh"
+    },
+    {
+      "id": "sslyze",
+      "name": "sslyze",
+      "category": "tls",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/nabla-c0d3/sslyze",
+      "fork": "https://github.com/Blockchains/sslyze",
+      "stars": 3802,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "nabla-c0d3",
+      "repo": "nabla-c0d3/sslyze"
+    },
+    {
+      "id": "sslscan",
+      "name": "sslscan",
+      "category": "tls",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/rbsec/sslscan",
+      "fork": "https://github.com/Blockchains/sslscan",
+      "stars": 2639,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "rbsec",
+      "repo": "rbsec/sslscan"
+    },
+    {
+      "id": "tlsx",
+      "name": "tlsx",
+      "category": "tls",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/tlsx",
+      "fork": "https://github.com/Blockchains/tlsx",
+      "stars": 1169,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/tlsx"
+    },
+    {
+      "id": "certspotter",
+      "name": "certspotter",
+      "category": "tls",
+      "license": "MPL-2.0",
+      "upstream": "https://github.com/SSLMate/certspotter",
+      "fork": "https://github.com/Blockchains/certspotter",
+      "stars": 1199,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "SSLMate",
+      "repo": "SSLMate/certspotter"
+    },
+    {
+      "id": "ssllabs-scan",
+      "name": "ssllabs-scan",
+      "category": "tls",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/ssllabs/ssllabs-scan",
+      "fork": "https://github.com/Blockchains/ssllabs-scan",
+      "stars": 1770,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "ssllabs",
+      "repo": "ssllabs/ssllabs-scan"
+    },
+    {
+      "id": "tlsfuzzer",
+      "name": "tlsfuzzer",
+      "category": "tls",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/tlsfuzzer/tlsfuzzer",
+      "fork": "https://github.com/Blockchains/tlsfuzzer",
+      "stars": 641,
+      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "execution": "skip-no-safe-mode",
+      "owner": "tlsfuzzer",
+      "repo": "tlsfuzzer/tlsfuzzer"
+    },
+    {
+      "id": "mdn-http-observatory",
+      "name": "mdn-http-observatory",
+      "category": "tls",
+      "license": "MPL-2.0",
+      "upstream": "https://github.com/mdn/mdn-http-observatory",
+      "fork": "https://github.com/Blockchains/mdn-http-observatory",
+      "stars": 149,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "mdn",
+      "repo": "mdn/mdn-http-observatory"
+    },
+    {
+      "id": "prowler",
+      "name": "prowler",
+      "category": "cloud",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/prowler-cloud/prowler",
+      "fork": "https://github.com/Blockchains/prowler",
+      "stars": 15347,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "prowler-cloud",
+      "repo": "prowler-cloud/prowler"
+    },
+    {
+      "id": "scoutsuite",
+      "name": "ScoutSuite",
+      "category": "cloud",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/nccgroup/ScoutSuite",
+      "fork": "https://github.com/Blockchains/ScoutSuite",
+      "stars": 7890,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "nccgroup",
+      "repo": "nccgroup/ScoutSuite"
+    },
+    {
+      "id": "cloudsploit",
+      "name": "cloudsploit",
+      "category": "cloud",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/aquasecurity/cloudsploit",
+      "fork": "https://github.com/Blockchains/cloudsploit",
+      "stars": 3788,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/cloudsploit"
+    },
+    {
+      "id": "trivy",
+      "name": "trivy",
+      "category": "cloud",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aquasecurity/trivy",
+      "fork": "https://github.com/Blockchains/trivy",
+      "stars": 39881,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/trivy"
+    },
+    {
+      "id": "kube-hunter",
+      "name": "kube-hunter",
+      "category": "cloud",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aquasecurity/kube-hunter",
+      "fork": "https://github.com/Blockchains/kube-hunter",
+      "stars": 5093,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/kube-hunter"
+    },
+    {
+      "id": "kube-bench",
+      "name": "kube-bench",
+      "category": "cloud",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aquasecurity/kube-bench",
+      "fork": "https://github.com/Blockchains/kube-bench",
+      "stars": 8276,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/kube-bench"
+    },
+    {
+      "id": "tfsec",
+      "name": "tfsec",
+      "category": "cloud",
+      "license": "MIT",
+      "upstream": "https://github.com/aquasecurity/tfsec",
+      "fork": "https://github.com/Blockchains/tfsec",
+      "stars": 7055,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/tfsec"
+    },
+    {
+      "id": "chain-bench",
+      "name": "chain-bench",
+      "category": "cloud",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aquasecurity/chain-bench",
+      "fork": "https://github.com/Blockchains/chain-bench",
+      "stars": 770,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/chain-bench"
+    },
+    {
+      "id": "tracee",
+      "name": "tracee",
+      "category": "cloud",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aquasecurity/tracee",
+      "fork": "https://github.com/Blockchains/tracee",
+      "stars": 4690,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/tracee"
+    },
+    {
+      "id": "trufflehog",
+      "name": "trufflehog",
+      "category": "secrets",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/trufflesecurity/trufflehog",
+      "fork": "https://github.com/Blockchains/trufflehog",
+      "stars": 29796,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "trufflesecurity",
+      "repo": "trufflesecurity/trufflehog"
+    },
+    {
+      "id": "gitleaks",
+      "name": "gitleaks",
+      "category": "secrets",
+      "license": "MIT",
+      "upstream": "https://github.com/gitleaks/gitleaks",
+      "fork": "https://github.com/Blockchains/gitleaks",
+      "stars": 31429,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "gitleaks",
+      "repo": "gitleaks/gitleaks"
+    },
+    {
+      "id": "detect-secrets",
+      "name": "detect-secrets",
+      "category": "secrets",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/Yelp/detect-secrets",
+      "fork": "https://github.com/Blockchains/detect-secrets",
+      "stars": 4684,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "Yelp",
+      "repo": "Yelp/detect-secrets"
+    },
+    {
+      "id": "git-secrets",
+      "name": "git-secrets",
+      "category": "secrets",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/awslabs/git-secrets",
+      "fork": "https://github.com/Blockchains/git-secrets",
+      "stars": 13450,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "awslabs",
+      "repo": "awslabs/git-secrets"
+    },
+    {
+      "id": "secretlint",
+      "name": "secretlint",
+      "category": "secrets",
+      "license": "MIT",
+      "upstream": "https://github.com/secretlint/secretlint",
+      "fork": "https://github.com/Blockchains/secretlint",
+      "stars": 1511,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "secretlint",
+      "repo": "secretlint/secretlint"
+    },
+    {
+      "id": "talisman",
+      "name": "talisman",
+      "category": "secrets",
+      "license": "MIT",
+      "upstream": "https://github.com/thoughtworks/talisman",
+      "fork": "https://github.com/Blockchains/talisman",
+      "stars": 2100,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "thoughtworks",
+      "repo": "thoughtworks/talisman"
+    },
+    {
+      "id": "ggshield",
+      "name": "ggshield",
+      "category": "secrets",
+      "license": "MIT",
+      "upstream": "https://github.com/GitGuardian/ggshield",
+      "fork": "https://github.com/Blockchains/ggshield",
+      "stars": 2028,
+      "safe_defaults": "Scans a linked verified-owner repo or already-fetched public artefacts from the verified host. Never crawls third-party tenants.",
+      "execution": "skip-without-repo",
+      "owner": "GitGuardian",
+      "repo": "GitGuardian/ggshield"
+    },
+    {
+      "id": "joomscan",
+      "name": "joomscan",
+      "category": "cms",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/OWASP/joomscan",
+      "fork": "https://github.com/Blockchains/joomscan",
+      "stars": 1200,
+      "safe_defaults": "Runs only if that CMS is fingerprinted; version and public-file checks only, no brute force or exploit modules.",
+      "execution": "fingerprint-cms",
+      "owner": "OWASP",
+      "repo": "OWASP/joomscan"
+    },
+    {
+      "id": "cmseek",
+      "name": "CMSeeK",
+      "category": "cms",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/Tuhinshubhra/CMSeeK",
+      "fork": "https://github.com/Blockchains/CMSeeK",
+      "stars": 2596,
+      "safe_defaults": "Runs only if that CMS is fingerprinted; version and public-file checks only, no brute force or exploit modules.",
+      "execution": "fingerprint-cms",
+      "owner": "Tuhinshubhra",
+      "repo": "Tuhinshubhra/CMSeeK"
+    },
+    {
+      "id": "subjack",
+      "name": "subjack",
+      "category": "subdomain",
+      "license": "MIT",
+      "upstream": "https://github.com/haccer/subjack",
+      "fork": "https://github.com/Blockchains/subjack",
+      "stars": 2137,
+      "safe_defaults": "Fingerprint comparison only. No takeover attempts.",
+      "execution": "fingerprint-only",
+      "owner": "haccer",
+      "repo": "haccer/subjack"
+    },
+    {
+      "id": "assetfinder",
+      "name": "assetfinder",
+      "category": "subdomain",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/assetfinder",
+      "fork": "https://github.com/Blockchains/assetfinder",
+      "stars": 3720,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/assetfinder"
+    },
+    {
+      "id": "subfinder",
+      "name": "subfinder",
+      "category": "subdomain",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/subfinder",
+      "fork": "https://github.com/Blockchains/subfinder",
+      "stars": 14896,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/subfinder"
+    },
+    {
+      "id": "chaos-client",
+      "name": "chaos-client",
+      "category": "subdomain",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/chaos-client",
+      "fork": "https://github.com/Blockchains/chaos-client",
+      "stars": 897,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/chaos-client"
+    },
+    {
+      "id": "alterx",
+      "name": "alterx",
+      "category": "subdomain",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/alterx",
+      "fork": "https://github.com/Blockchains/alterx",
+      "stars": 1031,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/alterx"
+    },
+    {
+      "id": "shuffledns",
+      "name": "shuffledns",
+      "category": "subdomain",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/projectdiscovery/shuffledns",
+      "fork": "https://github.com/Blockchains/shuffledns",
+      "stars": 1677,
+      "safe_defaults": "DNS lookups or resolution only for names already in the verified scope, rate-limited.",
+      "execution": "dns-resolve-scope",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/shuffledns"
+    },
+    {
+      "id": "dnsx",
+      "name": "dnsx",
+      "category": "dns",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/dnsx",
+      "fork": "https://github.com/Blockchains/dnsx",
+      "stars": 2933,
+      "safe_defaults": "DNS lookups or resolution only for names already in the verified scope, rate-limited.",
+      "execution": "dns-resolve-scope",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/dnsx"
+    },
+    {
+      "id": "puredns",
+      "name": "puredns",
+      "category": "dns",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/d3mondev/puredns",
+      "fork": "https://github.com/Blockchains/puredns",
+      "stars": 2271,
+      "safe_defaults": "DNS lookups or resolution only for names already in the verified scope, rate-limited.",
+      "execution": "dns-resolve-scope",
+      "owner": "d3mondev",
+      "repo": "d3mondev/puredns"
+    },
+    {
+      "id": "massdns",
+      "name": "massdns",
+      "category": "dns",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/blechschmidt/massdns",
+      "fork": "https://github.com/Blockchains/massdns",
+      "stars": 3672,
+      "safe_defaults": "DNS lookups or resolution only for names already in the verified scope, rate-limited.",
+      "execution": "dns-resolve-scope",
+      "owner": "blechschmidt",
+      "repo": "blechschmidt/massdns"
+    },
+    {
+      "id": "tldfinder",
+      "name": "tldfinder",
+      "category": "dns",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/tldfinder",
+      "fork": "https://github.com/Blockchains/tldfinder",
+      "stars": 329,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/tldfinder"
+    },
+    {
+      "id": "rdap",
+      "name": "rdap",
+      "category": "dns",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/rdap",
+      "fork": "https://github.com/Blockchains/rdap",
+      "stars": 3,
+      "safe_defaults": "skip if missing",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/rdap"
+    },
+    {
+      "id": "checkdmarc",
+      "name": "checkdmarc",
+      "category": "email",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/domainaware/checkdmarc",
+      "fork": "https://github.com/Blockchains/checkdmarc",
+      "stars": 329,
+      "safe_defaults": "SPF/DKIM/DMARC/BIMI via DNS only.",
+      "execution": "dns-mail",
+      "owner": "domainaware",
+      "repo": "domainaware/checkdmarc"
+    },
+    {
+      "id": "checkov",
+      "name": "checkov",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/bridgecrewio/checkov",
+      "fork": "https://github.com/Blockchains/checkov",
+      "stars": 9182,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "bridgecrewio",
+      "repo": "bridgecrewio/checkov"
+    },
+    {
+      "id": "kics",
+      "name": "kics",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/Checkmarx/kics",
+      "fork": "https://github.com/Blockchains/kics",
+      "stars": 2754,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "Checkmarx",
+      "repo": "Checkmarx/kics"
+    },
+    {
+      "id": "grype",
+      "name": "grype",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/anchore/grype",
+      "fork": "https://github.com/Blockchains/grype",
+      "stars": 13372,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "anchore",
+      "repo": "anchore/grype"
+    },
+    {
+      "id": "syft",
+      "name": "syft",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/anchore/syft",
+      "fork": "https://github.com/Blockchains/syft",
+      "stars": 9990,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "anchore",
+      "repo": "anchore/syft"
+    },
+    {
+      "id": "hadolint",
+      "name": "hadolint",
+      "category": "container-iac",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/hadolint/hadolint",
+      "fork": "https://github.com/Blockchains/hadolint",
+      "stars": 12557,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "hadolint",
+      "repo": "hadolint/hadolint"
+    },
+    {
+      "id": "tflint",
+      "name": "tflint",
+      "category": "container-iac",
+      "license": "MPL-2.0",
+      "upstream": "https://github.com/terraform-linters/tflint",
+      "fork": "https://github.com/Blockchains/tflint",
+      "stars": 5864,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "terraform-linters",
+      "repo": "terraform-linters/tflint"
+    },
+    {
+      "id": "opa",
+      "name": "opa",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/open-policy-agent/opa",
+      "fork": "https://github.com/Blockchains/opa",
+      "stars": 12544,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "open-policy-agent",
+      "repo": "open-policy-agent/opa"
+    },
+    {
+      "id": "cloudformation-guard",
+      "name": "cloudformation-guard",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aws-cloudformation/cloudformation-guard",
+      "fork": "https://github.com/Blockchains/cloudformation-guard",
+      "stars": 1396,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "aws-cloudformation",
+      "repo": "aws-cloudformation/cloudformation-guard"
+    },
+    {
+      "id": "kubesec",
+      "name": "kubesec",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/controlplaneio/kubesec",
+      "fork": "https://github.com/Blockchains/kubesec",
+      "stars": 1489,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "controlplaneio",
+      "repo": "controlplaneio/kubesec"
+    },
+    {
+      "id": "semgrep",
+      "name": "semgrep",
+      "category": "container-iac",
+      "license": "LGPL-2.1",
+      "upstream": "https://github.com/semgrep/semgrep",
+      "fork": "https://github.com/Blockchains/semgrep",
+      "stars": 18065,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "semgrep",
+      "repo": "semgrep/semgrep"
+    },
+    {
+      "id": "scorecard",
+      "name": "scorecard",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/ossf/scorecard",
+      "fork": "https://github.com/Blockchains/scorecard",
+      "stars": 5880,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "ossf",
+      "repo": "ossf/scorecard"
+    },
+    {
+      "id": "cdxgen",
+      "name": "cdxgen",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/cdxgen/cdxgen",
+      "fork": "https://github.com/Blockchains/cdxgen",
+      "stars": 1133,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "cdxgen",
+      "repo": "cdxgen/cdxgen"
+    },
+    {
+      "id": "clair",
+      "name": "clair",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/quay/clair",
+      "fork": "https://github.com/Blockchains/clair",
+      "stars": 11104,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "quay",
+      "repo": "quay/clair"
+    },
+    {
+      "id": "falco",
+      "name": "falco",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/falcosecurity/falco",
+      "fork": "https://github.com/Blockchains/falco",
+      "stars": 9627,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "falcosecurity",
+      "repo": "falcosecurity/falco"
+    },
+    {
+      "id": "osv-scanner",
+      "name": "osv-scanner",
+      "category": "cve-kev",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/google/osv-scanner",
+      "fork": "https://github.com/Blockchains/osv-scanner",
+      "stars": 11655,
+      "safe_defaults": "Advisory and KEV lookup for fingerprinted products or provided lockfiles. No traffic to the target beyond what the public scan already gathered.",
+      "execution": "advisory-lookup",
+      "owner": "google",
+      "repo": "google/osv-scanner"
+    },
+    {
+      "id": "vulnx",
+      "name": "vulnx",
+      "category": "cve-kev",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/vulnx",
+      "fork": "https://github.com/Blockchains/vulnx",
+      "stars": 2763,
+      "safe_defaults": "Advisory and KEV lookup for fingerprinted products or provided lockfiles. No traffic to the target beyond what the public scan already gathered.",
+      "execution": "advisory-lookup",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/vulnx"
+    },
+    {
+      "id": "osv-scalibr",
+      "name": "osv-scalibr",
+      "category": "cve-kev",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/google/osv-scalibr",
+      "fork": "https://github.com/Blockchains/osv-scalibr",
+      "stars": 665,
+      "safe_defaults": "Advisory and KEV lookup for fingerprinted products or provided lockfiles. No traffic to the target beyond what the public scan already gathered.",
+      "execution": "advisory-lookup",
+      "owner": "google",
+      "repo": "google/osv-scalibr"
+    },
+    {
+      "id": "gf",
+      "name": "gf",
+      "category": "recon-util",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/gf",
+      "fork": "https://github.com/Blockchains/gf",
+      "stars": 2139,
+      "safe_defaults": "pattern helper for already-collected URLs",
+      "execution": "safe-default",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/gf"
+    },
+    {
+      "id": "qsreplace",
+      "name": "qsreplace",
+      "category": "recon-util",
+      "license": "MIT",
+      "upstream": "https://github.com/tomnomnom/qsreplace",
+      "fork": "https://github.com/Blockchains/qsreplace",
+      "stars": 883,
+      "safe_defaults": "URL helper",
+      "execution": "safe-default",
+      "owner": "tomnomnom",
+      "repo": "tomnomnom/qsreplace"
+    },
+    {
+      "id": "asnmap",
+      "name": "asnmap",
+      "category": "recon-util",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/asnmap",
+      "fork": "https://github.com/Blockchains/asnmap",
+      "stars": 1157,
+      "safe_defaults": "ASN mapping, DNS/WHOIS style",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/asnmap"
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "category": "web-dast",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/s0md3v/Photon",
+      "fork": "https://github.com/Blockchains/Photon",
+      "stars": 13437,
+      "safe_defaults": "Same-origin crawl, depth 1, no form submission, rate-limited, verified host only.",
+      "execution": "same-origin-crawl",
+      "owner": "s0md3v",
+      "repo": "s0md3v/Photon"
+    },
+    {
+      "id": "whatweb",
+      "name": "WhatWeb",
+      "category": "web-dast",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/urbanadventurer/WhatWeb",
+      "fork": "https://github.com/Blockchains/WhatWeb",
+      "stars": 7036,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "urbanadventurer",
+      "repo": "urbanadventurer/WhatWeb"
+    },
+    {
+      "id": "webanalyze",
+      "name": "webanalyze",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/rverton/webanalyze",
+      "fork": "https://github.com/Blockchains/webanalyze",
+      "stars": 1195,
+      "safe_defaults": "Headers, tech and public-JS inspection of the verified host only, rate-limited.",
+      "execution": "fingerprint",
+      "owner": "rverton",
+      "repo": "rverton/webanalyze"
+    },
+    {
+      "id": "pmapper",
+      "name": "PMapper",
+      "category": "cloud",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/nccgroup/PMapper",
+      "fork": "https://github.com/Blockchains/PMapper",
+      "stars": 1593,
+      "safe_defaults": "Skipped automatically unless the verified owner has provided the matching cloud role or cluster context. Read-only when run.",
+      "execution": "skip-without-context",
+      "owner": "nccgroup",
+      "repo": "nccgroup/PMapper"
+    },
+    {
+      "id": "gatekeeper",
+      "name": "gatekeeper",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/open-policy-agent/gatekeeper",
+      "fork": "https://github.com/Blockchains/gatekeeper",
+      "stars": 4305,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "open-policy-agent",
+      "repo": "open-policy-agent/gatekeeper"
+    },
+    {
+      "id": "bolt",
+      "name": "Bolt",
+      "category": "web-dast",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/s0md3v/Bolt",
+      "fork": "https://github.com/Blockchains/Bolt",
+      "stars": 595,
+      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "execution": "skip-no-safe-mode",
+      "owner": "s0md3v",
+      "repo": "s0md3v/Bolt"
+    },
+    {
+      "id": "zmap",
+      "name": "zmap",
+      "category": "network-port",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/zmap/zmap",
+      "fork": "https://github.com/Blockchains/zmap",
+      "stars": 6440,
+      "safe_defaults": "Never used for internet-wide or full-range sweeps. At most a rate-limited check of 80/443 on the verified host; otherwise skipped.",
+      "execution": "fingerprint-skip-or-limited",
+      "owner": "zmap",
+      "repo": "zmap/zmap"
+    },
+    {
+      "id": "zdns",
+      "name": "zdns",
+      "category": "dns",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/zmap/zdns",
+      "fork": "https://github.com/Blockchains/zdns",
+      "stars": 1157,
+      "safe_defaults": "DNS lookups or resolution only for names already in the verified scope, rate-limited.",
+      "execution": "dns-resolve-scope",
+      "owner": "zmap",
+      "repo": "zmap/zdns"
+    },
+    {
+      "id": "findomain",
+      "name": "Findomain",
+      "category": "subdomain",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/Findomain/Findomain",
+      "fork": "https://github.com/Blockchains/Findomain",
+      "stars": 3845,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "Findomain",
+      "repo": "Findomain/Findomain"
+    },
+    {
+      "id": "uro",
+      "name": "uro",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/s0md3v/uro",
+      "fork": "https://github.com/Blockchains/uro",
+      "stars": 1606,
+      "safe_defaults": "URL dedup helper",
+      "execution": "safe-default",
+      "owner": "s0md3v",
+      "repo": "s0md3v/uro"
+    },
+    {
+      "id": "trivy-action",
+      "name": "trivy-action",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/aquasecurity/trivy-action",
+      "fork": "https://github.com/Blockchains/trivy-action",
+      "stars": 1483,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "aquasecurity",
+      "repo": "aquasecurity/trivy-action"
+    },
+    {
+      "id": "action-baseline",
+      "name": "action-baseline",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/zaproxy/action-baseline",
+      "fork": "https://github.com/Blockchains/action-baseline",
+      "stars": 376,
+      "safe_defaults": "Official ZAP baseline, time-capped, non-destructive policy, verified host only.",
+      "execution": "baseline-capped",
+      "owner": "zaproxy",
+      "repo": "zaproxy/action-baseline"
+    },
+    {
+      "id": "action-full-scan",
+      "name": "action-full-scan",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/zaproxy/action-full-scan",
+      "fork": "https://github.com/Blockchains/action-full-scan",
+      "stars": 389,
+      "safe_defaults": "The official full-scan action is not invoked. The job uses the baseline action only.",
+      "execution": "not-full-attack",
+      "owner": "zaproxy",
+      "repo": "zaproxy/action-full-scan"
+    },
+    {
+      "id": "faraday",
+      "name": "faraday",
+      "category": "network-port",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/infobyte/faraday",
+      "fork": "https://github.com/Blockchains/faraday",
+      "stars": 7001,
+      "safe_defaults": "platform, check license/stars",
+      "execution": "safe-default",
+      "owner": "infobyte",
+      "repo": "infobyte/faraday"
+    },
+    {
+      "id": "cloudlist",
+      "name": "cloudlist",
+      "category": "subdomain",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/cloudlist",
+      "fork": "https://github.com/Blockchains/cloudlist",
+      "stars": 1060,
+      "safe_defaults": "cloud asset enum; skip without creds",
+      "execution": "safe-default",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/cloudlist"
+    },
+    {
+      "id": "amass",
+      "name": "amass",
+      "category": "subdomain",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/owasp-amass/amass",
+      "fork": "https://github.com/Blockchains/amass",
+      "stars": 15575,
+      "safe_defaults": "Passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+      "execution": "passive-names",
+      "owner": "owasp-amass",
+      "repo": "owasp-amass/amass"
+    },
+    {
+      "id": "conftest",
+      "name": "conftest",
+      "category": "container-iac",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/open-policy-agent/conftest",
+      "fork": "https://github.com/Blockchains/conftest",
+      "stars": 3308,
+      "safe_defaults": "Skipped automatically unless a linked verified-owner repo, image, or IaC path is in scope. Advisory lookup (Trivy/Grype/OSV) may still run against a fingerprinted product name.",
+      "execution": "skip-without-repo",
+      "owner": "open-policy-agent",
+      "repo": "open-policy-agent/conftest"
+    },
+    {
+      "id": "zgrab2",
+      "name": "zgrab2",
+      "category": "tls",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/zmap/zgrab2",
+      "fork": "https://github.com/Blockchains/zgrab2",
+      "stars": 2219,
+      "safe_defaults": "Non-destructive TLS/certificate posture of the verified host only.",
+      "execution": "tls-posture",
+      "owner": "zmap",
+      "repo": "zmap/zgrab2"
+    },
+    {
+      "id": "kev-data",
+      "name": "kev-data",
+      "category": "cve-kev",
+      "license": "CC0-1.0",
+      "upstream": "https://github.com/cisagov/kev-data",
+      "fork": "https://github.com/Blockchains/kev-data",
+      "stars": 150,
+      "safe_defaults": "Advisory and KEV lookup for fingerprinted products or provided lockfiles. No traffic to the target beyond what the public scan already gathered.",
+      "execution": "advisory-lookup",
+      "owner": "cisagov",
+      "repo": "cisagov/kev-data"
+    },
+    {
+      "id": "sqlmap",
+      "name": "sqlmap",
+      "category": "web-dast",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/sqlmapproject/sqlmap",
+      "fork": "https://github.com/Blockchains/sqlmap",
+      "stars": 39080,
+      "safe_defaults": "AUTO-SKIP in the runnable job: even detect mode sends injection payloads",
+      "execution": "skip-no-safe-mode",
+      "owner": "sqlmapproject",
+      "repo": "sqlmapproject/sqlmap"
+    },
+    {
+      "id": "commix",
+      "name": "commix",
+      "category": "web-dast",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/commixproject/commix",
+      "fork": "https://github.com/Blockchains/commix",
+      "stars": 5917,
+      "safe_defaults": "AUTO-SKIP in the runnable job: sends command-injection payloads",
+      "execution": "skip-no-safe-mode",
+      "owner": "commixproject",
+      "repo": "commixproject/commix"
+    }
+  ],
+  "skipped": [
+    {
+      "repo": "nmap/nmap",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "praetorian-inc/fingerprintx",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "projectdiscovery/networkpolicy-pg",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "sullo/nikto",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "commixproject/commix",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "sqlmapproject/sqlmap",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "defparam/smuggler",
+      "reason": "Last push 2024-01-02T12:46:17Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "EnableSecurity/can-i-take-over-xyz",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "maurosoria/dirsearch",
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "tomnomnom/waybackurls",
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "hakluke/hakoriginfinder",
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "swisskyrepo/GraphQLmap",
+      "reason": "Last push 2024-03-11T15:46:30Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "duo-labs/cloudmapper",
+      "reason": "Last push 2024-07-15T08:42:49Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "wpscanteam/wpscan",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "Samuirai/droopescan",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "droope/droopescan",
+      "reason": "Last push 2024-01-19T19:58:03Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "Dionach/CMSmap",
+      "reason": "Last push 2021-12-01T05:48:48Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "PentestPad/subzy",
+      "reason": "Last push 2024-09-10T13:59:44Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "LukaSikic/subzy",
+      "reason": "Last push 2024-09-10T13:59:44Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "EdOverflow/can-i-take-over-xyz",
+      "reason": "License CC-BY-4.0 is not permissive or GPL-compatible"
+    },
+    {
+      "repo": "owasp-amass/amass",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "ice3man543/SubOver",
+      "reason": "Last push 2023-10-17T19:35:44Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "m4ll0k/takeover",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "projectdiscovery/dnsrepo",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "CaliDog/certstream-python",
+      "reason": "Last push 2024-07-25T21:58:04Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "internetstandards/Internet.nl",
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "SSB-CMS/checkdmarc",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "open-policy-agent/conftest",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "tenable/terrascan",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "stelligent/cfn_nag",
+      "reason": "Last push 2024-08-01T23:27:46Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "kube-score/kube-score",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "Shopify/kubeaudit",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "cisagov/kev-data",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "jeremylong/DependencyCheck",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "OWASP/DependencyCheck",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "package-url/purl-spec",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "AliasIO/wappalyzer",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "HidekiArno/puredns",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "CVEProject/cvelistV5",
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "github/advisory-database",
+      "reason": "License CC-BY-4.0 is not permissive or GPL-compatible"
+    },
+    {
+      "repo": "mozilla/ssl-config-generator",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "OWASP/owasp-mastg",
+      "reason": "License CC-BY-SA-4.0 is not permissive or GPL-compatible"
+    },
+    {
+      "repo": "s0md3v/JShole",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "m4ll0k/Atlas",
+      "reason": "Last push 2022-07-18T19:26:05Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "m4ll0k/WAScan",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "zmap/zgrab2",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "trufflesecurity/driftwood",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "DNS-OARC/dnscap",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "aboul3la/Sublist3r",
+      "reason": "Last push 2024-08-02T00:00:30Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "OWASP/Amass",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "projectdiscovery/retryablehttp",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "certbot/certbot",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "gitleaks/gitleaks-action",
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+    },
+    {
+      "repo": "andresriancho/w3af",
+      "reason": "Last push 2023-02-22T06:05:59Z is older than 12 months and not an official org with a current release exception"
+    },
+    {
+      "repo": "arachni/arachni",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "wpscanteam/vulnerablewordpress",
+      "reason": "Official org but stale (pushed 2017-05-26T10:09:31Z) and small"
+    },
+    {
+      "repo": "google/AFL",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "internetnl/Internet.nl",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "OWASP/GoPo",
+      "reason": "Repository not found or not visible"
+    },
+    {
+      "repo": "projectdiscovery/nuclei-ai-extension",
+      "reason": "Archived / not actively maintained"
+    },
+    {
+      "repo": "s0md3v/Blazy",
+      "reason": "Login brute-force tool \u2014 excluded from the catalogue."
+    }
+  ]
+}

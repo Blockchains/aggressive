@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Internal demo · Aggressive.ai</title>
+  <meta name="description" content="Internal end-to-end demo of the Aggressive.ai full scan visualiser. Sample data only.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://blockchains.github.io/aggressive/demo/">
+  <meta name="theme-color" content="#07080C">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body class="grid-fade">
+  <div class="demo-banner">Demo data only — not a live scan. Internal preview. <a href="../index.html">Back to the product</a></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>
+        <span class="brand-name">AGGRESSIVE.AI</span>
+        <span class="brand-tag">Internal demo</span>
+      </span>
+    </a>
+    <span class="badge">NOINDEX</span>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Internal demo</p>
+    <h1 class="glow">The full scan, end to end.</h1>
+    <p class="lede">This walk-through uses labelled sample data for a fictional host, atlas-health.example. It plays sign-in, owner verification, one Run full scan button, the live visualiser, and a merged report. Nothing here is a real finding and no dispatch token is present.</p>
+    <div id="demo-login" class="form-block bracket">
+      <p class="kicker">01 · Sign in</p>
+      <p class="disclaimer">Demo session only. The real product signs in through the Build backend (GitHub OAuth or a magic link). No secrets are in this page.</p>
+      <button class="btn" type="button" id="demo-start">Play the full experience</button>
+    </div>
+    <div id="demo-proof" class="form-block bracket" hidden>
+      <p class="kicker">02 · Owner proof</p>
+      <p class="disclaimer">DNS TXT <span class="meta">aggressive-verify=demo-not-a-secret</span> on atlas-health.example</p>
+      <p id="demo-proof-state" class="notice">Checking proof…</p>
+      <p class="kicker" style="margin-top:0.75rem">03 · Run full scan</p>
+      <p class="disclaimer">One button. No modules to select. Tools that do not apply are skipped automatically.</p>
+    </div>
+    <div id="viz-stage"></div>
+    <div id="results"></div>
+  </main>
+  <footer class="site-footer">
+    <p>Demo data. Not indexed. <a href="../index.html">Aggressive.ai</a></p>
+  </footer>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <script defer src="../assets/js/scan.js"></script>
+  <script defer src="../assets/js/site.js"></script>
+  <script defer src="../assets/js/visualiser.js"></script>
+  <script defer src="../assets/js/demo.js"></script>
+</body>
+</html>

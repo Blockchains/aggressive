@@ -1,0 +1,137 @@
+name: verified-full-scan
+
+# One comprehensive scan per verified-owner domain. No module picker.
+# Re-verifies ownership, requires consent, rate-limits, fans out by category,
+# then merges one prioritised report. Safe, non-destructive defaults only.
+# Tools with no non-destructive mode, or that do not apply, are skipped and recorded.
+# Do not run this workflow against hosts you do not own.
+# On a public repository, Actions logs and artifacts are public — Build must store reports privately.
+
+on:
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: Verified hostname (no scheme)
+        required: true
+        type: string
+      token:
+        description: Ownership token (aggressive-verify=…)
+        required: true
+        type: string
+      method:
+        description: txt or file
+        required: false
+        default: txt
+        type: string
+      consent:
+        description: Must be 'yes'
+        required: true
+        type: string
+      requested_by:
+        description: Operator id (no secrets)
+        required: false
+        type: string
+  repository_dispatch:
+    types: [verified-full-scan]
+
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
+concurrency:
+  group: full-scan-${{ github.event.inputs.domain || github.event.client_payload.domain }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    outputs:
+      domain: ${{ steps.check.outputs.domain }}
+      fingerprint: ${{ steps.check.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Re-verify owner, consent, rate limit, fingerprint
+        id: check
+        env:
+          DOMAIN: ${{ github.event.inputs.domain || github.event.client_payload.domain }}
+          TOKEN: ${{ github.event.inputs.token || github.event.client_payload.token }}
+          METHOD: ${{ github.event.inputs.method || github.event.client_payload.method || 'txt' }}
+          CONSENT: ${{ github.event.inputs.consent || github.event.client_payload.consent }}
+        run: python3 scripts/verify_and_fingerprint.py
+
+  scan:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        category:
+          - network-port
+          - web-dast
+          - fuzzing
+          - crawling
+          - api
+          - tls
+          - cloud
+          - secrets
+          - cms
+          - subdomain
+          - dns
+          - email
+          - container-iac
+          - cve-kev
+          - recon-util
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run category with safe defaults
+        env:
+          DOMAIN: ${{ needs.verify.outputs.domain }}
+          FINGERPRINT: ${{ needs.verify.outputs.fingerprint }}
+          CATEGORY: ${{ matrix.category }}
+        run: python3 scripts/run_category.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fragment-${{ matrix.category }}
+          path: out/${{ matrix.category }}.json
+          if-no-files-found: warn
+
+  merge:
+    needs: [verify, scan]
+    if: always() && needs.verify.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fragment-*
+          path: fragments
+          merge-multiple: true
+      - name: Merge one report
+        env:
+          DOMAIN: ${{ needs.verify.outputs.domain }}
+        run: python3 scripts/merge_report.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-scan-report
+          path: out/report.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-scan-report-md
+          path: out/report.md
+      - name: Job summary (counts only — no raw evidence on public logs)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, os
+          p = pathlib.Path("out/report.json")
+          d = json.loads(p.read_text()) if p.exists() else {}
+          findings = d.get("findings") or []
+          skips = d.get("skipped") or []
+          print("### Full scan", d.get("domain",""))
+          print()
+          print(f"Findings: {len(findings)}  Skipped tools: {len(skips)}")
+          print()
+          print("Raw evidence is in the artifact, not in this summary (public repos expose logs).")
+          PY

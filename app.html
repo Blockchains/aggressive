@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Operator dashboard · Aggressive.ai</title>
+  <meta name="description" content="Prove you own a domain and run the single most comprehensive automated scan. One button. One report.">
+  <link rel="canonical" href="https://blockchains.github.io/aggressive/app.html">
+  <meta name="theme-color" content="#07080C">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aggressive.ai">
+  <meta property="og:title" content="Operator dashboard · Aggressive.ai">
+  <meta property="og:description" content="Prove you own a domain and run the single most comprehensive automated scan. One button. One report.">
+  <meta property="og:url" content="https://blockchains.github.io/aggressive/app.html">
+  <meta property="og:image" content="https://blockchains.github.io/aggressive/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Operator dashboard · Aggressive.ai">
+  <meta name="twitter:description" content="Prove you own a domain and run the single most comprehensive automated scan. One button. One report.">
+  <meta name="twitter:image" content="https://blockchains.github.io/aggressive/og.jpg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Aggressive.ai","url":"https://blockchains.github.io/aggressive/","description":"Prove you own a domain and run the single most comprehensive automated scan. One button. One report."},{"@type":"Organization","name":"Aggressive.ai","url":"https://aggressive.ai/","logo":"https://blockchains.github.io/aggressive/favicon.svg"}]}</script>
+  
+</head>
+<body class="grid-fade">
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>
+      <span class="brand-name">AGGRESSIVE.AI</span>
+      <span class="brand-tag">Threat intel + surface testing</span>
+    </span>
+  </a>
+  <div class="header-right">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Scan</a>
+      <a href="tools.html">Tools</a>
+      <a href="compare.html">Compare</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="msp.html">MSP</a>
+      <a href="login.html" aria-current="page">Sign in</a>
+    </nav>
+    <span class="badge">NO LOGIN TO START</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Operator</p>
+  <h1 class="glow">Run the full scan.</h1>
+  <p class="lede">One button queues every tool in the catalogue against a host you have proven you own. Tools that do not apply are skipped automatically. Findings land in a single prioritised report.</p>
+  <div id="dash-banner" class="banner" hidden></div>
+  <div id="dashboard">
+    <div id="dash-main" class="dash-grid">
+      <section class="bracket form-block">
+        <p class="kicker">Verified host</p>
+        <label class="kicker" for="dash-host">Domain</label>
+        <input id="dash-host" type="text" placeholder="www.example.com" value="" autocapitalize="none" autocomplete="off" spellcheck="false">
+        <div class="actions">
+          <button type="button" class="btn ghost" id="dash-issue">Issue proof</button>
+          <button type="button" class="btn ghost" id="dash-check">Re-check TXT</button>
+        </div>
+        <div id="dash-proof" hidden>
+          <p class="kicker" style="margin-top:0.75rem">DNS TXT</p>
+          <div class="token-box" data-txt></div>
+          <p class="kicker" style="margin-top:0.75rem">File</p>
+          <p class="meta" data-file></p>
+          <div class="token-box" data-file-body></div>
+        </div>
+        <label class="consent">
+          <input id="dash-consent" type="checkbox">
+          <span>I am the owner or authorised operator of this domain. I authorise Aggressive.ai to run a non-destructive full catalogue scan against this host, re-check ownership first, and store a report I can export. I understand this is not a penetration test, not exploit validation, and not a guarantee of safety. I accept the <a href="terms.html">terms</a>.</span>
+        </label>
+        <div class="actions">
+          <button type="button" class="btn" id="dash-active">Run full scan</button>
+          <button type="button" class="btn ghost" id="dash-passive">Public scan only</button>
+        </div>
+        <p id="dash-status" class="notice"></p>
+        <p class="disclaimer"><span class="needs-backend">Needs backend</span> The full scan is dispatched by the server with a secret this page never sees. GitHub Pages cannot dispatch it.</p>
+      </section>
+      <section class="bracket form-block">
+        <p class="kicker">What runs</p>
+        <h2>The whole catalogue, or a skip.</h2>
+        <p class="disclaimer">There is nothing to select. After a fingerprint of the host, tools that need WordPress, a Kubernetes control plane, cloud credentials, or a linked repo are skipped when that context is absent. Tools that have no non-destructive mode are skipped and listed in the report with the reason. See the <a href="tools.html">tool catalogue</a> (informational only).</p>
+      </section>
+    </div>
+    <ol class="agents" aria-label="Scan agents">
+      <li data-agent="recon"><span class="n">01</span><span class="name">Recon</span><span class="st">Idle</span></li>
+      <li data-agent="transport"><span class="n">02</span><span class="name">Transport</span><span class="st">Idle</span></li>
+      <li data-agent="headers"><span class="n">03</span><span class="name">Headers</span><span class="st">Idle</span></li>
+      <li data-agent="session"><span class="n">04</span><span class="name">Session</span><span class="st">Idle</span></li>
+      <li data-agent="surface"><span class="n">05</span><span class="name">Surface</span><span class="st">Idle</span></li>
+      <li data-agent="exposure"><span class="n">06</span><span class="name">Exposure</span><span class="st">Idle</span></li>
+      <li data-agent="validator"><span class="n">07</span><span class="name">Validator</span><span class="st">Idle</span></li>
+    </ol>
+    <div id="viz-stage"></div>
+    <div id="results"></div>
+  </div>
+</main>
+<footer class="site-footer">
+  <p id="visitors" class="visitors" hidden>Visitors: —</p>
+  <p>A quiet result is not proof a host is safe. Public scans read only what is already public. The full scan runs only on a host you have proven you own.</p>
+  <p>
+    <a href="terms.html">Terms</a> ·
+    <a href="tools.html">Tool catalogue</a> ·
+    <a href="https://github.com/Blockchains/aggressive">Source</a> ·
+    <a href="https://aggressive.ai">aggressive.ai</a>
+    · © <span id="year">2026</span> Aggressive.ai
+  </p>
+</footer>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script src="assets/js/scan.js" defer></script>
+<script src="assets/js/visualiser.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+
+</body></html>

@@ -1,0 +1,10 @@
+Aggressive.ai incorporates or calls, with attribution:
+
+- MDN HTTP Observatory (Mozilla Public License 2.0) via the public API at observatory-api.mdn.mozilla.net
+- CISA Known Exploited Vulnerabilities catalog (CC0) via cisagov/kev-data
+- OSV (Apache 2.0) via api.osv.dev
+- Certificate Transparency via crt.sh and the SSLMate Cert Spotter API
+- DNS-over-HTTPS via Cloudflare and Google
+- Three.js (MIT) from the jsDelivr CDN on visualiser pages
+
+Catalogued third-party scanners remain under their own licences. See data/tools.json. Exploit, injection and brute-force tools are catalogued but not executed.
