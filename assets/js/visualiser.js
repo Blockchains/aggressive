@@ -437,7 +437,9 @@ class Visualiser {
       const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.95 }));
       this.nodeGroup.add(mesh);
       n.mesh = mesh;
-      const show = this.nodes.filter((x) => x.kind !== "core").indexOf(n) < (this.narrow() ? 8 : 14);
+      const rank = this.nodes.filter((x) => x.kind !== "core").indexOf(n);
+      const show = rank < 8;
+      if (!show) mesh.material.opacity = 0.35;
       if (show) {
         const div = el("div", { class: "viz-label", text: n.label });
         const obj = new CSS2DObject(div);
@@ -727,38 +729,51 @@ class Visualiser {
     const host = this.canvasWrap.getBoundingClientRect();
     const cx = host.left + host.width / 2;
     const cy = host.top + host.height / 2;
-    const labels = [];
-    if (this._coreLabel && this._coreLabel.element) labels.push({ d: this._coreLabel.element, core: true });
-    this.nodes.forEach((n) => { if (n.div) labels.push({ d: n.div, core: false }); });
-    labels.forEach((item) => {
-      const r = item.d.getBoundingClientRect();
-      item.x = r.left; item.y = r.top; item.w = r.width; item.h = r.height;
-      item.ox = 0; item.oy = item.core ? -12 : -8;
+    const radius = Math.min(host.width, host.height) * 0.42;
+    // Core stays on the globe. At most eight other labels are fanned onto a ring.
+    if (this._coreLabel && this._coreLabel.element) {
+      this._coreLabel.element.style.transform = "translate(-50%, -130%)";
+      this._coreLabel.element.style.opacity = "1";
+    }
+    const labeled = this.nodes.filter((n) => n.div && n.kind !== "core").slice(0, 8);
+    const items = labeled.map((n) => {
+      const r = n.div.getBoundingClientRect();
+      return { n, d: n.div, x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height };
     });
-    for (let pass = 0; pass < 8; pass++) {
-      for (let i = 0; i < labels.length; i++) {
-        for (let j = i + 1; j < labels.length; j++) {
-          const a = labels[i], b = labels[j];
-          if (a.x < b.x + b.w + 4 && a.x + a.w + 4 > b.x && a.y < b.y + b.h + 4 && a.y + a.h + 4 > b.y) {
-            const acx = a.x + a.w / 2, acy = a.y + a.h / 2;
-            const bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
-            let dx = bcx - acx, dy = bcy - acy;
-            const len = Math.hypot(dx, dy) || 1;
-            const push = (Math.min(a.w, b.w) * 0.22) + 6;
-            if (!b.core) { b.ox += (dx / len) * push; b.oy += (dy / len) * push; b.x += (dx / len) * push; b.y += (dy / len) * push; }
-            if (!a.core) { a.ox -= (dx / len) * push; a.oy -= (dy / len) * push; a.x -= (dx / len) * push; a.y -= (dy / len) * push; }
-          }
+    // Sort by angle around the core and enforce a minimum gap so names never stack.
+    items.forEach((it) => {
+      it.ang = Math.atan2(it.y - cy, it.x - cx);
+    });
+    items.sort((a, b) => a.ang - b.ang);
+    const minGap = (Math.PI * 2) / Math.max(8, items.length);
+    for (let pass = 0; pass < 6; pass++) {
+      for (let i = 0; i < items.length; i++) {
+        const a = items[i];
+        const b = items[(i + 1) % items.length];
+        let gap = b.ang - a.ang;
+        if (gap <= 0) gap += Math.PI * 2;
+        if (gap < minGap) {
+          const push = (minGap - gap) / 2;
+          a.ang -= push;
+          b.ang += push;
         }
       }
     }
-    labels.forEach((item) => {
-      // Keep labels inside the square stage
-      const pad = 4;
-      const nx = Math.min(host.right - pad - item.w, Math.max(host.left + pad, item.x));
-      const ny = Math.min(host.bottom - pad - item.h, Math.max(host.top + pad, item.y));
-      item.ox += nx - item.x;
-      item.oy += ny - item.y;
-      item.d.style.transform = "translate(calc(-50% + " + item.ox.toFixed(1) + "px), calc(-120% + " + item.oy.toFixed(1) + "px))";
+    items.forEach((it) => {
+      const x = cx + Math.cos(it.ang) * radius;
+      const y = cy + Math.sin(it.ang) * radius;
+      const ox = x - it.x;
+      const oy = y - it.y;
+      it.d.style.transform = "translate(calc(-50% + " + ox.toFixed(1) + "px), calc(-50% + " + oy.toFixed(1) + "px))";
+      it.d.style.opacity = "1";
+      it.d.classList.remove("is-faded");
+    });
+    // Any leftover labelled nodes (should be none) fade out of the way.
+    this.nodes.forEach((n) => {
+      if (n.div && !labeled.includes(n)) {
+        n.div.classList.add("is-faded");
+        n.div.style.opacity = "0.22";
+      }
     });
   }
 

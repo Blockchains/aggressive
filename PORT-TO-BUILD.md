@@ -19,6 +19,7 @@ Do not start from a blank app. Import or faithfully match this repo, then publis
 - Live visualiser while the full scan runs (Three.js globe with a 2D fallback, 60fps, no horizontal scroll from 320px, honours `prefers-reduced-motion`). Stream job progress from Actions via the backend (`GET /api/scans/:id`). Findings flare by severity, with a terminal feed, input/output stream, animated risk score, and a finish sequence that resolves into the report.
 - One merged, deduplicated, prioritised report (severity, evidence, copy-paste fixes). Export Markdown, JSON, print-to-PDF.
 - `/tools` is informational only.
+- `/coverage` is the framework coverage matrix (OWASP WSTG v4.2, API Top 10 2023, ASVS 4.0.3 L1/L2 external checks, CIS Controls v8, NIST CSF 2.0 external outcomes, ATT&CK Reconnaissance and Initial Access). Source: `data/coverage.json`.
 - `/demo/` is an internal, noindex walk-through with labelled sample data. Keep it off the sitemap and out of production nav, or protect it.
 - `/compare`, `/pricing`, `/msp`, `/login`, `/app`, `/terms`.
 - Scout is free. Watch $29 / domain / month and Command $99 / month for 10 domains, then $8 each, are **starter figures** — keep them in one config and confirm before taking payment.
@@ -34,7 +35,9 @@ Put secrets only in Build env or Actions secrets. Never in the browser bundle.
 - Mail for magic links and monitoring alerts. If mail is not connected, say so honestly; never pretend a message was sent.
 - Store full-scan reports privately. Do not rely on public Actions logs.
 
-The workflow is `.github/workflows/verified-full-scan.yml`. Safe defaults only. Do not enable exploit, injection, or brute-force tools.
+The workflow is `.github/workflows/verified-full-scan.yml`. It fans out by category (including identity, js-analysis and threat-intel). Safe defaults only. First-party detectors in `scripts/detectors.py` cover CSP/clickjacking, host-header reflection, a short open-redirect probe, exposed `.git`/`.env`/backups, DNS AXFR, service banners, IPv6 HTTPS, OIDC/OAuth/SAML discovery, SMTP STARTTLS and JWT decode. Do not enable exploit, injection, smuggling, cache-poisoning, credential, or brute-force tools.
+
+The catalogue in `data/tools.json` is queued in one Run full scan. Tools auto-skip when they do not apply or have no non-destructive mode. Items that cannot be done safely are listed on `/coverage` and in `data/coverage.json` under `cannot_do_safely`.
 
 ## SEO and domain
 

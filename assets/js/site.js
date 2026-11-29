@@ -504,6 +504,123 @@
     });
   };
 
+
+  AGG.bindCoveragePage = async function () {
+    const cards = document.getElementById("coverage-cards");
+    const mount = document.getElementById("coverage-mount");
+    if (!cards || !mount) return;
+    const note = document.getElementById("coverage-summary-note");
+    try {
+      const res = await fetch("data/coverage.json", { credentials: "omit" });
+      if (!res.ok) throw new Error("coverage.json " + res.status);
+      const data = await res.json();
+      const frameworks = data.frameworks || [];
+      if (note) {
+        note.textContent = "Catalogue: " + (data.catalogue_tools || "—") + " tools. Generated " + (data.generated || "") + ". " + (data.note || "");
+      }
+      cards.replaceChildren();
+      frameworks.forEach((fw) => {
+        const s = fw.stats || {};
+        const art = document.createElement("article");
+        art.className = "pillar coverage-card";
+        const h = document.createElement("h2");
+        h.textContent = fw.name;
+        const pct = document.createElement("p");
+        pct.className = "pct";
+        pct.textContent = (s.pct_of_external != null ? s.pct_of_external : s.pct_of_all) + "%";
+        const sub = document.createElement("p");
+        sub.className = "kicker";
+        sub.textContent = "of externally testable controls (covered + partial)";
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = "Fully covered " + (s.pct_fully_covered_of_external || 0) + "% of external. Of all official controls in this matrix: " + (s.pct_of_all || 0) + "%. " +
+          (s.covered || 0) + " covered, " + (s.partial || 0) + " partial, " + (s.unsafe || 0) + " unsafe, " + (s.not_external || 0) + " not external.";
+        if (s.pct_of_official_l1 != null) {
+          meta.textContent += " Versus official ASVS L1 (" + fw.official_l1_total + "): " + s.pct_of_official_l1 + "%. Versus official L2 (" + fw.official_l2_total + "): " + s.pct_of_official_l2 + "%.";
+        }
+        const src = document.createElement("p");
+        src.className = "disclaimer";
+        if (fw.source) {
+          const a = document.createElement("a");
+          a.href = fw.source;
+          a.textContent = "Official source";
+          src.appendChild(a);
+        }
+        art.appendChild(h);
+        art.appendChild(pct);
+        art.appendChild(sub);
+        art.appendChild(meta);
+        if (fw.note) {
+          const n = document.createElement("p");
+          n.className = "disclaimer";
+          n.textContent = fw.note;
+          art.appendChild(n);
+        }
+        art.appendChild(src);
+        cards.appendChild(art);
+      });
+      mount.replaceChildren();
+      frameworks.forEach((fw) => {
+        const sec = document.createElement("section");
+        sec.className = "section-block";
+        const h = document.createElement("h2");
+        h.id = "fw-" + fw.id;
+        h.textContent = fw.name;
+        sec.appendChild(h);
+        const table = document.createElement("table");
+        table.className = "coverage-table";
+        const thead = document.createElement("thead");
+        const hr = document.createElement("tr");
+        ["Control", "Status", "Tools", "Note"].forEach((lab) => {
+          const th = document.createElement("th");
+          th.textContent = lab;
+          hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        const tb = document.createElement("tbody");
+        (fw.controls || []).forEach((c) => {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          const id = document.createElement("strong");
+          id.textContent = c.id;
+          td1.appendChild(id);
+          td1.appendChild(document.createTextNode(" " + (c.name || "")));
+          const td2 = document.createElement("td");
+          const pill = document.createElement("span");
+          const st = c.status || "";
+          pill.className = "status-pill status-" + st;
+          pill.textContent = st.replace("-", " ");
+          td2.appendChild(pill);
+          const td3 = document.createElement("td");
+          td3.className = "tools";
+          td3.textContent = (c.tools || []).join(", ") || "—";
+          const td4 = document.createElement("td");
+          td4.textContent = c.note || "";
+          tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        sec.appendChild(table);
+        mount.appendChild(sec);
+      });
+      const cannot = document.getElementById("cannot-list");
+      if (cannot) {
+        cannot.replaceChildren();
+        (data.cannot_do_safely || []).forEach((item) => {
+          const li = document.createElement("li");
+          const s = document.createElement("strong");
+          s.textContent = item.item || "";
+          li.appendChild(s);
+          li.appendChild(document.createTextNode(" — " + (item.reason || "")));
+          cannot.appendChild(li);
+        });
+      }
+    } catch (err) {
+      if (note) note.textContent = "The coverage matrix could not be loaded.";
+    }
+  };
+
   AGG.bindToolsPage = async function () {
     const mount = document.getElementById("tools-mount");
     const summary = document.getElementById("tools-summary");
@@ -626,6 +743,7 @@
     AGG.bindLogin();
     AGG.bindDashboard();
     AGG.bindToolsPage();
+    AGG.bindCoveragePage();
     AGG.bindHomePreview();
     const y = document.getElementById("year");
     if (y) y.textContent = String(new Date().getUTCFullYear());

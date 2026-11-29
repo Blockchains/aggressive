@@ -82,6 +82,9 @@ jobs:
           - container-iac
           - cve-kev
           - recon-util
+          - identity
+          - js-analysis
+          - threat-intel
     steps:
       - uses: actions/checkout@v4
 
@@ -101,6 +104,57 @@ jobs:
           pip install --user "git+https://github.com/Blockchains/dirsearch.git"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+
+      - name: Install ssh-audit and enum4linux-ng (network-port)
+        if: matrix.category == 'network-port'
+        run: |
+          pip install --user "git+https://github.com/Blockchains/ssh-audit.git"
+          pip install --user "git+https://github.com/Blockchains/enum4linux-ng.git"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install dnsrecon (dns)
+        if: matrix.category == 'dns'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dnsutils
+          pip install --user "git+https://github.com/Blockchains/dnsrecon.git"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install cloud checks (cloud)
+        if: matrix.category == 'cloud'
+        run: |
+          pip install --user "git+https://github.com/Blockchains/S3Scanner.git"
+          git clone --depth 1 https://github.com/Blockchains/cloud_enum.git vendor/cloud_enum
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Install jwt_tool (identity)
+        if: matrix.category == 'identity'
+        run: |
+          git clone --depth 1 https://github.com/Blockchains/jwt_tool.git vendor/jwt_tool
+      - name: Install retire.js (js-analysis)
+        if: matrix.category == 'js-analysis'
+        run: |
+          npm install --prefix vendor/retire retire
+          echo "$GITHUB_WORKSPACE/vendor/retire/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install theHarvester and gowitness (recon-util)
+        if: matrix.category == 'recon-util'
+        run: |
+          pip install --user "git+https://github.com/Blockchains/theHarvester.git"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          # gowitness is optional; skip install if Go cannot fetch a release quickly
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium-browser || sudo apt-get install -y -qq chromium || true
+      - name: Check out ipsum feed (threat-intel)
+        if: matrix.category == 'threat-intel'
+        run: |
+          git clone --depth 1 https://github.com/Blockchains/ipsum.git vendor/ipsum
+      - name: Install grpcurl (api)
+        if: matrix.category == 'api'
+        run: |
+          if command -v go >/dev/null; then
+            git clone --depth 1 https://github.com/Blockchains/grpcurl.git vendor/grpcurl
+            mkdir -p "$HOME/.local/bin"
+            (cd vendor/grpcurl && go build -o "$HOME/.local/bin/grpcurl" ./cmd/grpcurl) || true
+            echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          fi
+
       - name: Run category with safe defaults
         env:
           DOMAIN: ${{ needs.verify.outputs.domain }}
@@ -114,6 +168,12 @@ jobs:
           name: fragment-${{ matrix.category }}
           path: out/${{ matrix.category }}.json
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.category == 'recon-util'
+        with:
+          name: screenshots-${{ matrix.category }}
+          path: out/shots/
+          if-no-files-found: ignore
 
   merge:
     needs: [verify, scan]

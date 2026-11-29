@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-29",
   "org": "Blockchains",
-  "count": 125,
+  "count": 153,
   "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues every tool. Tools auto-skip when they do not apply or have no non-destructive mode.",
   "tools": [
     {
@@ -1631,6 +1631,380 @@
       "execution": "dirsearch-common",
       "owner": "maurosoria",
       "repo": "maurosoria/dirsearch"
+    },
+    {
+      "id": "inql",
+      "name": "InQL",
+      "category": "api",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/doyensec/inql",
+      "fork": "https://github.com/Blockchains/inql",
+      "stars": 1817,
+      "safe_defaults": "Catalogue only on Actions: InQL is a Burp Suite extension. GraphQL fingerprint uses graphw00f and graphql-cop when an endpoint is found. No GraphQL attack queries.",
+      "execution": "skip-without-context",
+      "owner": "doyensec",
+      "repo": "doyensec/inql"
+    },
+    {
+      "id": "gowitness",
+      "name": "gowitness",
+      "category": "recon-util",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/sensepost/gowitness",
+      "fork": "https://github.com/Blockchains/gowitness",
+      "stars": 4570,
+      "safe_defaults": "Verified host only. Single URL screenshot of the owned homepage. Screenshot is stored as a private artifact, never printed in public logs.",
+      "execution": "screenshot-one",
+      "owner": "sensepost",
+      "repo": "sensepost/gowitness"
+    },
+    {
+      "id": "ssh-audit",
+      "name": "ssh-audit",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/jtesta/ssh-audit",
+      "fork": "https://github.com/Blockchains/ssh-audit",
+      "stars": 4352,
+      "safe_defaults": "Verified host only. Audit SSH on port 22 (and other fingerprinted SSH ports). No brute-force, no auth attempts.",
+      "execution": "ssh-audit-safe",
+      "owner": "jtesta",
+      "repo": "jtesta/ssh-audit"
+    },
+    {
+      "id": "retire-js",
+      "name": "retire.js",
+      "category": "js-analysis",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/RetireJS/retire.js",
+      "fork": "https://github.com/Blockchains/retire.js",
+      "stars": 4218,
+      "safe_defaults": "Verified host only. Scan JavaScript URLs already observed on the owned host for known library CVEs. No exploit payloads.",
+      "execution": "retire-js",
+      "owner": "RetireJS",
+      "repo": "RetireJS/retire.js"
+    },
+    {
+      "id": "s3scanner",
+      "name": "S3Scanner",
+      "category": "cloud",
+      "license": "MIT",
+      "upstream": "https://github.com/sa7mon/S3Scanner",
+      "fork": "https://github.com/Blockchains/S3Scanner",
+      "stars": 3184,
+      "safe_defaults": "Verified host only. Check a handful of bucket names derived from the owned domain. No large wordlist, no write attempts.",
+      "execution": "s3-derived-names",
+      "owner": "sa7mon",
+      "repo": "sa7mon/S3Scanner"
+    },
+    {
+      "id": "cloud-enum",
+      "name": "cloud_enum",
+      "category": "cloud",
+      "license": "MIT",
+      "upstream": "https://github.com/initstring/cloud_enum",
+      "fork": "https://github.com/Blockchains/cloud_enum",
+      "stars": 2173,
+      "safe_defaults": "Verified host only. Keyword is the registrable domain label. Time-capped. No credentialed API calls.",
+      "execution": "cloud-enum-keyword",
+      "owner": "initstring",
+      "repo": "initstring/cloud_enum"
+    },
+    {
+      "id": "git-dumper",
+      "name": "git-dumper",
+      "category": "secrets",
+      "license": "MIT",
+      "upstream": "https://github.com/arthaud/git-dumper",
+      "fork": "https://github.com/Blockchains/git-dumper",
+      "stars": 2713,
+      "safe_defaults": "The full repository dumper is not executed. Exposed .git/.env/backup paths are detected by the first-party exposure probe only.",
+      "execution": "git-detect-only",
+      "owner": "arthaud",
+      "repo": "arthaud/git-dumper"
+    },
+    {
+      "id": "sourcemapper",
+      "name": "sourcemapper",
+      "category": "js-analysis",
+      "license": "BSD-3-Clause",
+      "upstream": "https://github.com/denandz/sourcemapper",
+      "fork": "https://github.com/Blockchains/sourcemapper",
+      "stars": 1475,
+      "safe_defaults": "Verified host only. If a sourceMappingURL is observed on the owned host, fetch the map and report whether sources are exposed. Maps are not printed in public logs.",
+      "execution": "sourcemap-if-found",
+      "owner": "denandz",
+      "repo": "denandz/sourcemapper"
+    },
+    {
+      "id": "dnsrecon",
+      "name": "dnsrecon",
+      "category": "dns",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/darkoperator/dnsrecon",
+      "fork": "https://github.com/Blockchains/dnsrecon",
+      "stars": 3097,
+      "safe_defaults": "Verified host only. Standard record enumeration and AXFR attempt against the domain's own name servers. No dictionary brute-force.",
+      "execution": "dnsrecon-std-axfr",
+      "owner": "darkoperator",
+      "repo": "darkoperator/dnsrecon"
+    },
+    {
+      "id": "web-cache-vulnerability-scanner",
+      "name": "Web Cache Vulnerability Scanner",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/Hackmanit/Web-Cache-Vulnerability-Scanner",
+      "fork": "https://github.com/Blockchains/Web-Cache-Vulnerability-Scanner",
+      "stars": 1216,
+      "safe_defaults": "Not executed. Cache-poisoning tests can persist attacker-controlled responses on production caches.",
+      "execution": "skip-no-safe-mode",
+      "owner": "Hackmanit",
+      "repo": "Hackmanit/Web-Cache-Vulnerability-Scanner"
+    },
+    {
+      "id": "grpcurl",
+      "name": "grpcurl",
+      "category": "api",
+      "license": "MIT",
+      "upstream": "https://github.com/fullstorydev/grpcurl",
+      "fork": "https://github.com/Blockchains/grpcurl",
+      "stars": 12893,
+      "safe_defaults": "Verified host only. If gRPC is fingerprinted, try server reflection over TLS. No method invocation other than reflection, no fuzzing.",
+      "execution": "grpc-reflect",
+      "owner": "fullstorydev",
+      "repo": "fullstorydev/grpcurl"
+    },
+    {
+      "id": "websocat",
+      "name": "websocat",
+      "category": "api",
+      "license": "MIT",
+      "upstream": "https://github.com/vi/websocat",
+      "fork": "https://github.com/Blockchains/websocat",
+      "stars": 8764,
+      "safe_defaults": "Verified host only. If a WebSocket upgrade is advertised, complete one handshake and disconnect. No fuzzing or message injection.",
+      "execution": "ws-handshake",
+      "owner": "vi",
+      "repo": "vi/websocat"
+    },
+    {
+      "id": "enum4linux-ng",
+      "name": "enum4linux-ng",
+      "category": "network-port",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/cddmp/enum4linux-ng",
+      "fork": "https://github.com/Blockchains/enum4linux-ng",
+      "stars": 1700,
+      "safe_defaults": "Verified host only, and only if TCP 445/139 accepted a connection. Null-session information only. No password attacks, no RID cycling.",
+      "execution": "smb-null-info",
+      "owner": "cddmp",
+      "repo": "cddmp/enum4linux-ng"
+    },
+    {
+      "id": "jwt-tool",
+      "name": "jwt_tool",
+      "category": "identity",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/ticarpi/jwt_tool",
+      "fork": "https://github.com/Blockchains/jwt_tool",
+      "stars": 6832,
+      "safe_defaults": "Decode and inspect JWTs already observed on the owned host. No key cracking, no alg=none or kid-injection exploits. Maintenance exception: last upstream push older than 12 months; still the widely used decode/audit toolkit, no maintained successor of the same scope.",
+      "execution": "jwt-decode-only",
+      "owner": "ticarpi",
+      "repo": "ticarpi/jwt_tool"
+    },
+    {
+      "id": "crlfuzz",
+      "name": "crlfuzz",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/dwisiswant0/crlfuzz",
+      "fork": "https://github.com/Blockchains/crlfuzz",
+      "stars": 1577,
+      "safe_defaults": "Not executed. CRLF tests send header-injection payloads.",
+      "execution": "skip-no-safe-mode",
+      "owner": "dwisiswant0",
+      "repo": "dwisiswant0/crlfuzz"
+    },
+    {
+      "id": "csp-evaluator",
+      "name": "csp-evaluator",
+      "category": "web-dast",
+      "license": "Apache-2.0",
+      "upstream": "https://github.com/google/csp-evaluator",
+      "fork": "https://github.com/Blockchains/csp-evaluator",
+      "stars": 407,
+      "safe_defaults": "Evaluate the Content-Security-Policy already present on the owned homepage. First-party parser always runs; this library is used when Node is available.",
+      "execution": "csp-eval",
+      "owner": "google",
+      "repo": "google/csp-evaluator"
+    },
+    {
+      "id": "ipsum",
+      "name": "ipsum",
+      "category": "threat-intel",
+      "license": "Unlicense",
+      "upstream": "https://github.com/stamparm/ipsum",
+      "fork": "https://github.com/Blockchains/ipsum",
+      "stars": 2424,
+      "safe_defaults": "Passive enrichment: check resolved public IPs of the owned host against the ipsum daily bad-IP feed. No outbound scanning of third-party addresses.",
+      "execution": "ipsum-enrich",
+      "owner": "stamparm",
+      "repo": "stamparm/ipsum"
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "category": "recon-util",
+      "license": "GPL-2.0",
+      "upstream": "https://github.com/laramies/theHarvester",
+      "fork": "https://github.com/Blockchains/theHarvester",
+      "stars": 18479,
+      "safe_defaults": "Verified domain only. Limited public sources (crtsh and equivalent), result cap 50. No credentialed APIs, no brute-force.",
+      "execution": "harvester-passive",
+      "owner": "laramies",
+      "repo": "laramies/theHarvester"
+    },
+    {
+      "id": "aggressive-csp-clickjacking",
+      "name": "CSP and clickjacking headers",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "Parse CSP, X-Frame-Options, CORS and related headers on the owned homepage.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-host-header",
+      "name": "Host header reflection",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "One GET with Host: not-the-owner.invalid. Reports reflection only. No cache poisoning and no smuggling.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-open-redirect",
+      "name": "Open redirect (safe probe)",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "A short list of common parameter names on the homepage, destination https://example.com/. No fuzz wordlist.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-exposure",
+      "name": "Exposed .git, .env and backups",
+      "category": "web-dast",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "GET a fixed allowlist of well-known sensitive paths. No large discovery wordlist and no .git dump.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-axfr",
+      "name": "DNS zone transfer",
+      "category": "dns",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "AXFR against the domain's own name servers only, truncated so the zone is not copied into logs.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-banners",
+      "name": "Service banners",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "TCP connect and banner grab on a short list of common ports of the owned host. No UDP SNMP community guessing, no auth.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-ipv6",
+      "name": "IPv6 HTTPS",
+      "category": "network-port",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "Resolve AAAA and attempt HTTPS with SNI to each published address. No IPv6 attack toolkit.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-oidc-oauth",
+      "name": "OIDC, OAuth and SAML discovery",
+      "category": "identity",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "Fetch well-known OIDC/OAuth discovery and common SAML metadata paths. No token replay, no auth bypass.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-smtp",
+      "name": "SMTP banner and STARTTLS",
+      "category": "email",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "Banner plus EHLO/STARTTLS on 25/587/465. No VRFY, EXPN, relay tests or message sending.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
+    },
+    {
+      "id": "aggressive-jwt-decode",
+      "name": "JWT decode (observed tokens)",
+      "category": "identity",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "Base64-decode JWTs already in cookies or headers. No cracking and no header-injection exploits.",
+      "execution": "first-party",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
     }
   ],
   "skipped": [
@@ -1865,6 +2239,54 @@
     {
       "repo": "s0md3v/Blazy",
       "reason": "Login brute-force tool \u2014 excluded from the catalogue."
+    },
+    {
+      "repo": "neex/http2smugl",
+      "reason": "HTTP/2 smuggling can desynchronise production proxies; last push older than 12 months. Not executed."
+    },
+    {
+      "repo": "GerbenJavado/LinkFinder",
+      "reason": "Not actively maintained (last push older than 12 months). JS endpoint extraction is covered by the maintained jsluice fork."
+    },
+    {
+      "repo": "m4ll0k/SecretFinder",
+      "reason": "Not actively maintained. JS secret extraction is covered by jsluice, gitleaks and trufflehog."
+    },
+    {
+      "repo": "jetmore/swaks",
+      "reason": "Not actively maintained. SMTP banner and STARTTLS are covered by the first-party SMTP probe."
+    },
+    {
+      "repo": "devanshbatham/OpenRedireX",
+      "reason": "Not actively maintained; it is a fuzzer. Open redirects are checked with a short first-party probe."
+    },
+    {
+      "repo": "PalindromeLabs/STEWS",
+      "reason": "Not actively maintained. WebSocket handshake uses the maintained websocat fork, detection only."
+    },
+    {
+      "repo": "fgont/ipv6toolkit",
+      "reason": "Not actively maintained; the toolkit includes attack utilities. IPv6 is covered by a first-party AAAA + HTTPS check."
+    },
+    {
+      "repo": "0xInfection/XSRFProbe",
+      "reason": "CSRF exploitation toolkit \u2014 not executed. Cookie and header posture is checked instead."
+    },
+    {
+      "repo": "MISP/misp-warninglists",
+      "reason": "No documented SPDX license on the repository. Threat-intel enrichment uses the Unlicense ipsum feed instead."
+    },
+    {
+      "repo": "smicallef/spiderfoot",
+      "reason": "Too heavy for the Actions runner (broad OSINT platform, many API keys). Not forked."
+    },
+    {
+      "repo": "lanmaster53/recon-ng",
+      "reason": "Too heavy for the Actions runner; most modules need third-party API keys. Not forked."
+    },
+    {
+      "repo": "swisskyrepo/SSRFmap",
+      "reason": "SSRF exploitation tool \u2014 not forked, not executed."
     }
   ]
 }

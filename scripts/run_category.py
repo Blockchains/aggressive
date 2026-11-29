@@ -9,7 +9,8 @@ try:
 except Exception:
     FINGERPRINT = {}
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+Path = pathlib.Path
+ROOT = Path(__file__).resolve().parents[1]
 catalogue = json.loads((ROOT / "data/tools.json").read_text())
 tools = [t for t in catalogue.get("tools") or [] if t.get("category") == CATEGORY]
 out = {"category": CATEGORY, "domain": DOMAIN, "tools": [], "findings": [], "skipped": []}
@@ -272,6 +273,246 @@ for tool in tools:
             findings.append({"sev": "high", "title": "Content-Security-Policy not present on the fingerprint fetch", "tool": tool.get("name")})
         add_ok(tool, "header fingerprint from the verify step (no exploit templates)", findings)
         continue
+
+    if exe == "first-party":
+        from detectors import run_detector
+        findings, output = run_detector(tool.get("id"), DOMAIN, FINGERPRINT)
+        add_ok(tool, output, findings)
+        continue
+    if exe == "git-detect-only":
+        add_skip(tool, "The git-dumper checkout is not executed. Exposed .git detection is performed by aggressive-exposure.")
+        continue
+    if exe == "jwt-decode-only":
+        from detectors import run_detector
+        findings, output = run_detector("aggressive-jwt-decode", DOMAIN, FINGERPRINT)
+        jwt = shutil.which("jwt_tool") or (Path("vendor/jwt_tool/jwt_tool.py") if Path("vendor/jwt_tool/jwt_tool.py").exists() else None)
+        extra = " jwt_tool binary present." if jwt else " jwt_tool not installed; first-party decode used."
+        add_ok(tool, output + extra, findings)
+        continue
+    if exe == "ssh-audit-safe":
+        exe_path = shutil.which("ssh-audit")
+        if not exe_path:
+            add_skip(tool, "ssh-audit is not installed on this runner.")
+            continue
+        code, stdout, stderr = run_tool([exe_path, "-j", "-n", DOMAIN], timeout=90)
+        findings = []
+        try:
+            data = json.loads(stdout or "[]")
+            recs = data if isinstance(data, list) else [data]
+            for rec in recs[:1]:
+                for item in (rec.get("cvss") or rec.get("recs") or rec.get("recommendations") or []):
+                    if isinstance(item, dict):
+                        findings.append({"sev": "medium", "title": str(item.get("desc") or item.get("text") or item)[:200], "tool": "ssh-audit"})
+                    elif isinstance(item, str):
+                        findings.append({"sev": "medium", "title": item[:200], "tool": "ssh-audit"})
+                for lvl, key in (("high", "fail"), ("medium", "warn"), ("info", "info")):
+                    for it in rec.get(key) or []:
+                        title = it if isinstance(it, str) else str(it)[:200]
+                        findings.append({"sev": lvl if lvl != "medium" else "med", "title": f"ssh-audit {key}: {title}", "tool": "ssh-audit"})
+        except Exception:
+            if stdout.strip():
+                findings.append({"sev": "info", "title": "ssh-audit completed (unparsed JSON)", "evidence": stdout[:300], "tool": "ssh-audit"})
+        add_ok(tool, f"ssh-audit exit {code}", findings)
+        continue
+    if exe == "dnsrecon-std-axfr":
+        exe_path = shutil.which("dnsrecon") or shutil.which("dnsrecon.py")
+        if not exe_path:
+            from detectors import run_detector
+            findings, output = run_detector("aggressive-axfr", DOMAIN, FINGERPRINT)
+            add_ok(tool, "dnsrecon not installed; first-party AXFR used. " + output, findings)
+            continue
+        outp = Path("out") / "dnsrecon.json"
+        code, stdout, stderr = run_tool([exe_path, "-d", DOMAIN, "-t", "std,axfr", "-j", str(outp)], timeout=180)
+        findings = []
+        if outp.exists():
+            try:
+                raw = json.loads(outp.read_text())
+                items = raw if isinstance(raw, list) else raw.get("records") or []
+                axfr = [it for it in items if isinstance(it, dict) and "axfr" in json.dumps(it).lower()]
+                if axfr:
+                    findings.append({"sev": "high", "title": "dnsrecon reported a zone transfer", "evidence": "Record list omitted from the log.", "tool": "dnsrecon"})
+                findings.append({"sev": "info", "title": f"dnsrecon returned {len(items)} records", "tool": "dnsrecon"})
+            except Exception as e:
+                findings.append({"sev": "info", "title": "dnsrecon finished but JSON could not be parsed", "evidence": str(e), "tool": "dnsrecon"})
+        add_ok(tool, f"dnsrecon exit {code}", findings)
+        continue
+    if exe == "s3-derived-names":
+        exe_path = shutil.which("s3scanner") or shutil.which("S3Scanner")
+        labels = [DOMAIN.replace(".", "-"), DOMAIN.split(".")[0], DOMAIN.replace(".", "")]
+        if not exe_path:
+            add_skip(tool, "S3Scanner is not installed on this runner.")
+            continue
+        findings = []
+        for name in labels[:3]:
+            code, stdout, stderr = run_tool([exe_path, "scan", "-b", name], timeout=60)
+            low = (stdout + stderr).lower()
+            if "public" in low or "readable" in low or "open" in low:
+                findings.append({"sev": "high", "title": f"Possible public bucket name {name}", "evidence": stdout[:200], "tool": "s3scanner"})
+        add_ok(tool, f"Checked {len(labels[:3])} domain-derived bucket names.", findings)
+        continue
+    if exe == "cloud-enum-keyword":
+        exe_path = shutil.which("cloud_enum") or (Path("vendor/cloud_enum/cloud_enum.py") if Path("vendor/cloud_enum/cloud_enum.py").exists() else None)
+        if not exe_path:
+            add_skip(tool, "cloud_enum is not installed on this runner.")
+            continue
+        kw = DOMAIN.split(".")[0]
+        cmd = [str(exe_path), "-k", kw, "-t", "8"]
+        code, stdout, stderr = run_tool(cmd, timeout=180)
+        findings = []
+        for line in (stdout or "").splitlines():
+            if any(s in line.lower() for s in ("open", "public", "found", "http")):
+                findings.append({"sev": "medium", "title": "cloud_enum hit", "evidence": line[:200], "tool": "cloud_enum"})
+                if len(findings) >= 15:
+                    break
+        add_ok(tool, f"cloud_enum exit {code} keyword={kw}", findings)
+        continue
+    if exe == "retire-js":
+        exe_path = shutil.which("retire")
+        if not exe_path:
+            add_skip(tool, "retire.js is not installed on this runner.")
+            continue
+        # Homepage only: retire against a saved copy would need a JS path; try URL if supported.
+        code, stdout, stderr = run_tool([exe_path, "--jsurl", "https://" + DOMAIN, "--outputformat", "json"], timeout=90)
+        findings = []
+        try:
+            raw = json.loads(stdout or "[]")
+            items = raw if isinstance(raw, list) else raw.get("data") or raw.get("results") or []
+            for it in items[:20]:
+                findings.append({"sev": "medium", "title": str(it)[:200], "tool": "retire.js"})
+        except Exception:
+            if stdout.strip():
+                findings.append({"sev": "info", "title": "retire.js completed", "evidence": stdout[:300], "tool": "retire.js"})
+        add_ok(tool, f"retire.js exit {code}", findings)
+        continue
+    if exe == "sourcemap-if-found":
+        # Fetch homepage, look for sourceMappingURL, report presence. Do not dump sources into logs.
+        import urllib.request, ssl, re as _re
+        ctx = ssl.create_default_context()
+        found = []
+        try:
+            req = urllib.request.Request("https://" + DOMAIN, headers={"User-Agent": "Aggressive.ai-verified-scan/1.0"})
+            with urllib.request.urlopen(req, timeout=10, context=ctx) as resp:
+                html = resp.read(200000).decode("utf-8", "replace")
+            for m in _re.findall(r"""sourceMappingURL=\s*(\S+)""", html):
+                found.append(m.rstrip("*/ ").strip())
+            for m in _re.findall(r"""src=["']([^"']+\.js)["']""", html):
+                # only same-host script tags noted, not fetched in full here
+                found.append("script:" + m[:120])
+        except Exception as e:
+            add_ok(tool, f"homepage fetch failed: {e}", [])
+            continue
+        findings = []
+        maps = [f for f in found if not f.startswith("script:")]
+        if maps:
+            findings.append({"sev": "medium", "title": "JavaScript sourceMappingURL observed", "evidence": ", ".join(maps[:5]), "tool": "sourcemapper"})
+        add_ok(tool, f"maps={len(maps)} scripts_mentioned={len(found)-len(maps)}", findings)
+        continue
+    if exe == "screenshot-one":
+        exe_path = shutil.which("gowitness")
+        if not exe_path:
+            add_skip(tool, "gowitness is not installed on this runner.")
+            continue
+        outdir = Path("out") / "shots"
+        outdir.mkdir(parents=True, exist_ok=True)
+        code, stdout, stderr = run_tool([exe_path, "single", "https://" + DOMAIN, "--screenshot-path", str(outdir), "--disable-db", "--timeout", "20"], timeout=60)
+        n = len(list(outdir.glob("*")))
+        add_ok(tool, f"gowitness exit {code}; {n} screenshot file(s) stored as an artifact (not printed).", [])
+        continue
+    if exe == "harvester-passive":
+        exe_path = shutil.which("theHarvester") or shutil.which("theHarvester.py")
+        if not exe_path:
+            add_skip(tool, "theHarvester is not installed on this runner.")
+            continue
+        outp = Path("out") / "harvester.json"
+        code, stdout, stderr = run_tool([exe_path, "-d", DOMAIN, "-b", "crtsh", "-l", "50", "-f", str(outp.with_suffix(""))], timeout=180)
+        findings = []
+        if outp.exists():
+            findings.append({"sev": "info", "title": "theHarvester wrote a result file", "tool": "theHarvester"})
+        add_ok(tool, f"theHarvester exit {code} (crtsh, cap 50)", findings)
+        continue
+    if exe == "ipsum-enrich":
+        ipsum = Path("vendor/ipsum/ipsum.txt")
+        if not ipsum.exists():
+            add_skip(tool, "ipsum feed is not checked out on this runner.")
+            continue
+        import socket
+        ips = set()
+        try:
+            for fam, _, _, _, addr in socket.getaddrinfo(DOMAIN, None):
+                ips.add(addr[0])
+        except Exception as e:
+            add_ok(tool, f"resolve failed: {e}", [])
+            continue
+        bad = {}
+        for line in ipsum.read_text(errors="replace").splitlines():
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split()
+            if parts and parts[0] in ips:
+                bad[parts[0]] = line[:80]
+        findings = []
+        for ip, ev in bad.items():
+            findings.append({"sev": "medium", "title": f"Resolved address is listed on ipsum", "evidence": ev, "tool": "ipsum"})
+        add_ok(tool, f"checked {len(ips)} address(es); listed={len(bad)}", findings)
+        continue
+    if exe == "grpc-reflect":
+        exe_path = shutil.which("grpcurl")
+        if not exe_path:
+            add_skip(tool, "grpcurl is not installed, or no gRPC endpoint was fingerprinted.")
+            continue
+        if "grpc" not in text_fp and "application/grpc" not in text_fp:
+            add_skip(tool, "Skipped automatically: no gRPC fingerprint.")
+            continue
+        code, stdout, stderr = run_tool([exe_path, "-max-time", "8", DOMAIN + ":443", "list"], timeout=30)
+        findings = []
+        if code == 0 and stdout.strip():
+            findings.append({"sev": "info", "title": "gRPC reflection listed services", "evidence": stdout[:300], "tool": "grpcurl"})
+        add_ok(tool, f"grpcurl exit {code}", findings)
+        continue
+    if exe == "ws-handshake":
+        exe_path = shutil.which("websocat")
+        if not exe_path:
+            add_skip(tool, "websocat is not installed on this runner.")
+            continue
+        if "websocket" not in text_fp and "upgrade" not in text_fp:
+            add_skip(tool, "Skipped automatically: no WebSocket upgrade fingerprinted; homepage still tried if a default /ws exists.")
+            # still try one default path below
+        code, stdout, stderr = run_tool([exe_path, "-u", "--one-message", "-T", "5", "wss://" + DOMAIN + "/"], timeout=20)
+        add_ok(tool, f"websocat exit {code} (one handshake, no messages injected)", [])
+        continue
+    if exe == "smb-null-info":
+        exe_path = shutil.which("enum4linux-ng") or shutil.which("enum4linux-ng.py")
+        # Only if banner check found 445 — we opportunistically try connect first
+        import socket as _s
+        open445 = False
+        try:
+            sock = _s.create_connection((DOMAIN, 445), timeout=3)
+            sock.close()
+            open445 = True
+        except Exception:
+            open445 = False
+        if not open445:
+            add_skip(tool, "Skipped automatically: TCP 445 did not accept a connection.")
+            continue
+        if not exe_path:
+            add_skip(tool, "enum4linux-ng is not installed; TCP 445 was open. Banner capture is in aggressive-banners.")
+            continue
+        code, stdout, stderr = run_tool([str(exe_path), "-S", DOMAIN], timeout=60)
+        # Shares only; no user enum, no RID cycling, no auth.
+        findings = []
+        if "password" in (stdout + stderr).lower() and "guess" in (stdout + stderr).lower():
+            add_ok(tool, "enum4linux-ng exited; password-guess text ignored.", [])
+        else:
+            if stdout.strip():
+                findings.append({"sev": "info", "title": "SMB null-session information collected", "evidence": stdout[:300], "tool": "enum4linux-ng"})
+            add_ok(tool, f"enum4linux-ng exit {code}", findings)
+        continue
+    if exe == "csp-eval":
+        from detectors import run_detector
+        findings, output = run_detector("aggressive-csp-clickjacking", DOMAIN, FINGERPRINT)
+        add_ok(tool, "CSP evaluated by the first-party parser (csp-evaluator library is optional). " + output, findings)
+        continue
+
     # default: record as safely acknowledged / context-skip rather than inventing a run
     add_skip(tool, tool.get("safe_defaults") or "Safe default recorded; full runner for this tool ships with the Build backend if a non-destructive mode applies.")
 

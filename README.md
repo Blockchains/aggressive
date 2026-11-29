@@ -12,4 +12,6 @@ Internal visualiser demo (noindex, sample data): https://blockchains.github.io/a
 
 Tool catalogue (informational): https://blockchains.github.io/aggressive/tools.html
 
+Coverage matrix (framework controls to tools): https://blockchains.github.io/aggressive/coverage.html
+
 Forks of screened open-source tools live under the Blockchains GitHub user account and are listed in `data/tools.json`. Do not run untrusted tool code on a developer workstation; the verified-owner workflow runs on GitHub Actions with safe defaults.

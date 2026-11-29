@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Coverage matrix · Aggressive.ai</title>
+  <meta name="description" content="Every OWASP WSTG, API Top 10, ASVS L1/L2, CIS, NIST CSF and ATT&CK Reconnaissance or Initial Access control mapped to the tools that test it — and the checks we will not run.">
+  <link rel="canonical" href="https://blockchains.github.io/aggressive/coverage.html">
+  <meta name="theme-color" content="#07080C">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aggressive.ai">
+  <meta property="og:title" content="Coverage matrix · Aggressive.ai">
+  <meta property="og:description" content="Every OWASP WSTG, API Top 10, ASVS L1/L2, CIS, NIST CSF and ATT&CK Reconnaissance or Initial Access control mapped to the tools that test it — and the checks we will not run.">
+  <meta property="og:url" content="https://blockchains.github.io/aggressive/coverage.html">
+  <meta property="og:image" content="https://blockchains.github.io/aggressive/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Coverage matrix · Aggressive.ai">
+  <meta name="twitter:description" content="Every OWASP WSTG, API Top 10, ASVS L1/L2, CIS, NIST CSF and ATT&CK Reconnaissance or Initial Access control mapped to the tools that test it — and the checks we will not run.">
+  <meta name="twitter:image" content="https://blockchains.github.io/aggressive/og.jpg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Aggressive.ai","url":"https://blockchains.github.io/aggressive/","description":"Every OWASP WSTG, API Top 10, ASVS L1/L2, CIS, NIST CSF and ATT&CK Reconnaissance or Initial Access control mapped to the tools that test it — and the checks we will not run."},{"@type":"Organization","name":"Aggressive.ai","url":"https://aggressive.ai/","logo":"https://blockchains.github.io/aggressive/favicon.svg"}]}</script>
+  
+</head>
+<body class="grid-fade">
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>
+      <span class="brand-name">AGGRESSIVE.AI</span>
+      <span class="brand-tag">Threat intel + surface testing</span>
+    </span>
+  </a>
+  <div class="header-right">
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Scan</a>
+      <a class="nav-demo" href="demo/">Watch the live demo</a>
+      <a href="tools.html">Tools</a>
+      <a href="coverage.html" aria-current="page">Coverage</a>
+      <a href="compare.html">Compare</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="msp.html">MSP</a>
+      <a href="login.html">Sign in</a>
+    </nav>
+    <span class="badge">NO LOGIN TO START</span>
+  </div>
+</header>
+
+<main class="section" id="coverage">
+  <p class="eyebrow">Coverage matrix</p>
+  <h1>What the full scan covers — and what it will not do.</h1>
+  <p class="lede">The verified-owner full scan is mapped to OWASP WSTG v4.2, the OWASP API Security Top 10 2023, OWASP ASVS 4.0.3 L1/L2 checks that can be tested from outside, CIS Controls v8 and NIST CSF 2.0 external outcomes, and MITRE ATT&amp;CK Reconnaissance and Initial Access. Percentages are counted from the official control lists, not invented scores. Tools that need injection, smuggling, credential attacks or a production-cache poison are listed as unsafe and are not executed.</p>
+  <div class="coverage-legend" aria-label="Status legend">
+    <span><i class="swatch swatch-covered"></i> Covered — a safe test runs when it applies</span>
+    <span><i class="swatch swatch-partial"></i> Partial — fingerprint, header or limited probe</span>
+    <span><i class="swatch swatch-unsafe"></i> Unsafe — we will not automate it</span>
+    <span><i class="swatch swatch-external"></i> Not external — needs source, accounts or internal access</span>
+  </div>
+  <p id="coverage-summary-note" class="notice">Loading coverage matrix…</p>
+  <div id="coverage-cards" class="coverage-summary"></div>
+  <div id="coverage-mount"></div>
+  <h2>Items that cannot be done safely</h2>
+  <p>These stay out of the automatic scan on purpose. They appear in the report as skipped, with the reason.</p>
+  <ul id="cannot-list" class="cannot-list"></ul>
+  <p class="disclaimer">The catalogue is in <a href="data/tools.json">tools.json</a>. The matrix is in <a href="data/coverage.json">coverage.json</a>. A quiet result is not proof a host is safe.</p>
+</main>
+<footer class="site-footer">
+  <p id="visitors" class="visitors" hidden>Visitors: —</p>
+  <p>A quiet result is not proof a host is safe. Public scans read only what is already public. The full scan runs only on a host you have proven you own.</p>
+  <p>
+    <a href="terms.html">Terms</a> ·
+    <a href="tools.html">Tool catalogue</a> ·
+    <a href="coverage.html">Coverage</a> ·
+    <a href="https://github.com/Blockchains/aggressive">Source</a> ·
+    <a href="https://aggressive.ai">aggressive.ai</a>
+    · © <span id="year">2026</span> Aggressive.ai
+  </p>
+</footer>
+<script src="assets/js/scan.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+
+</body></html>

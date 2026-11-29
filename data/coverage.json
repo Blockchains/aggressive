@@ -1,0 +1,2496 @@
+{
+  "generated": "2026-11-29",
+  "catalogue_tools": 153,
+  "note": "Coverage is mapped to tools in the automatic verified-owner full scan. 'covered' means a safe automated test runs when it applies. 'partial' means fingerprint, header, OSINT or limited probe only. 'unsafe' means we will not automate it. 'not-external' needs source, accounts or internal access.",
+  "frameworks": [
+    {
+      "id": "wstg",
+      "name": "OWASP WSTG v4.2",
+      "source": "https://owasp.org/www-project-web-security-testing-guide/v42/",
+      "note": "Official v4.2 test IDs (INFO, CONF, IDNT, ATHN, ATHZ, SESS, INPV, ERRH, CRYP, BUSL, CLNT, APIT-01). Later draft IDs are not counted.",
+      "controls": [
+        {
+          "id": "WSTG-INFO-01",
+          "name": "Conduct Search Engine Discovery Reconnaissance for Information Leakage",
+          "status": "partial",
+          "tools": [
+            "theharvester",
+            "amass",
+            "gau",
+            "urlfinder",
+            "subfinder"
+          ],
+          "note": "Passive public sources only."
+        },
+        {
+          "id": "WSTG-INFO-02",
+          "name": "Fingerprint Web Server",
+          "status": "covered",
+          "tools": [
+            "httpx",
+            "whatweb",
+            "wappalyzergo",
+            "webanalyze",
+            "nikto"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-03",
+          "name": "Review Webserver Metafiles for Information Leakage",
+          "status": "covered",
+          "tools": [
+            "aggressive-exposure",
+            "dirsearch",
+            "katana"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-04",
+          "name": "Enumerate Applications on Webserver",
+          "status": "covered",
+          "tools": [
+            "dirsearch",
+            "httpx",
+            "katana",
+            "gobuster",
+            "feroxbuster"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-05",
+          "name": "Review Webpage Content for Information Leakage",
+          "status": "partial",
+          "tools": [
+            "jsluice",
+            "katana",
+            "aggressive-exposure",
+            "sourcemapper",
+            "theharvester"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-06",
+          "name": "Identify Application Entry Points",
+          "status": "covered",
+          "tools": [
+            "katana",
+            "arjun",
+            "jsluice",
+            "gau",
+            "gospider"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-07",
+          "name": "Map Execution Paths Through Application",
+          "status": "partial",
+          "tools": [
+            "katana",
+            "gospider",
+            "hakrawler"
+          ],
+          "note": "Same-origin crawl, not a full stateful path map."
+        },
+        {
+          "id": "WSTG-INFO-08",
+          "name": "Fingerprint Web Application Framework",
+          "status": "covered",
+          "tools": [
+            "wappalyzergo",
+            "whatweb",
+            "webanalyze",
+            "httpx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-09",
+          "name": "Fingerprint Web Application",
+          "status": "covered",
+          "tools": [
+            "wpscan",
+            "cmseek",
+            "whatweb",
+            "wappalyzergo"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INFO-10",
+          "name": "Map Application Architecture",
+          "status": "partial",
+          "tools": [
+            "amass",
+            "subfinder",
+            "httpx",
+            "dnsx",
+            "asnmap",
+            "mapcidr"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-01",
+          "name": "Test Network Infrastructure Configuration",
+          "status": "covered",
+          "tools": [
+            "naabu",
+            "rustscan",
+            "aggressive-banners",
+            "ssh-audit",
+            "cdncheck",
+            "enum4linux-ng"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-02",
+          "name": "Test Application Platform Configuration",
+          "status": "covered",
+          "tools": [
+            "nikto",
+            "whatweb",
+            "mdn-http-observatory",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-03",
+          "name": "Test File Extensions Handling for Sensitive Information",
+          "status": "partial",
+          "tools": [
+            "dirsearch",
+            "aggressive-exposure"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-04",
+          "name": "Review Old Backup and Unreferenced Files for Sensitive Information",
+          "status": "covered",
+          "tools": [
+            "aggressive-exposure",
+            "dirsearch"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-05",
+          "name": "Enumerate Infrastructure and Application Admin Interfaces",
+          "status": "partial",
+          "tools": [
+            "dirsearch",
+            "httpx",
+            "katana"
+          ],
+          "note": "Allowlisted well-known paths only."
+        },
+        {
+          "id": "WSTG-CONF-06",
+          "name": "Test HTTP Methods",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "zaproxy"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-07",
+          "name": "Test HTTP Strict Transport Security",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "tlsx",
+            "mdn-http-observatory",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-08",
+          "name": "Test RIA Cross Domain Policy",
+          "status": "covered",
+          "tools": [
+            "aggressive-exposure"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-09",
+          "name": "Test File Permission",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires filesystem or authenticated object-store access."
+        },
+        {
+          "id": "WSTG-CONF-10",
+          "name": "Test for Subdomain Takeover",
+          "status": "covered",
+          "tools": [
+            "subjack",
+            "subfinder",
+            "amass",
+            "dnsx",
+            "httpx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-11",
+          "name": "Test Cloud Storage",
+          "status": "covered",
+          "tools": [
+            "s3scanner",
+            "cloud-enum",
+            "cloudlist",
+            "cloudsploit"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CONF-12",
+          "name": "Test for Content Security Policy",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "csp-evaluator",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-IDNT-01",
+          "name": "Test Role Definitions",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an authenticated application role model."
+        },
+        {
+          "id": "WSTG-IDNT-02",
+          "name": "Test User Registration Process",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires a registration flow and test accounts."
+        },
+        {
+          "id": "WSTG-IDNT-03",
+          "name": "Test Account Provisioning Process",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires administrative access."
+        },
+        {
+          "id": "WSTG-IDNT-04",
+          "name": "Testing for Account Enumeration and Guessable User Account",
+          "status": "unsafe",
+          "tools": [],
+          "note": "User enumeration and account guessing are not executed."
+        },
+        {
+          "id": "WSTG-IDNT-05",
+          "name": "Testing for Weak or Unenforced Username Policy",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires registration or account-management APIs."
+        },
+        {
+          "id": "WSTG-ATHN-01",
+          "name": "Testing for Credentials Transported over an Encrypted Channel",
+          "status": "partial",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "aggressive-smtp",
+            "tlsx"
+          ],
+          "note": "Transport posture is tested; login forms are not submitted."
+        },
+        {
+          "id": "WSTG-ATHN-02",
+          "name": "Testing for Default Credentials",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Credential stuffing and default-password attempts are not executed."
+        },
+        {
+          "id": "WSTG-ATHN-03",
+          "name": "Testing for Weak Lock Out Mechanism",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Would lock real accounts."
+        },
+        {
+          "id": "WSTG-ATHN-04",
+          "name": "Testing for Bypassing Authentication Schema",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Authentication bypass exploits are not executed."
+        },
+        {
+          "id": "WSTG-ATHN-05",
+          "name": "Testing for Vulnerable Remember Password",
+          "status": "partial",
+          "tools": [
+            "mdn-http-observatory"
+          ],
+          "note": "Cookie flags only; remember-me flows are not exercised."
+        },
+        {
+          "id": "WSTG-ATHN-06",
+          "name": "Testing for Browser Cache Weaknesses",
+          "status": "partial",
+          "tools": [
+            "mdn-http-observatory",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": "Cache-Control and similar headers only."
+        },
+        {
+          "id": "WSTG-ATHN-07",
+          "name": "Testing for Weak Password Policy",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires a password-change or registration form."
+        },
+        {
+          "id": "WSTG-ATHN-08",
+          "name": "Testing for Weak Security Question Answer",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an account-recovery flow."
+        },
+        {
+          "id": "WSTG-ATHN-09",
+          "name": "Testing for Weak Password Change or Reset Functionalities",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an account-recovery flow."
+        },
+        {
+          "id": "WSTG-ATHN-10",
+          "name": "Testing for Weaker Authentication in Alternative Channel",
+          "status": "partial",
+          "tools": [
+            "aggressive-smtp",
+            "ssh-audit",
+            "aggressive-banners"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-ATHZ-01",
+          "name": "Testing Directory Traversal File Include",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Path-traversal payloads are not sent."
+        },
+        {
+          "id": "WSTG-ATHZ-02",
+          "name": "Testing for Bypassing Authorization Schema",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Requires authenticated sessions and authorisation bypass attempts."
+        },
+        {
+          "id": "WSTG-ATHZ-03",
+          "name": "Testing for Privilege Escalation",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires multiple authenticated roles."
+        },
+        {
+          "id": "WSTG-ATHZ-04",
+          "name": "Testing for Insecure Direct Object References",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated object identifiers."
+        },
+        {
+          "id": "WSTG-SESS-01",
+          "name": "Testing for Session Management Schema",
+          "status": "partial",
+          "tools": [
+            "aggressive-jwt-decode",
+            "jwt-tool",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-SESS-02",
+          "name": "Testing for Cookies Attributes",
+          "status": "covered",
+          "tools": [
+            "mdn-http-observatory",
+            "zaproxy",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-SESS-03",
+          "name": "Testing for Session Fixation",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Requires establishing and mutating a session."
+        },
+        {
+          "id": "WSTG-SESS-04",
+          "name": "Testing for Exposed Session Variables",
+          "status": "partial",
+          "tools": [
+            "jsluice",
+            "aggressive-exposure",
+            "aggressive-jwt-decode"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-SESS-05",
+          "name": "Testing for Cross Site Request Forgery",
+          "status": "partial",
+          "tools": [
+            "mdn-http-observatory"
+          ],
+          "note": "SameSite and cookie flags only. CSRF exploit toolkits are not run."
+        },
+        {
+          "id": "WSTG-SESS-06",
+          "name": "Testing for Logout Functionality",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an authenticated session."
+        },
+        {
+          "id": "WSTG-SESS-07",
+          "name": "Testing Session Timeout",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an authenticated session."
+        },
+        {
+          "id": "WSTG-SESS-08",
+          "name": "Testing for Session Puzzling",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an authenticated session."
+        },
+        {
+          "id": "WSTG-SESS-09",
+          "name": "Testing for Session Hijacking",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Session-theft techniques are not executed."
+        },
+        {
+          "id": "WSTG-INPV-01",
+          "name": "Testing for Reflected Cross Site Scripting",
+          "status": "unsafe",
+          "tools": [
+            "dalfox",
+            "xsstrike"
+          ],
+          "note": "Catalogued but not executed (no injection payloads)."
+        },
+        {
+          "id": "WSTG-INPV-02",
+          "name": "Testing for Stored Cross Site Scripting",
+          "status": "unsafe",
+          "tools": [
+            "dalfox",
+            "xsstrike"
+          ],
+          "note": "Catalogued but not executed."
+        },
+        {
+          "id": "WSTG-INPV-03",
+          "name": "Testing for HTTP Verb Tampering",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "zaproxy"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-INPV-04",
+          "name": "Testing for HTTP Parameter Pollution",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Parameter-pollution fuzzing is not executed."
+        },
+        {
+          "id": "WSTG-INPV-05",
+          "name": "Testing for SQL Injection",
+          "status": "unsafe",
+          "tools": [
+            "sqlmap"
+          ],
+          "note": "Catalogued but not executed."
+        },
+        {
+          "id": "WSTG-INPV-06",
+          "name": "Testing for LDAP Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-07",
+          "name": "Testing for XML Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-08",
+          "name": "Testing for SSI Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-09",
+          "name": "Testing for XPath Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-10",
+          "name": "Testing for IMAP SMTP Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "SMTP command injection is not executed. Banner and STARTTLS only."
+        },
+        {
+          "id": "WSTG-INPV-11",
+          "name": "Testing for Code Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Code-injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-12",
+          "name": "Testing for Command Injection",
+          "status": "unsafe",
+          "tools": [
+            "commix"
+          ],
+          "note": "Catalogued but not executed."
+        },
+        {
+          "id": "WSTG-INPV-13",
+          "name": "Testing for Format String Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-14",
+          "name": "Testing for Incubated Vulnerability",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Requires delayed exploit payloads."
+        },
+        {
+          "id": "WSTG-INPV-15",
+          "name": "Testing for HTTP Splitting Smuggling",
+          "status": "unsafe",
+          "tools": [
+            "web-cache-vulnerability-scanner",
+            "crlfuzz"
+          ],
+          "note": "Request-smuggling and CRLF injection can desynchronise or poison production proxies. Not executed."
+        },
+        {
+          "id": "WSTG-INPV-16",
+          "name": "Testing for HTTP Incoming Requests",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires controlling or observing inbound server requests."
+        },
+        {
+          "id": "WSTG-INPV-17",
+          "name": "Testing for Host Header Injection",
+          "status": "covered",
+          "tools": [
+            "aggressive-host-header"
+          ],
+          "note": "One reflection check. No cache-poisoning follow-up."
+        },
+        {
+          "id": "WSTG-INPV-18",
+          "name": "Testing for Server-side Template Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "SSTI payloads are not sent."
+        },
+        {
+          "id": "WSTG-INPV-19",
+          "name": "Testing for Server-Side Request Forgery",
+          "status": "unsafe",
+          "tools": [
+            "interactsh"
+          ],
+          "note": "OAST callbacks and SSRF exploit toolkits are not pointed at third parties."
+        },
+        {
+          "id": "WSTG-ERRH-01",
+          "name": "Testing for Improper Error Handling",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "httpx",
+            "whatweb"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-ERRH-02",
+          "name": "Testing for Stack Traces",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "aggressive-exposure",
+            "httpx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CRYP-01",
+          "name": "Testing for Weak Transport Layer Security",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "sslscan",
+            "tlsx",
+            "ssllabs-scan"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CRYP-02",
+          "name": "Testing for Padding Oracle",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Padding-oracle exploit probes are not executed."
+        },
+        {
+          "id": "WSTG-CRYP-03",
+          "name": "Testing for Sensitive Information Sent via Unencrypted Channels",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "aggressive-smtp",
+            "tlsx",
+            "aggressive-banners"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CRYP-04",
+          "name": "Testing for Weak Encryption",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "ssh-audit",
+            "aggressive-jwt-decode",
+            "jwt-tool"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-BUSL-01",
+          "name": "Test Business Logic Data Validation",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires application-specific workflows."
+        },
+        {
+          "id": "WSTG-BUSL-02",
+          "name": "Test Ability to Forge Requests",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires application-specific workflows."
+        },
+        {
+          "id": "WSTG-BUSL-03",
+          "name": "Test Integrity Checks",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires application-specific workflows."
+        },
+        {
+          "id": "WSTG-BUSL-04",
+          "name": "Test for Process Timing",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Timing oracles against production are not run as a DoS or user-lock risk."
+        },
+        {
+          "id": "WSTG-BUSL-05",
+          "name": "Test Number of Times a Function Can Be Used Limits",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Would be a rate-limit or DoS test."
+        },
+        {
+          "id": "WSTG-BUSL-06",
+          "name": "Testing for the Circumvention of Work Flows",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires application-specific workflows."
+        },
+        {
+          "id": "WSTG-BUSL-07",
+          "name": "Test Defenses Against Application Misuse",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires application-specific workflows."
+        },
+        {
+          "id": "WSTG-BUSL-08",
+          "name": "Test Upload of Unexpected File Types",
+          "status": "unsafe",
+          "tools": [],
+          "note": "File-upload tests are not executed against production."
+        },
+        {
+          "id": "WSTG-BUSL-09",
+          "name": "Test Upload of Malicious Files",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Malicious uploads are not executed."
+        },
+        {
+          "id": "WSTG-CLNT-01",
+          "name": "Testing for DOM-Based Cross Site Scripting",
+          "status": "unsafe",
+          "tools": [
+            "dalfox",
+            "xsstrike"
+          ],
+          "note": "Not executed."
+        },
+        {
+          "id": "WSTG-CLNT-02",
+          "name": "Testing for JavaScript Execution",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Script-injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-CLNT-03",
+          "name": "Testing for HTML Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "HTML-injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-CLNT-04",
+          "name": "Testing for Client-side URL Redirect",
+          "status": "partial",
+          "tools": [
+            "aggressive-open-redirect"
+          ],
+          "note": "Short parameter allowlist on the homepage only."
+        },
+        {
+          "id": "WSTG-CLNT-05",
+          "name": "Testing for CSS Injection",
+          "status": "unsafe",
+          "tools": [],
+          "note": "CSS-injection payloads are not sent."
+        },
+        {
+          "id": "WSTG-CLNT-06",
+          "name": "Testing for Client-side Resource Manipulation",
+          "status": "partial",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "jsluice",
+            "sourcemapper",
+            "retire-js"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CLNT-07",
+          "name": "Testing Cross Origin Resource Sharing",
+          "status": "covered",
+          "tools": [
+            "corsy",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CLNT-08",
+          "name": "Testing for Cross Site Flashing",
+          "status": "partial",
+          "tools": [
+            "aggressive-exposure"
+          ],
+          "note": "crossdomain.xml only; Flash is largely obsolete."
+        },
+        {
+          "id": "WSTG-CLNT-09",
+          "name": "Testing for Clickjacking",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "csp-evaluator",
+            "gowitness"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-CLNT-10",
+          "name": "Testing WebSockets",
+          "status": "partial",
+          "tools": [
+            "websocat"
+          ],
+          "note": "Handshake only. No message fuzzing."
+        },
+        {
+          "id": "WSTG-CLNT-11",
+          "name": "Testing Web Messaging",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires a client-side code review or instrumented browser."
+        },
+        {
+          "id": "WSTG-CLNT-12",
+          "name": "Testing Browser Storage",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an instrumented browser session."
+        },
+        {
+          "id": "WSTG-CLNT-13",
+          "name": "Testing for Cross Site Script Inclusion",
+          "status": "partial",
+          "tools": [
+            "corsy",
+            "aggressive-csp-clickjacking",
+            "jsluice"
+          ],
+          "note": ""
+        },
+        {
+          "id": "WSTG-APIT-01",
+          "name": "Testing GraphQL",
+          "status": "partial",
+          "tools": [
+            "graphw00f",
+            "graphql-cop",
+            "clairvoyance",
+            "inql"
+          ],
+          "note": "Fingerprint and safe introspection only. InQL is a Burp extension and is not launched on Actions."
+        }
+      ],
+      "stats": {
+        "total": 98,
+        "covered": 21,
+        "partial": 23,
+        "unsafe": 33,
+        "not_external": 21,
+        "externally_testable": 77,
+        "safe_to_automate": 44,
+        "pct_of_all": 44.9,
+        "pct_of_external": 57.1,
+        "pct_of_safe_external": 100.0,
+        "pct_fully_covered_of_external": 27.3
+      }
+    },
+    {
+      "id": "api10",
+      "name": "OWASP API Security Top 10 2023",
+      "source": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+      "note": "All ten 2023 categories. Several require authenticated API traffic and cannot be completed from a public unauthenticated scan.",
+      "controls": [
+        {
+          "id": "API1-2023",
+          "name": "Broken Object Level Authorization",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated object identifiers."
+        },
+        {
+          "id": "API2-2023",
+          "name": "Broken Authentication",
+          "status": "partial",
+          "tools": [
+            "aggressive-oidc-oauth",
+            "aggressive-jwt-decode",
+            "jwt-tool",
+            "testssl.sh"
+          ],
+          "note": ""
+        },
+        {
+          "id": "API3-2023",
+          "name": "Broken Object Property Level Authorization",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated API traffic."
+        },
+        {
+          "id": "API4-2023",
+          "name": "Unrestricted Resource Consumption",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Rate-limit and DoS tests are not executed."
+        },
+        {
+          "id": "API5-2023",
+          "name": "Broken Function Level Authorization",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated roles."
+        },
+        {
+          "id": "API6-2023",
+          "name": "Unrestricted Access to Sensitive Business Flows",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires application-specific workflows."
+        },
+        {
+          "id": "API7-2023",
+          "name": "Server Side Request Forgery",
+          "status": "unsafe",
+          "tools": [],
+          "note": "SSRF exploit toolkits and OAST payloads are not executed."
+        },
+        {
+          "id": "API8-2023",
+          "name": "Security Misconfiguration",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "aggressive-exposure",
+            "graphw00f",
+            "grpcurl",
+            "nikto",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "API9-2023",
+          "name": "Improper Inventory Management",
+          "status": "covered",
+          "tools": [
+            "katana",
+            "httpx",
+            "kiterunner",
+            "graphw00f",
+            "amass",
+            "subfinder"
+          ],
+          "note": ""
+        },
+        {
+          "id": "API10-2023",
+          "name": "Unsafe Consumption of APIs",
+          "status": "partial",
+          "tools": [
+            "retire-js",
+            "osv-scanner",
+            "jsluice"
+          ],
+          "note": "Client-library CVEs and JS endpoints when observed; not a full third-party API review."
+        }
+      ],
+      "stats": {
+        "total": 10,
+        "covered": 2,
+        "partial": 2,
+        "unsafe": 2,
+        "not_external": 4,
+        "externally_testable": 6,
+        "safe_to_automate": 4,
+        "pct_of_all": 40.0,
+        "pct_of_external": 66.7,
+        "pct_of_safe_external": 100.0,
+        "pct_fully_covered_of_external": 33.3
+      }
+    },
+    {
+      "id": "asvs",
+      "name": "OWASP ASVS 4.0.3 L1/L2 (externally relevant)",
+      "source": "https://owasp.org/www-project-application-security-verification-standard/",
+      "note": "ASVS 4.0.3 has 128 Level 1 and 266 Level 2 requirements in total. This matrix maps 64 communication, session, configuration, API and exposure checks that can be discussed from an external scan. Remaining L1/L2 requirements need source review, authenticated sessions or internal access and are not individually listed; they are treated as not-external in the headline percentages against the full L1/L2 counts.",
+      "controls": [
+        {
+          "id": "V2.1.1",
+          "name": "Password policy composition (L1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires a password form."
+        },
+        {
+          "id": "V2.2.1",
+          "name": "Anti-automation on authentication (L2)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Would lock or flood login."
+        },
+        {
+          "id": "V2.5.2",
+          "name": "Credential recovery over TLS (L1)",
+          "status": "partial",
+          "tools": [
+            "testssl.sh"
+          ],
+          "note": "Transport only."
+        },
+        {
+          "id": "V2.7.1",
+          "name": "MFA documentation / presence (L2)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an authentication flow."
+        },
+        {
+          "id": "V3.1.1",
+          "name": "Session management uses a well-defined scheme (L1)",
+          "status": "partial",
+          "tools": [
+            "aggressive-jwt-decode",
+            "jwt-tool",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V3.2.3",
+          "name": "Session token is high entropy / not in URL (L1)",
+          "status": "partial",
+          "tools": [
+            "aggressive-jwt-decode",
+            "jsluice"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V3.3.1",
+          "name": "Logout invalidates the session (L1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires an authenticated session."
+        },
+        {
+          "id": "V3.4.1",
+          "name": "Cookie Secure flag (L1)",
+          "status": "covered",
+          "tools": [
+            "mdn-http-observatory",
+            "zaproxy"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V3.4.2",
+          "name": "Cookie HttpOnly flag (L1)",
+          "status": "covered",
+          "tools": [
+            "mdn-http-observatory",
+            "zaproxy"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V3.4.3",
+          "name": "Cookie SameSite (L1)",
+          "status": "covered",
+          "tools": [
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V3.5.1",
+          "name": "TLS for session cookies (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V4.1.1",
+          "name": "Access control documented / deny by default (L1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authorised roles."
+        },
+        {
+          "id": "V4.2.1",
+          "name": "IDOR / object-level authorisation (L1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated object identifiers."
+        },
+        {
+          "id": "V5.1.1",
+          "name": "Input validation on a whitelist (L1)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Validation bypass payloads are not sent."
+        },
+        {
+          "id": "V5.3.1",
+          "name": "XSS defences (L1)",
+          "status": "unsafe",
+          "tools": [
+            "dalfox",
+            "xsstrike"
+          ],
+          "note": "XSS payloads are not sent. CSP is evaluated separately."
+        },
+        {
+          "id": "V5.3.3",
+          "name": "SQL injection defences (L1)",
+          "status": "unsafe",
+          "tools": [
+            "sqlmap"
+          ],
+          "note": "Not executed."
+        },
+        {
+          "id": "V5.3.6",
+          "name": "SSRF defences (L1)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Not executed."
+        },
+        {
+          "id": "V5.3.9",
+          "name": "Template injection defences (L2)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Not executed."
+        },
+        {
+          "id": "V5.5.2",
+          "name": "Open redirect defences (L1)",
+          "status": "partial",
+          "tools": [
+            "aggressive-open-redirect"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V6.2.1",
+          "name": "TLS used for all sensitive connections (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "tlsx",
+            "aggressive-smtp"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V6.2.2",
+          "name": "Strong cipher suites (L2)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "sslscan",
+            "ssh-audit"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V6.2.4",
+          "name": "Weak protocol versions disabled (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "tlsx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V6.2.5",
+          "name": "Forward secrecy / modern TLS (L2)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V6.3.1",
+          "name": "Random values from a strong generator (L2)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires reviewing token generation."
+        },
+        {
+          "id": "V7.1.1",
+          "name": "Generic error messages (L1)",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "httpx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V7.4.1",
+          "name": "No stack traces in production (L1)",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "aggressive-exposure"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V8.3.1",
+          "name": "Sensitive data over TLS (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "aggressive-smtp"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V8.3.4",
+          "name": "Autocomplete / cache of sensitive data (L1)",
+          "status": "partial",
+          "tools": [
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V9.1.1",
+          "name": "TLS 1.2+ for all connections (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "tlsx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V9.1.2",
+          "name": "Weak ciphers disabled (L2)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "sslscan"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V9.1.3",
+          "name": "Certificate validity and hostname (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "tlsx",
+            "certspotter"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V9.2.1",
+          "name": "Plaintext HTTP not used for authenticated or sensitive content (L1)",
+          "status": "partial",
+          "tools": [
+            "httpx",
+            "testssl.sh",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V10.3.1",
+          "name": "No unnecessary features / debug (L1)",
+          "status": "partial",
+          "tools": [
+            "aggressive-exposure",
+            "nikto",
+            "dirsearch"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V10.3.2",
+          "name": "No default credentials (L2)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Default-password attempts are not executed."
+        },
+        {
+          "id": "V12.1.1",
+          "name": "File upload restrictions (L1)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Uploads are not executed."
+        },
+        {
+          "id": "V12.3.1",
+          "name": "Unintended file download / path (L1)",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Traversal payloads are not sent."
+        },
+        {
+          "id": "V12.4.1",
+          "name": "No old, backup or unreferenced files (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-exposure",
+            "dirsearch"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V12.4.2",
+          "name": "No source or version-control metadata (.git) (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-exposure",
+            "git-dumper"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V13.1.1",
+          "name": "API inventory and documentation not overly exposed (L2)",
+          "status": "partial",
+          "tools": [
+            "katana",
+            "kiterunner",
+            "aggressive-exposure",
+            "graphw00f"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V13.2.1",
+          "name": "GraphQL and other query APIs are constrained (L2)",
+          "status": "partial",
+          "tools": [
+            "graphw00f",
+            "graphql-cop",
+            "clairvoyance",
+            "grpcurl"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V13.2.2",
+          "name": "Mass assignment protections (L2)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated API traffic."
+        },
+        {
+          "id": "V13.3.1",
+          "name": "Resource-level authorisation on APIs (L1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires authenticated object identifiers."
+        },
+        {
+          "id": "V13.4.1",
+          "name": "GraphQL introspection / excessive data (L2)",
+          "status": "partial",
+          "tools": [
+            "graphql-cop",
+            "graphw00f",
+            "clairvoyance"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.1.1",
+          "name": "Build and deployment managed (L2)",
+          "status": "partial",
+          "tools": [
+            "scorecard",
+            "trivy",
+            "osv-scanner"
+          ],
+          "note": "Only when a verified repo is linked; otherwise skipped."
+        },
+        {
+          "id": "V14.2.1",
+          "name": "Secrets not in source (L1)",
+          "status": "partial",
+          "tools": [
+            "gitleaks",
+            "trufflehog",
+            "detect-secrets",
+            "git-secrets"
+          ],
+          "note": "Only when a verified repo is linked."
+        },
+        {
+          "id": "V14.3.1",
+          "name": "Unintended debug or admin endpoints (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-exposure",
+            "dirsearch",
+            "nikto"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.3.2",
+          "name": "HTTP Strict Transport Security (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.3.3",
+          "name": "Debug modes disabled (L2)",
+          "status": "partial",
+          "tools": [
+            "aggressive-exposure",
+            "nikto"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.1",
+          "name": "X-Content-Type-Options nosniff (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.2",
+          "name": "HSTS (L1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.3",
+          "name": "X-Frame-Options or CSP frame-ancestors (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "csp-evaluator"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.4",
+          "name": "Content-Security-Policy (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "csp-evaluator",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.5",
+          "name": "Referrer-Policy (L1)",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.6",
+          "name": "X-XSS-Protection not relied on / modern headers (L2)",
+          "status": "partial",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "mdn-http-observatory"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.4.7",
+          "name": "CSP in production (L2)",
+          "status": "covered",
+          "tools": [
+            "aggressive-csp-clickjacking",
+            "csp-evaluator"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.5.1",
+          "name": "HTTP methods limited (L1)",
+          "status": "partial",
+          "tools": [
+            "nikto",
+            "zaproxy"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.5.2",
+          "name": "Unnecessary HTTP methods disabled (L2)",
+          "status": "partial",
+          "tools": [
+            "nikto"
+          ],
+          "note": ""
+        },
+        {
+          "id": "V14.5.3",
+          "name": "CORS is not overly permissive (L1)",
+          "status": "covered",
+          "tools": [
+            "corsy",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": ""
+        }
+      ],
+      "official_l1_total": 128,
+      "official_l2_total": 266,
+      "stats": {
+        "total": 58,
+        "covered": 23,
+        "partial": 18,
+        "unsafe": 9,
+        "not_external": 8,
+        "externally_testable": 50,
+        "safe_to_automate": 41,
+        "pct_of_all": 70.7,
+        "pct_of_external": 82.0,
+        "pct_of_safe_external": 100.0,
+        "pct_fully_covered_of_external": 46.0,
+        "pct_of_official_l1": 32.0,
+        "pct_of_official_l2": 15.4,
+        "note_on_official": "41 of the listed checks are covered or partial. Against the official 128 L1 requirements that is 32.0%. Against the official 266 L2 requirements that is 15.4%. The remainder are not externally testable from this product."
+      }
+    },
+    {
+      "id": "nist-csf",
+      "name": "NIST CSF 2.0 (external attack-surface outcomes)",
+      "source": "https://www.nist.gov/cyberframework",
+      "note": "Selected Identify, Protect and Detect outcomes that an internet-facing scan can inform. Governance, physical and internal-response outcomes are out of scope.",
+      "controls": [
+        {
+          "id": "ID.AM-01",
+          "name": "Inventories of hardware/assets are maintained",
+          "status": "partial",
+          "tools": [
+            "amass",
+            "subfinder",
+            "httpx",
+            "cloudlist",
+            "asnmap"
+          ],
+          "note": "External attack-surface inventory of the owned domain."
+        },
+        {
+          "id": "ID.AM-02",
+          "name": "Inventories of software, services and APIs are maintained",
+          "status": "partial",
+          "tools": [
+            "wappalyzergo",
+            "whatweb",
+            "katana",
+            "graphw00f",
+            "retire-js"
+          ],
+          "note": ""
+        },
+        {
+          "id": "ID.AM-03",
+          "name": "Network communication and data flows are mapped",
+          "status": "partial",
+          "tools": [
+            "dnsx",
+            "mapcidr",
+            "cdncheck",
+            "aggressive-ipv6",
+            "aggressive-banners"
+          ],
+          "note": ""
+        },
+        {
+          "id": "ID.RA-01",
+          "name": "Vulnerabilities are identified, validated and recorded",
+          "status": "partial",
+          "tools": [
+            "osv-scanner",
+            "kev-data",
+            "retire-js",
+            "nuclei",
+            "nikto",
+            "wpscan"
+          ],
+          "note": "Passive/advisory and safe scanners only."
+        },
+        {
+          "id": "ID.RA-04",
+          "name": "Risk responses / prioritisation exist",
+          "status": "partial",
+          "tools": [
+            "kev-data",
+            "osv-scanner"
+          ],
+          "note": "The merged report prioritises findings; residual risk is the owner's to accept."
+        },
+        {
+          "id": "PR.AA-01",
+          "name": "Identities and credentials are managed",
+          "status": "partial",
+          "tools": [
+            "aggressive-oidc-oauth",
+            "ssh-audit"
+          ],
+          "note": "Discovery and transport only."
+        },
+        {
+          "id": "PR.AA-03",
+          "name": "Access is managed and reviewed",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires identity-provider or IAM access."
+        },
+        {
+          "id": "PR.DS-01",
+          "name": "Data-at-rest confidentiality",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires host or store access."
+        },
+        {
+          "id": "PR.DS-02",
+          "name": "Data-in-transit confidentiality",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "tlsx",
+            "aggressive-smtp",
+            "ssh-audit"
+          ],
+          "note": ""
+        },
+        {
+          "id": "PR.PS-01",
+          "name": "Configuration baselines are applied",
+          "status": "partial",
+          "tools": [
+            "mdn-http-observatory",
+            "aggressive-csp-clickjacking",
+            "nikto",
+            "ssh-audit"
+          ],
+          "note": ""
+        },
+        {
+          "id": "PR.PS-02",
+          "name": "Software is maintained and vulnerabilities are remediated",
+          "status": "partial",
+          "tools": [
+            "retire-js",
+            "osv-scanner",
+            "trivy",
+            "wpscan",
+            "kev-data"
+          ],
+          "note": ""
+        },
+        {
+          "id": "PR.IR-01",
+          "name": "Networks and environments are protected",
+          "status": "partial",
+          "tools": [
+            "cdncheck",
+            "wafw00f",
+            "naabu",
+            "aggressive-banners"
+          ],
+          "note": ""
+        },
+        {
+          "id": "DE.CM-01",
+          "name": "Networks and environments are monitored",
+          "status": "partial",
+          "tools": [
+            "ipsum",
+            "asnmap",
+            "cdncheck"
+          ],
+          "note": "Point-in-time enrichment, not continuous monitoring unless the owner schedules scans."
+        },
+        {
+          "id": "DE.CM-02",
+          "name": "Physical environment monitoring",
+          "status": "not-external",
+          "tools": [],
+          "note": "Out of scope for an external scan."
+        },
+        {
+          "id": "DE.CM-06",
+          "name": "External service provider activity is monitored",
+          "status": "partial",
+          "tools": [
+            "cdncheck",
+            "cloud-enum",
+            "s3scanner",
+            "certspotter"
+          ],
+          "note": ""
+        },
+        {
+          "id": "DE.CM-09",
+          "name": "Computing hardware and software is monitored",
+          "status": "partial",
+          "tools": [
+            "httpx",
+            "whatweb",
+            "retire-js",
+            "gowitness"
+          ],
+          "note": ""
+        }
+      ],
+      "stats": {
+        "total": 16,
+        "covered": 1,
+        "partial": 12,
+        "unsafe": 0,
+        "not_external": 3,
+        "externally_testable": 13,
+        "safe_to_automate": 13,
+        "pct_of_all": 81.2,
+        "pct_of_external": 100.0,
+        "pct_of_safe_external": 100.0,
+        "pct_fully_covered_of_external": 7.7
+      }
+    },
+    {
+      "id": "cis",
+      "name": "CIS Controls v8 (external / internet-facing safeguards)",
+      "source": "https://www.cisecurity.org/controls",
+      "note": "Safeguards an external scan can evidence or partially evidence. Inventory, identity and SIEM controls that need internal access are marked not-external.",
+      "controls": [
+        {
+          "id": "CIS-1.1",
+          "name": "Establish and maintain detailed enterprise asset inventory (IG1)",
+          "status": "partial",
+          "tools": [
+            "amass",
+            "subfinder",
+            "httpx",
+            "cloudlist"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-2.1",
+          "name": "Establish and maintain a software inventory (IG1)",
+          "status": "partial",
+          "tools": [
+            "wappalyzergo",
+            "whatweb",
+            "retire-js",
+            "syft"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-2.3",
+          "name": "Address unauthorised software (IG1)",
+          "status": "partial",
+          "tools": [
+            "retire-js",
+            "osv-scanner",
+            "wpscan"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-3.3",
+          "name": "Configure data access control lists (IG1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires store or IAM access."
+        },
+        {
+          "id": "CIS-3.10",
+          "name": "Encrypt sensitive data in transit (IG1)",
+          "status": "covered",
+          "tools": [
+            "testssl.sh",
+            "sslyze",
+            "tlsx",
+            "aggressive-smtp"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-4.1",
+          "name": "Establish and maintain a secure configuration process (IG1)",
+          "status": "partial",
+          "tools": [
+            "mdn-http-observatory",
+            "ssh-audit",
+            "nikto",
+            "aggressive-csp-clickjacking"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-4.2",
+          "name": "Establish and maintain a secure configuration process for network devices (IG2)",
+          "status": "partial",
+          "tools": [
+            "aggressive-banners",
+            "cdncheck",
+            "naabu"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-4.6",
+          "name": "Securely manage enterprise assets and software (IG2)",
+          "status": "partial",
+          "tools": [
+            "aggressive-exposure",
+            "dirsearch"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-5.1",
+          "name": "Establish and maintain an inventory of accounts (IG1)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires IdP or directory access. Account guessing is not executed."
+        },
+        {
+          "id": "CIS-7.3",
+          "name": "Perform automated OS patch management (IG1)",
+          "status": "partial",
+          "tools": [
+            "osv-scanner",
+            "retire-js",
+            "kev-data"
+          ],
+          "note": "Advisory matching only, when components are identified."
+        },
+        {
+          "id": "CIS-9.1",
+          "name": "Ensure use of DNS filtering / email protections where applicable (IG1)",
+          "status": "covered",
+          "tools": [
+            "checkdmarc",
+            "aggressive-smtp"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-9.5",
+          "name": "Implement DMARC (IG1)",
+          "status": "covered",
+          "tools": [
+            "checkdmarc"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-12.1",
+          "name": "Ensure network infrastructure is up to date (IG2)",
+          "status": "partial",
+          "tools": [
+            "ssh-audit",
+            "testssl.sh",
+            "aggressive-banners"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-12.3",
+          "name": "Securely manage network infrastructure (IG2)",
+          "status": "partial",
+          "tools": [
+            "wafw00f",
+            "cdncheck",
+            "ssh-audit"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-13.1",
+          "name": "Centralize security event alerting (IG2)",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires a SIEM. The scan is a point-in-time test."
+        },
+        {
+          "id": "CIS-16.1",
+          "name": "Establish and maintain a secure application development process (IG2)",
+          "status": "partial",
+          "tools": [
+            "scorecard",
+            "gitleaks",
+            "trivy"
+          ],
+          "note": "Only when a verified repo is linked."
+        },
+        {
+          "id": "CIS-16.2",
+          "name": "Establish and maintain a process to accept and address software vulnerabilities (IG2)",
+          "status": "partial",
+          "tools": [
+            "osv-scanner",
+            "kev-data",
+            "retire-js"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-16.11",
+          "name": "Leverage VEX / apply updates for framework components (IG2)",
+          "status": "partial",
+          "tools": [
+            "osv-scanner",
+            "retire-js",
+            "grype"
+          ],
+          "note": ""
+        },
+        {
+          "id": "CIS-16.12",
+          "name": "Implement application security testing (IG2)",
+          "status": "covered",
+          "tools": [
+            "nuclei",
+            "nikto",
+            "zaproxy",
+            "katana",
+            "graphw00f"
+          ],
+          "note": "Safe defaults only; exploit templates are not executed."
+        },
+        {
+          "id": "CIS-16.13",
+          "name": "Apply secure coding and component practices (IG2)",
+          "status": "partial",
+          "tools": [
+            "gitleaks",
+            "trivy",
+            "osv-scanner"
+          ],
+          "note": ""
+        }
+      ],
+      "stats": {
+        "total": 20,
+        "covered": 4,
+        "partial": 13,
+        "unsafe": 0,
+        "not_external": 3,
+        "externally_testable": 17,
+        "safe_to_automate": 17,
+        "pct_of_all": 85.0,
+        "pct_of_external": 100.0,
+        "pct_of_safe_external": 100.0,
+        "pct_fully_covered_of_external": 23.5
+      }
+    },
+    {
+      "id": "attack",
+      "name": "MITRE ATT&CK Reconnaissance and Initial Access",
+      "source": "https://attack.mitre.org/",
+      "note": "Reconnaissance techniques are largely in scope as defensive scans of a verified-owner host. Initial Access techniques that are exploits, phishing, supply-chain compromise of third parties, or physical access are marked unsafe or not-external.",
+      "controls": [
+        {
+          "id": "T1595",
+          "name": "Active Scanning",
+          "status": "covered",
+          "tools": [
+            "naabu",
+            "httpx",
+            "nikto",
+            "rustscan",
+            "gowitness"
+          ],
+          "note": "Verified-owner, rate-limited, no full-range sweep."
+        },
+        {
+          "id": "T1595.001",
+          "name": "Scanning IP Blocks",
+          "status": "partial",
+          "tools": [
+            "mapcidr",
+            "naabu"
+          ],
+          "note": "Limited ports on the owned host only. No wide Internet sweeps."
+        },
+        {
+          "id": "T1595.002",
+          "name": "Vulnerability Scanning",
+          "status": "covered",
+          "tools": [
+            "nuclei",
+            "nikto",
+            "wpscan",
+            "retire-js",
+            "osv-scanner"
+          ],
+          "note": "Safe/passive or capped modes only."
+        },
+        {
+          "id": "T1595.003",
+          "name": "Wordlist Scanning",
+          "status": "partial",
+          "tools": [
+            "dirsearch",
+            "gobuster",
+            "feroxbuster"
+          ],
+          "note": "A short common-path allowlist, not a large attack wordlist."
+        },
+        {
+          "id": "T1592",
+          "name": "Gather Victim Host Information",
+          "status": "covered",
+          "tools": [
+            "httpx",
+            "whatweb",
+            "wappalyzergo",
+            "aggressive-banners",
+            "gowitness"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1592.002",
+          "name": "Software",
+          "status": "covered",
+          "tools": [
+            "wappalyzergo",
+            "whatweb",
+            "retire-js",
+            "wpscan"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1590",
+          "name": "Gather Victim Network Information",
+          "status": "covered",
+          "tools": [
+            "dnsx",
+            "amass",
+            "cdncheck",
+            "aggressive-ipv6",
+            "mapcidr"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1590.001",
+          "name": "Domain Properties",
+          "status": "covered",
+          "tools": [
+            "checkdmarc",
+            "dnsrecon",
+            "dnsx",
+            "certspotter"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1590.002",
+          "name": "DNS",
+          "status": "covered",
+          "tools": [
+            "dnsx",
+            "dnsrecon",
+            "aggressive-axfr",
+            "amass"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1590.005",
+          "name": "IP Addresses",
+          "status": "covered",
+          "tools": [
+            "dnsx",
+            "asnmap",
+            "mapcidr",
+            "ipsum",
+            "aggressive-ipv6"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1589",
+          "name": "Gather Victim Identity Information",
+          "status": "partial",
+          "tools": [
+            "theharvester"
+          ],
+          "note": "Public OSINT only. No social-engineering."
+        },
+        {
+          "id": "T1589.001",
+          "name": "Credentials",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Credential harvesting and phishing are not executed."
+        },
+        {
+          "id": "T1596",
+          "name": "Search Open Technical Databases",
+          "status": "covered",
+          "tools": [
+            "certspotter",
+            "gau",
+            "urlfinder",
+            "osv-scanner",
+            "kev-data",
+            "uncover"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1596.001",
+          "name": "DNS/Passive DNS",
+          "status": "covered",
+          "tools": [
+            "amass",
+            "subfinder",
+            "dnsx",
+            "theharvester"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1596.002",
+          "name": "WHOIS",
+          "status": "partial",
+          "tools": [
+            "rdap",
+            "amass"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1596.003",
+          "name": "Digital Certificates",
+          "status": "covered",
+          "tools": [
+            "certspotter",
+            "testssl.sh",
+            "tlsx"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1596.004",
+          "name": "CDNs / public scan data",
+          "status": "partial",
+          "tools": [
+            "cdncheck",
+            "uncover",
+            "wafw00f"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1596.005",
+          "name": "Scan Databases",
+          "status": "partial",
+          "tools": [
+            "uncover",
+            "kev-data"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1593",
+          "name": "Search Open Websites/Domains",
+          "status": "partial",
+          "tools": [
+            "theharvester",
+            "gau",
+            "urlfinder"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1593.002",
+          "name": "Search Engines",
+          "status": "partial",
+          "tools": [
+            "theharvester"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1594",
+          "name": "Search Victim-Owned Websites",
+          "status": "covered",
+          "tools": [
+            "katana",
+            "gospider",
+            "jsluice",
+            "aggressive-exposure",
+            "gowitness"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1591",
+          "name": "Gather Victim Org Information",
+          "status": "partial",
+          "tools": [
+            "theharvester",
+            "asnmap",
+            "rdap"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1597",
+          "name": "Search Closed Sources",
+          "status": "not-external",
+          "tools": [],
+          "note": "No paid or closed-source intel subscriptions are queried from the public site."
+        },
+        {
+          "id": "T1598",
+          "name": "Phishing for Information",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Phishing is not executed."
+        },
+        {
+          "id": "T1189",
+          "name": "Drive-by Compromise",
+          "status": "not-external",
+          "tools": [],
+          "note": "Not an outbound test a defender scan can safely perform."
+        },
+        {
+          "id": "T1190",
+          "name": "Exploit Public-Facing Application",
+          "status": "unsafe",
+          "tools": [
+            "nuclei",
+            "sqlmap",
+            "dalfox",
+            "commix"
+          ],
+          "note": "Public-facing posture is assessed with safe/passive checks. Exploit and PoC templates are not executed."
+        },
+        {
+          "id": "T1133",
+          "name": "External Remote Services",
+          "status": "covered",
+          "tools": [
+            "ssh-audit",
+            "aggressive-banners",
+            "testssl.sh",
+            "enum4linux-ng"
+          ],
+          "note": "Banner and posture only. No credential attacks."
+        },
+        {
+          "id": "T1566",
+          "name": "Phishing",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Phishing is not executed."
+        },
+        {
+          "id": "T1566.001",
+          "name": "Spearphishing Attachment",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Not executed."
+        },
+        {
+          "id": "T1566.002",
+          "name": "Spearphishing Link",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Not executed."
+        },
+        {
+          "id": "T1200",
+          "name": "Hardware Additions",
+          "status": "not-external",
+          "tools": [],
+          "note": "Physical access is out of scope."
+        },
+        {
+          "id": "T1091",
+          "name": "Replication Through Removable Media",
+          "status": "not-external",
+          "tools": [],
+          "note": "Physical access is out of scope."
+        },
+        {
+          "id": "T1195",
+          "name": "Supply Chain Compromise",
+          "status": "partial",
+          "tools": [
+            "osv-scanner",
+            "retire-js",
+            "trivy",
+            "scorecard"
+          ],
+          "note": "Dependency advisories when a component or repo is in scope."
+        },
+        {
+          "id": "T1195.002",
+          "name": "Compromise Software Supply Chain",
+          "status": "partial",
+          "tools": [
+            "osv-scanner",
+            "retire-js",
+            "scorecard"
+          ],
+          "note": ""
+        },
+        {
+          "id": "T1199",
+          "name": "Trusted Relationship",
+          "status": "not-external",
+          "tools": [],
+          "note": "Requires third-party or partner context."
+        },
+        {
+          "id": "T1078",
+          "name": "Valid Accounts",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Credential attacks are not executed."
+        },
+        {
+          "id": "T1078.001",
+          "name": "Default Accounts",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Default-password attempts are not executed."
+        },
+        {
+          "id": "T1078.004",
+          "name": "Cloud Accounts",
+          "status": "unsafe",
+          "tools": [],
+          "note": "Cloud credential attacks are not executed."
+        }
+      ],
+      "stats": {
+        "total": 38,
+        "covered": 13,
+        "partial": 11,
+        "unsafe": 9,
+        "not_external": 5,
+        "externally_testable": 33,
+        "safe_to_automate": 24,
+        "pct_of_all": 63.2,
+        "pct_of_external": 72.7,
+        "pct_of_safe_external": 100.0,
+        "pct_fully_covered_of_external": 39.4
+      }
+    }
+  ],
+  "cannot_do_safely": [
+    {
+      "item": "HTTP request smuggling / desync (smuggler, http2smugl)",
+      "reason": "Can desynchronise production proxies and affect other users. Not executed."
+    },
+    {
+      "item": "Cache poisoning (Web Cache Vulnerability Scanner)",
+      "reason": "Successful tests can persist attacker-controlled responses on shared caches. Not executed."
+    },
+    {
+      "item": "CRLF / HTTP header injection (crlfuzz)",
+      "reason": "Requires injection payloads. Not executed."
+    },
+    {
+      "item": "SSRF exploit toolkits and OAST payloads",
+      "reason": "Would make the owned host initiate attacker-controlled requests. Not executed."
+    },
+    {
+      "item": "JWT key cracking and alg=none / kid-injection exploits",
+      "reason": "Exploit modes of jwt_tool are disabled. Decode and configuration review only."
+    },
+    {
+      "item": "CVE exploit and PoC templates",
+      "reason": "nuclei is limited to passive/info templates. Exploit PoCs are never run."
+    },
+    {
+      "item": "XSS, SQLi, command injection, SSTI, path traversal, file upload",
+      "reason": "Injection and exploit payloads are not sent. Tools remain in the catalogue as skip-no-safe-mode."
+    },
+    {
+      "item": "Password spraying, default credentials, lockout tests, MFA bypass",
+      "reason": "Credential attacks and account lockouts are not executed."
+    },
+    {
+      "item": "Phishing and pretexting (ATT&CK T1566, T1598)",
+      "reason": "Social-engineering is out of scope and illegal against third parties."
+    },
+    {
+      "item": "Nmap NPSL codebase",
+      "reason": "License is not a documented permissive or GPL-compatible SPDX identifier we can fork."
+    },
+    {
+      "item": "UDP SNMP community guessing and RDP/SMB credential access",
+      "reason": "Banner and null-session info only. No community strings, no password attacks."
+    },
+    {
+      "item": "Wide Internet or IPv6 attack-toolkit scans (masscan/zmap full range, ipv6toolkit attacks)",
+      "reason": "Port discovery is limited to a short list on the owned host."
+    },
+    {
+      "item": "Full .git repository dump into public logs",
+      "reason": "Exposure of /.git/HEAD is reported. The working tree is not dumped into Actions logs."
+    }
+  ]
+}
