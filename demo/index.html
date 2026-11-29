@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Internal demo · Aggressive.ai</title>
-  <meta name="description" content="Internal end-to-end demo of the Aggressive.ai full scan visualiser. Sample data only.">
+  <meta name="description" content="Internal demo of the Aggressive.ai full scan and Advanced Pentest walkthrough. Sample data only. No live tooling.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://blockchains.github.io/aggressive/demo/">
   <meta name="theme-color" content="#07080C">
@@ -25,17 +25,32 @@
         <span class="brand-tag">Internal demo</span>
       </span>
     </a>
-    <span class="badge">NOINDEX</span>
+    <span class="badge">NOINDEX · SAMPLE DATA</span>
   </header>
   <main class="wrap">
     <p class="eyebrow">Internal demo</p>
-    <h1 class="glow">The full scan, end to end.</h1>
-    <p class="lede">This walk-through uses labelled sample data for a fictional host, atlas-health.example. It plays sign-in, owner verification, one Run full scan button, the live visualiser, and a merged report. Nothing here is a real finding and no dispatch token is present.</p>
+    <h1 class="glow">The full experience, end to end.</h1>
+    <p class="lede">Two labelled walkthroughs on a fictional host, atlas-health.example. The full scan is the safe 153-check path. The Advanced Pentest walkthrough is a product-UX tour of the authorization gate, a scoped engagement dashboard, and human validation. Nothing here is a real finding, no tooling is executed, and no dispatch token is present.</p>
+
     <div id="demo-login" class="form-block bracket">
-      <p class="kicker">01 · Sign in</p>
+      <p class="kicker">Choose a walkthrough</p>
       <p class="disclaimer">Demo session only. The real product signs in through the Build backend (GitHub OAuth or a magic link). No secrets are in this page.</p>
-      <button class="btn" type="button" id="demo-start">Play the full experience</button>
+      <div class="demo-mode-grid">
+        <article class="demo-mode">
+          <p class="kicker">Safe path</p>
+          <h2>Full scan</h2>
+          <p>Sign-in, owner proof, one Run full scan button, the live visualiser, and a merged report.</p>
+          <button class="btn" type="button" id="demo-start">Play the full scan</button>
+        </article>
+        <article class="demo-mode">
+          <p class="kicker">Permission only</p>
+          <h2>Advanced Pentest</h2>
+          <p>The gate unlocking, a scoped dashboard, findings pending human validation, then the tier returning to dark.</p>
+          <button class="btn ghost" type="button" id="demo-pentest-start">Play the Advanced Pentest walkthrough</button>
+        </article>
+      </div>
     </div>
+
     <div id="demo-proof" class="form-block bracket" hidden>
       <p class="kicker">02 · Owner proof</p>
       <p class="disclaimer">DNS TXT <span class="meta">aggressive-verify=demo-not-a-secret</span> on atlas-health.example</p>
@@ -43,11 +58,118 @@
       <p class="kicker" style="margin-top:0.75rem">03 · Run full scan</p>
       <p class="disclaimer">One button. No modules to select. Tools that do not apply are skipped automatically.</p>
     </div>
+
+    <div id="demo-pentest-flow" hidden>
+      <p id="pt-stage-label" class="eyebrow pt-stage-label" aria-live="polite">Advanced Pentest · sample data</p>
+
+      <section id="demo-pentest-session" class="form-block bracket pt-session-panel" hidden>
+        <div class="pt-session-row">
+          <div>
+            <p class="kicker">01 · Signed in</p>
+            <p id="pt-signin-state" class="notice">Establishing a verified-owner session…</p>
+          </div>
+          <div>
+            <p class="kicker">02 · Ownership re-check</p>
+            <p id="pt-proof-state" class="notice">Waiting for a session…</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo-pentest-gate" class="pt-gate form-block bracket" hidden>
+        <div class="pt-gate-head">
+          <div>
+            <p class="kicker">Authorization gate</p>
+            <h2>Signed scope required.</h2>
+          </div>
+          <div class="pt-lock is-dark" id="pt-lock" aria-live="polite">
+            <span class="pt-lock-glyph" aria-hidden="true"></span>
+            <span class="pt-lock-copy">
+              <span class="pt-lock-kicker">Tier status</span>
+              <span class="pt-lock-label">Dark</span>
+            </span>
+          </div>
+        </div>
+        <p class="pt-sample">Sample authorization record · not a live engagement</p>
+
+        <div class="pt-scope" id="pt-scope">
+          <p class="kicker">Signed scope</p>
+          <dl class="kv pt-scope-list">
+            <div data-scope="targets">
+              <dt>Targets / IP ranges</dt>
+              <dd>atlas-health.example, api.atlas-health.example, 203.0.113.10/32</dd>
+            </div>
+            <div data-scope="types">
+              <dt>Allowed test types</dt>
+              <dd>Injection validation, cross-site scripting validation, authentication-bypass validation, cache-issue validation</dd>
+            </div>
+            <div data-scope="window">
+              <dt>Time window</dt>
+              <dd>29 Nov 2026, 19:00–23:00 Europe/London</dd>
+            </div>
+            <div data-scope="rate">
+              <dt>Rate limits</dt>
+              <dd>5 requests/s · concurrency 2 · no blackout period</dd>
+            </div>
+            <div data-scope="stop">
+              <dt>Emergency-stop contact</dt>
+              <dd>Jordan Lee (sample) · stop@atlas-health.example</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="pt-confirm" id="pt-confirm">
+          <p class="kicker">Explicit confirmation</p>
+          <blockquote>I authorize these tests on assets I own or control.</blockquote>
+          <p class="pt-sign is-pending" id="pt-sign">Awaiting confirmation</p>
+        </div>
+      </section>
+    </div>
+
     <div id="viz-stage"></div>
+
+    <section id="pentest-board" class="pt-board" hidden>
+      <div class="pt-board-head">
+        <div>
+          <p class="kicker">Engagement dashboard</p>
+          <h2>Scoped toolset</h2>
+        </div>
+        <div class="pt-board-meta">
+          <p id="pt-clock" class="pt-clock">19:04 Europe/London</p>
+          <p class="disclaimer">Window 19:00–23:00 Europe/London · sample data</p>
+        </div>
+      </div>
+      <p class="disclaimer">Each card shows a tool name, a status, and a one-line summary. No command output and no payloads are shown. A tester runs these by hand under the signed scope — this walkthrough does not execute any tooling.</p>
+      <div id="pt-tools" class="pt-tools" aria-live="polite"></div>
+      <div class="pt-findings-wrap">
+        <div class="pt-board-head">
+          <div>
+            <p class="kicker">Findings</p>
+            <h2>Pending human validation</h2>
+          </div>
+          <p id="pt-tester" class="pt-tester" hidden><span class="live-dot" aria-hidden="true"></span><span id="pt-tester-copy">Tester standing by</span></p>
+        </div>
+        <div id="pt-findings" class="pt-findings" aria-live="polite"></div>
+      </div>
+      <div id="pt-complete" class="pt-complete" hidden>
+        <p class="kicker">Engagement</p>
+        <h2 class="glow">Complete.</h2>
+        <p id="pt-complete-copy" class="notice">Sample close-out. Findings stay labelled until a person validates them.</p>
+      </div>
+      <div id="pt-expiry" class="pt-expiry" hidden>
+        <p class="kicker">Time window</p>
+        <h2>Expired. Tier dark.</h2>
+        <p class="notice">23:00 Europe/London. The engagement is closed. A new signed scope is required before the tier can be activated again.</p>
+        <p class="actions">
+          <a class="btn ghost" href="./">Play the full scan</a>
+          <a class="btn" href="./?mode=pentest">Replay the walkthrough</a>
+        </p>
+      </div>
+    </section>
+
     <div id="results"></div>
   </main>
   <footer class="site-footer">
-    <p>Demo data. Not indexed. <a href="../index.html">Aggressive.ai</a></p>
+    <p>Demo data. Not indexed. <a href="../index.html">Aggressive.ai</a> · <a href="../pentest/">Advanced Pentest</a></p>
   </footer>
 <script defer src="../assets/js/scan.js"></script>
   <script defer src="../assets/js/site.js"></script>
@@ -61,5 +183,6 @@
   </script>
   <script type="module" src="../assets/js/visualiser.js"></script>
   <script defer src="../assets/js/demo.js"></script>
+  <script defer src="../assets/js/demo-pentest.js"></script>
 </body>
 </html>

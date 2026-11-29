@@ -151,6 +151,7 @@ class Visualiser {
     hud.appendChild(this.term);
     layout.appendChild(hud);
     s.appendChild(layout);
+    if (this.opts.quietHud) s.classList.add("viz-quiet-hud");
     this._onResize = this._resize.bind(this);
     addEventListener("resize", this._onResize, { passive: true });
     this._ro = new ResizeObserver(() => this._resize());
@@ -845,6 +846,58 @@ class Visualiser {
       ctx.arc(x, y, 3, 0, Math.PI * 2);
       ctx.fill();
     });
+  }
+
+  setPhase(text) {
+    if (this.toolName) this.toolName.textContent = text || "Idle";
+  }
+
+  setFinishCopy(eyebrow, title) {
+    const eye = this.finishEl && this.finishEl.querySelector(".eyebrow");
+    const h2 = this.finishEl && this.finishEl.querySelector("h2");
+    if (eye && eyebrow != null) eye.textContent = eyebrow;
+    if (h2 && title != null) h2.textContent = title;
+  }
+
+  setQuietHud(on) {
+    this.opts.quietHud = !!on;
+    if (this.stage) this.stage.classList.toggle("viz-quiet-hud", !!on);
+  }
+
+  beginSession() {
+    if (!this._scanStart) this._scanStart = performance.now();
+  }
+
+  nudge(label) {
+    this.beginSession();
+    this.setPhase(label || "Active");
+    this._beamBoost = 1;
+    this._nudgeCount = (this._nudgeCount || 0) + 1;
+    const n = this.rings ? this.rings.length : 1;
+    this._hotRing = this._nudgeCount % Math.max(1, n);
+  }
+
+  pulseFinding(f) {
+    f = f || {};
+    const sev = (f.sev || f.severity || "info").toLowerCase();
+    if (!this.opts.quietHud) {
+      this.addTerminal("[" + sev + "] " + (f.title || "finding"), "find-" + sev);
+    }
+    this.counts.findings += 1;
+    const bump = ({ crit: 12, high: 8, med: 4, low: 2, info: 1 })[sev] || 1;
+    this.setScore(Math.min(99, this.score + bump));
+    const origin = this.nodes[1 + Math.floor(Math.random() * Math.max(1, this.nodes.length - 1))] || this.nodes[0];
+    if (origin) {
+      origin.pulse = 1;
+      origin.sev = sev;
+      this._spawnBurst(origin.pos || new THREE.Vector3(), sev);
+    }
+    if (sev === "crit") {
+      this._alert = 1;
+      this._shake = this.reduce ? 0 : 1;
+    } else if (sev === "high") {
+      this._alert = Math.max(this._alert || 0, 0.6);
+    }
   }
 
   destroy() {
