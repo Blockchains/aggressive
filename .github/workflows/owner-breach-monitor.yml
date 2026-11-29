@@ -1,0 +1,116 @@
+name: owner-breach-monitor
+
+# Owner-scoped breach monitor for ONE verified-owned domain
+# (default / allowlist: hackers.college).
+# Runs weekly with no repository secret. Free sources:
+#   - Have I Been Pwned public breach catalogue (Domain= filter, no key)
+#   - XposedOrNot public breach catalogue (domain= filter, no key)
+#   - RansomLook public leak-site search (no key)
+# Optional, still no paid key:
+#   - Repository secret OWNER_EMAIL_ALLOWLIST: the operator's own
+#     @hackers.college addresses, checked with XposedOrNot /v1/check-email.
+# Optional upgrade:
+#   - Repository secret HIBP_API_KEY, plus HIBP domain verification,
+#     enables official HIBP domain search. The job no longer skips without it.
+# Does not harvest credentials, scrape stealer logs, or download breach corpora.
+# Output is aggregate (breach names, counts, leak-site titles).
+# No email local-parts, addresses, passwords, magnet links, or raw API
+# payloads are written to logs or artifacts.
+# On a public repository, Actions logs and artifacts are public — keep them aggregate.
+
+on:
+  schedule:
+    # Weekly, Monday 09:00 UTC (09:00 Europe/London in winter).
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: Owned domain on the monitor allowlist
+        required: false
+        default: hackers.college
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: owner-breach-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore previous aggregate summary
+        uses: actions/cache/restore@v4
+        with:
+          path: out/owner-breach-previous.json
+          key: owner-breach-agg-${{ inputs.domain || 'hackers.college' }}-${{ github.run_id }}
+          restore-keys: |
+            owner-breach-agg-${{ inputs.domain || 'hackers.college' }}-
+
+      - name: Query free no-key sources (aggregate only)
+        env:
+          HIBP_API_KEY: ${{ secrets.HIBP_API_KEY }}
+          OWNER_EMAIL_ALLOWLIST: ${{ secrets.OWNER_EMAIL_ALLOWLIST }}
+          BREACH_DOMAIN: ${{ inputs.domain || 'hackers.college' }}
+          BREACH_ALLOWED_DOMAINS: hackers.college
+        run: |
+          set +x
+          mkdir -p out
+          umask 077
+          # Write the optional owner allowlist to a temp file so addresses
+          # are not interpolated into a process table or xtrace log.
+          emails_file=""
+          if [ -n "${OWNER_EMAIL_ALLOWLIST:-}" ]; then
+            emails_file="$(mktemp)"
+            printf '%s\n' "$OWNER_EMAIL_ALLOWLIST" > "$emails_file"
+          fi
+          python3 scripts/owner_breach_monitor.py \
+            --domain "$BREACH_DOMAIN" \
+            --allowlist "$BREACH_ALLOWED_DOMAINS" \
+            --previous out/owner-breach-previous.json \
+            --out out/owner-breach-summary.json \
+            ${emails_file:+--emails-file "$emails_file"}
+          status=$?
+          if [ -n "$emails_file" ]; then
+            rm -f "$emails_file"
+          fi
+          unset OWNER_EMAIL_ALLOWLIST
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("out/owner-breach-summary.json")
+          data = json.loads(p.read_text()) if p.exists() else {}
+          blob = json.dumps(data)
+          # Defence in depth: refuse to upload if a payload looks like it contains identifiers.
+          if "@" in blob or "magnet:?" in blob.lower() or "local-part" in blob.lower():
+              raise SystemExit("Refusing to publish a summary that looks like it contains identifiers")
+          email_block = data.get("owner_email_checks") or {}
+          print("::notice::breach-monitor status={status} catalogue={c} leak_site={l} addresses_checked={a} named_breaches={n}".format(
+              status=data.get("status"),
+              c=len(data.get("catalogue_breaches") or []),
+              l=len(data.get("leak_site_mentions") or []),
+              a=email_block.get("addresses_checked") or 0,
+              n=len(data.get("breach_counts") or {}),
+          ))
+          PY
+          cp -f out/owner-breach-summary.json out/owner-breach-previous.json
+          exit $status
+
+      - name: Save aggregate summary for the next diff
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: out/owner-breach-previous.json
+          key: owner-breach-agg-${{ inputs.domain || 'hackers.college' }}-${{ github.run_id }}
+
+      - name: Upload aggregate artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: owner-breach-summary
+          path: out/owner-breach-summary.json
+          if-no-files-found: ignore

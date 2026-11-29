@@ -2181,15 +2181,15 @@
       "repo": "nitefood/asn"
     },
     {
-      "id": "aggressive-hibp-domain",
-      "name": "Have I Been Pwned domain search",
+      "id": "aggressive-owner-breach",
+      "name": "Owner-scoped breach monitor",
       "category": "threat-intel",
       "license": "MIT",
       "upstream": "https://github.com/Blockchains/aggressive",
       "fork": "https://github.com/Blockchains/aggressive",
       "stars": 0,
-      "safe_defaults": "Official Have I Been Pwned domain search for a verified-owned domain only (scheduled default: hackers.college). Requires a HIBP API key and HIBP domain verification. Reports breach names and account counts; never prints email local-parts, passwords, or stealer dumps. No third-party harvesting.",
-      "execution": "hibp-domain",
+      "safe_defaults": "Owner-scoped monitor for a verified-owned domain only (scheduled default: hackers.college). Runs with no API key: Have I Been Pwned and XposedOrNot public breach catalogues filtered by this domain, plus RansomLook public leak-site search. Optionally checks owner-supplied @hackers.college addresses via XposedOrNot's keyless email endpoint. A HIBP API key is an optional upgrade for official domain search, not a requirement. Reports breach names and counts; never prints email local-parts, passwords, or dump links. No third-party harvesting.",
+      "execution": "owner-breach",
       "owner": "Blockchains",
       "repo": "Blockchains/aggressive",
       "first_party": true

@@ -14,7 +14,7 @@ Tool catalogue (informational): https://blockchains.github.io/aggressive/tools.h
 
 Coverage matrix (framework controls to tools): https://blockchains.github.io/aggressive/coverage.html
 
-Continuous monitoring, permissioned full-port discovery, org-wide mapping, and owner-scoped Have I Been Pwned domain search (default domain: hackers.college): [docs/continuous-monitoring.md](docs/continuous-monitoring.md).
+Continuous monitoring, permissioned full-port discovery, org-wide mapping, and owner-scoped breach monitoring for hackers.college (free no-key sources; a HIBP API key is optional): [docs/continuous-monitoring.md](docs/continuous-monitoring.md).
 
 Advanced Pentest (permission only, signed authorization required): https://blockchains.github.io/aggressive/pentest/
 

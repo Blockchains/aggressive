@@ -109,26 +109,81 @@ This gets close to org and netblock attribution and to finding likely
 shadow-IT names. It does not replace commercial subsidiary graphs,
 legal-entity attribution, or a team that vets each related asset.
 
-## Owner-scoped breach monitoring (Have I Been Pwned)
+## Owner-scoped breach monitoring (no API key required)
 
-For **one domain the user owns**, default `hackers.college`,
-Aggressive.ai can monitor official Have I Been Pwned domain search
-results. This is the legitimate domain-owner feature: the operator
-verifies the domain with HIBP, then HIBP tells them which of *their*
-accounts appeared in which named breaches.
+For **one domain the user owns**, default `hackers.college`, the
+weekly monitor runs against free public sources. No repository secret
+is required for the job to run.
 
-- First-party runner: [`scripts/hibp_domain_monitor.py`](../scripts/hibp_domain_monitor.py)
-- Scheduled workflow: [`.github/workflows/hibp-domain-monitor.yml`](../.github/workflows/hibp-domain-monitor.yml)
-  (weekly, plus manual dispatch). The scheduled allowlist is
-  `hackers.college` only.
-- Set repository secret `HIBP_API_KEY` (see `.env.example`). The domain
-  must be verified in the HIBP account. Without the secret the job
-  skips and sends no request.
-- Output is aggregate: account counts per breach name, plus a diff
-  against the previous summary. Email local-parts, addresses,
-  passwords, and raw API payloads are not logged or committed.
-- This does **not** use stealer logs, paste dumps, DeHashed, h8mail, or
-  any other leak-harvesting tool.
+First-party runner: [`scripts/owner_breach_monitor.py`](../scripts/owner_breach_monitor.py)
+(the previous [`scripts/hibp_domain_monitor.py`](../scripts/hibp_domain_monitor.py)
+path is a thin wrapper). Scheduled workflow:
+[`.github/workflows/owner-breach-monitor.yml`](../.github/workflows/owner-breach-monitor.yml)
+(weekly on Monday 09:00 UTC, plus manual dispatch). The scheduled
+allowlist is `hackers.college` only.
+
+### What runs with no key
+
+1. **Have I Been Pwned public catalogue** —
+   `GET https://haveibeenpwned.com/api/v3/breaches?Domain=hackers.college`.
+   No key. This lists published breaches that name hackers.college as
+   the *breach source* (the organisation that was breached), not every
+   third-party breach that might contain an `@hackers.college` address.
+2. **XposedOrNot public catalogue** —
+   `GET https://api.xposedornot.com/v1/breaches?domain=hackers.college`.
+   No key. Same kind of source-domain catalogue, used as a second
+   public index.
+3. **RansomLook leak-site search** —
+   `GET https://www.ransomlook.io/api/search?q=hackers.college`.
+   No key. Reports public ransomware leak-site posts that mention the
+   domain. Magnet links and dump pointers are discarded.
+
+These three always run. As of 29 November 2026 (Europe/London) they
+returned no catalogue entries and no leak-site mentions for
+hackers.college, which is the expected quiet baseline.
+
+`api.ransomware.live` was evaluated as another leak-site source. Its
+documented victim-search path was not reliably available (HTTP 404 /
+HTML) from this environment on 29 November 2026, so it is not called.
+
+### Optional: owner-supplied addresses (still no key)
+
+To learn whether *your own* `@hackers.college` addresses appeared in
+third-party breaches (Adobe, LinkedIn, and similar), supply those
+addresses yourself. They are checked with XposedOrNot's keyless
+`GET /v1/check-email/{email}` endpoint (documented free tier: 2
+requests/second, 25/hour, 100/day per IP — enough for a weekly
+allowlist). Addresses that are not on the allowlisted domain are
+rejected and are not queried.
+
+Set repository secret `OWNER_EMAIL_ALLOWLIST` to a comma-separated
+list of those addresses (see `.env.example`). Locally you can pass
+`--emails-file` or the same environment variable. Do not commit the
+list. The monitor records only how many of the supplied addresses
+were checked, how many appeared in named breaches, and the breach
+name counts. Local-parts are never written to logs or artifacts.
+
+Without this secret the weekly job still runs; it just skips the
+email check.
+
+### Optional upgrade: HIBP domain search
+
+If you later set repository secret `HIBP_API_KEY` *and* verify
+hackers.college in your Have I Been Pwned account, the monitor also
+calls official HIBP domain search. That still returns only aggregate
+breach names and account counts. The key is not required; without it
+the optional source is skipped and the free sources still run.
+
+### Output and what this is not
+
+Output is aggregate: catalogue breach names, leak-site mention
+titles, account counts per breach name, and a diff against the
+previous summary. Email local-parts, addresses, passwords, magnet
+links, and raw API payloads are not logged or committed.
+
+This does **not** use stealer logs, paste dumps, DeHashed, h8mail, or
+any other leak-harvesting tool. It is not a substitute for Bitsight,
+CrowdStrike, or UpGuard credential feeds.
 
 ## Honesty compared with commercial platforms
 
@@ -137,4 +192,4 @@ accounts appeared in which named breaches.
 | Managed continuous monitoring | Repeated verified-owner scans + diff + notify, or self-hosted reNgine / DefectDojo. No managed 24/7 SOC. |
 | Internet-wide / all-port telemetry | Full 65,535-port scan of a *proven-owned* host, plus passive Smap/uncover. Not a Censys or Xpanse internet census. |
 | Org-wide ASM and attribution | Amass, bbot, metabigor, asn, CT, cloud_enum — strong OSINT. Weak on vetted legal-entity / subsidiary graphs. |
-| Proprietary leaked-credential feeds | Official HIBP domain search for a domain the owner has verified with HIBP. Not a substitute for Bitsight, CrowdStrike, or UpGuard feeds. |
+| Proprietary leaked-credential feeds | Free public catalogues and leak-site search for the owned domain, plus optional checks of owner-supplied addresses (XposedOrNot, no key). Official HIBP domain search remains an optional upgrade. Not a substitute for Bitsight, CrowdStrike, or UpGuard feeds. |

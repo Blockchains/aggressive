@@ -33,4 +33,4 @@ but not auto-executed on GitHub Actions.
 - hakluke/hakoriginfinder — no documented SPDX licence.
 - 1N3/Sn1per — exploit-automation platform, out of scope.
 - intelowlproject/IntelOwl — threat-intel platform; left out of this pass (proprietary-feed gap, not these three).
-- Leaked-credential harvesters (h8mail, DeHashed clients, stealer-log scrapers) — not considered. Owner-scoped monitoring uses official Have I Been Pwned domain search only.
+- Leaked-credential harvesters (h8mail, DeHashed clients, stealer-log scrapers) — not considered. Owner-scoped monitoring uses public breach catalogues, RansomLook leak-site search, optional owner-supplied addresses via XposedOrNot, and optional official HIBP domain search.

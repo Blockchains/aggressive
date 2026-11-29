@@ -1693,9 +1693,9 @@
           "tools": [
             "aggressive-oidc-oauth",
             "ssh-audit",
-            "aggressive-hibp-domain"
+            "aggressive-owner-breach"
           ],
-          "note": "Discovery and transport only. Owner-scoped Have I Been Pwned domain search reports whether the operator's own domain accounts appeared in known breaches; credentials are not harvested."
+          "note": "Discovery and transport only. The owner-scoped breach monitor reports whether the operator's own domain appeared in public breach catalogues or leak-site notices, and (if the owner supplied their own addresses) whether those addresses appeared in named breaches; credentials are not harvested."
         },
         {
           "id": "PR.AA-03",
@@ -1772,9 +1772,9 @@
             "rengine",
             "notify",
             "defectdojo",
-            "aggressive-hibp-domain"
+            "aggressive-owner-breach"
           ],
-          "note": "On-demand scan plus an optional scheduled pattern: repeat the verified-owner scan, diff results, and alert with notify; self-hosted reNgine or DefectDojo can hold history. Owner-scoped HIBP domain search monitors the operator's own domain (default hackers.college). This is still not managed 24/7 commercial monitoring."
+          "note": "On-demand scan plus an optional scheduled pattern: repeat the verified-owner scan, diff results, and alert with notify; self-hosted reNgine or DefectDojo can hold history. The owner-scoped breach monitor watches the operator's own domain (default hackers.college) using free no-key catalogues and leak-site search. This is still not managed 24/7 commercial monitoring."
         },
         {
           "id": "DE.CM-02",
@@ -1792,7 +1792,7 @@
             "cloud-enum",
             "s3scanner",
             "certspotter",
-            "aggressive-hibp-domain"
+            "aggressive-owner-breach"
           ],
           "note": ""
         },
@@ -1924,7 +1924,7 @@
           "name": "Establish and maintain an inventory of accounts (IG1)",
           "status": "not-external",
           "tools": [],
-          "note": "Requires IdP or directory access. Account guessing is not executed. Owner-scoped Have I Been Pwned domain search reports only accounts already in known breaches, not a full account inventory."
+          "note": "Requires IdP or directory access. Account guessing is not executed. The owner-scoped breach monitor reports only accounts already in known public breaches when the owner supplies their own addresses, not a full account inventory."
         },
         {
           "id": "CIS-7.3",
@@ -2197,16 +2197,16 @@
           "status": "partial",
           "tools": [
             "theharvester",
-            "aggressive-hibp-domain"
+            "aggressive-owner-breach"
           ],
-          "note": "Public OSINT only. No social-engineering. Owner-scoped Have I Been Pwned domain search reports whether the operator's own domain accounts appeared in named breaches; identifiers are not published."
+          "note": "Public OSINT only. No social-engineering. The owner-scoped breach monitor reports whether the operator's own domain appeared in public breach catalogues or leak-site notices, and (if the owner supplied their own addresses) whether those addresses appeared in named breaches; identifiers are not published."
         },
         {
           "id": "T1589.001",
           "name": "Credentials",
           "status": "unsafe",
           "tools": [],
-          "note": "Credential harvesting, stealer-log scraping and phishing are not executed. Official Have I Been Pwned domain search is a separate, owner-scoped check and does not collect passwords."
+          "note": "Credential harvesting, stealer-log scraping and phishing are not executed. The owner-scoped breach monitor is a separate check of public catalogues, leak-site notices, and optional owner-supplied addresses; it does not collect passwords."
         },
         {
           "id": "T1596",
@@ -2275,7 +2275,7 @@
             "uncover",
             "kev-data",
             "smap",
-            "aggressive-hibp-domain"
+            "aggressive-owner-breach"
           ],
           "note": ""
         },
@@ -2528,7 +2528,7 @@
     },
     {
       "item": "Third-party leaked-credential harvesting, stealer-log scraping, and breach-corpus downloads",
-      "reason": "Only the official Have I Been Pwned domain search is used, and only for a domain the operator has proven they own and have verified with HIBP (scheduled default: hackers.college). Passwords and account identifiers are not written to the public repository or workflow logs."
+      "reason": "Only owner-scoped public sources are used, and only for a domain the operator has proven they own (scheduled default: hackers.college): the Have I Been Pwned and XposedOrNot public catalogues, RansomLook leak-site search, optional XposedOrNot checks of owner-supplied addresses, and optional official HIBP domain search if a key is later set. Passwords and account identifiers are not written to the public repository or workflow logs."
     }
   ],
   "pentest_note": "Injection, exploit-validation and related tools stay out of the automatic verified-owner full scan. They may be requested only as a signed Advanced Pentest engagement (/pentest/), where a verified owner authorizes a written scope and a human tester validates every finding. Phishing, third-party credential attacks, internet-wide sweeps, and dumping secrets into public logs remain out of scope even then."

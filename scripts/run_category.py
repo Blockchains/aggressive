@@ -530,19 +530,20 @@ for tool in tools:
                 findings.append({"sev": "info", "title": "SMB null-session information collected", "evidence": stdout[:300], "tool": "enum4linux-ng"})
             add_ok(tool, f"enum4linux-ng exit {code}", findings)
         continue
-    if exe == "hibp-domain":
-        import os as _os
-        script = ROOT / "scripts" / "hibp_domain_monitor.py"
+    if exe in {"owner-breach", "hibp-domain"}:
+        script = ROOT / "scripts" / "owner_breach_monitor.py"
         if not script.exists():
-            add_skip(tool, "HIBP domain monitor script is missing.")
+            add_skip(tool, "Owner-scoped breach monitor script is missing.")
             continue
-        if not (_os.environ.get("HIBP_API_KEY") or "").strip():
-            add_skip(tool, "Skipped automatically: HIBP_API_KEY is not configured. Owner-scoped Have I Been Pwned domain search only; no request was sent.")
+        # Gated to the same allowlist as the weekly workflow.
+        allowed = {"hackers.college"}
+        if DOMAIN not in allowed:
+            add_skip(tool, "Skipped automatically: owner-scoped breach monitor is allowlisted for hackers.college only.")
             continue
-        outp = Path("out") / "hibp-summary.json"
+        outp = Path("out") / "owner-breach-summary.json"
         code, stdout, stderr = run_tool(
-            ["python3", str(script), "--domain", DOMAIN, "--out", str(outp)],
-            timeout=60,
+            ["python3", str(script), "--domain", DOMAIN, "--allowlist", "hackers.college", "--out", str(outp)],
+            timeout=90,
         )
         findings = []
         summary = {}
@@ -555,16 +556,28 @@ for tool in tools:
         if summary.get("status") == "ok":
             n = summary.get("account_count") or 0
             breaches = summary.get("breach_counts") or {}
-            if n:
+            catalogue = summary.get("catalogue_breaches") or []
+            mentions = summary.get("leak_site_mentions") or []
+            if catalogue or n or mentions:
                 findings.append({
-                    "sev": "medium",
-                    "title": f"{n} account(s) on the owned domain appear in {len(breaches)} named Have I Been Pwned breach(es)",
+                    "sev": "medium" if (n or catalogue or mentions) else "info",
+                    "title": (
+                        f"Owner-scoped monitor: {len(catalogue)} catalogue breach(es), "
+                        f"{len(mentions)} leak-site mention(s), "
+                        f"{n} owner address(es) in named breaches"
+                    ),
                     "evidence": ", ".join(list(breaches)[:8]),
-                    "tool": "aggressive-hibp-domain",
+                    "tool": "aggressive-owner-breach",
                 })
-            add_ok(tool, f"HIBP domain search aggregate: accounts={n} breaches={len(breaches)}", findings)
+            add_ok(
+                tool,
+                f"Owner-scoped breach monitor aggregate: catalogue={len(catalogue)} leak_site={len(mentions)} accounts={n} breaches={len(breaches)}",
+                findings,
+            )
+        elif summary.get("status") == "skipped":
+            add_skip(tool, summary.get("reason") or (stdout or stderr or "Owner-scoped breach monitor skipped").strip()[:300])
         else:
-            add_skip(tool, summary.get("reason") or (stdout or stderr or "HIBP domain search skipped").strip()[:300])
+            add_skip(tool, summary.get("reason") or (stdout or stderr or "Owner-scoped breach monitor failed").strip()[:300])
         continue
 
     if exe == "csp-eval":
