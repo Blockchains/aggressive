@@ -1,0 +1,35 @@
+Reposition and expand https://aggressive.ai (Build chat: https://grok.com/c/33b95027-5cba-4ef1-b26e-aafdfde83558).
+
+Import or faithfully match the source repo https://github.com/Blockchains/aggressive and the live preview https://blockchains.github.io/aggressive/ (internal visualiser demo: https://blockchains.github.io/aggressive/demo/). Do not start from a blank app. Then I will Publish.
+
+GOAL
+Make Aggressive.ai the sharpest public-surface audit for SMBs and MSPs, and the single most comprehensive automated scan you can run on a host you own. Headline: “Find what attackers see before they do.” Tagline: “Threat intel + surface testing.”
+
+Three pillars: (1) a no-login public scan that combines what free scanners split across many tabs; (2) one Run full scan button after ownership is proven — the whole tool catalogue, no modules to pick, automatic skips when a tool does not apply; (3) one merged, prioritised report with evidence and copy-paste fixes, plus an MSP workspace.
+
+Do not claim “#1 in the world” or cite unverified ranking scores, prices, funding or valuations. Ambition wording is fine (“built to be the sharpest…”). Do not claim feature parity with Intruder, Detectify, enterprise EASM, or exploit-validation firms. We do not scan all 65,535 ports and we do not run exploit or injection payloads.
+
+KEEP
+- The existing dark visual system (Rajdhani + Share Tech Mono, lime #fcee0a, cyan #9af6ff, bg #07080c, bracket corners, agent tiles).
+- Public scan behaviour: passive only, no login required, no path guessing, no port-connect sweeps, no payloads, no Nuclei/ZAP/OpenVAS exploit runs, refuse private networks, do not execute page scripts.
+- Owner proof via DNS TXT `aggressive-verify=<token>` or `/.well-known/aggressive-verify.txt`. Re-check that proof before every full scan.
+- Auth entry points on /login (GitHub and email magic link) — implement them with a real backend. Secrets stay in Build env, never in the browser bundle.
+- Shipped SEO: apex canonical, og:url, og:image at https://aggressive.ai/og.jpg (update the artwork if it still only says “SURFACE AUDIT”), twitter tags, WebSite + Organization JSON-LD, robots.txt with a Sitemap line, sitemap.xml of all public routes (exclude /demo/), /favicon.ico 200, unique title and description per route. Retarget github.io URLs to https://aggressive.ai/. Prefer clean routes (/pricing not /pricing.html).
+- Preferences: no filler copy; mobile-native with no horizontal scroll from 320px; empty inputs with grey hint text (never pre-filled fake values).
+
+BUILD
+- Public scan on / as in the repo (DNS/mail posture via DoH, CT names via crt.sh, header grade via MDN HTTP Observatory, KEV/OSV lookups, intel pointers). Prioritised fix list with copy buttons. Markdown, JSON and print-to-PDF export.
+- /app dashboard: issue proof, consent checkbox, one Run full scan button (no module picker). /tools is informational only. /compare (vs Intruder, Detectify and free scanners, factual). /pricing (Scout free; Watch $29/domain/month and Command $99/month for 10 domains then $8 extra — starter figures in one config). /msp. /terms.
+- Live visualiser while the full scan runs (Three.js globe, 2D fallback, 60fps, reduced-motion, no horizontal scroll from 320px). Stream progress from GET /api/scans/:id. Finish sequence resolves into the report.
+- Backend + secrets (Build env / Actions secrets only): /api/auth/github, /api/auth/magic, /api/active/scan (session, consent, re-verify, rate limit 1/domain/6h and 3/account/day, then repository_dispatch type verified-full-scan using ACTIVE_SCAN_DISPATCH_TOKEN), /api/scans/:id, /api/visits. Visitor footer “Visitors: N”, BASE_VISITS = 0, never reset, only ever add; hide rather than invent a number. Store reports privately. If mail is not connected, say so honestly.
+- Keep /demo/ noindex and off the sitemap (internal sample-data walk-through).
+- Full-scan job: .github/workflows/verified-full-scan.yml — fan-out by category, safe non-destructive defaults, auto-skip, one merged report. Do not enable exploit, injection or brute-force tools.
+
+HOMEPAGE (after the visualiser + demo ship)
+- Prominent “Watch the live demo” CTA in the hero and a highlighted Demo item in the primary nav, both linking to /demo/.
+- Landing design: 8px spacing scale, Inter for UI plus Rajdhani display, max-width 1120px container, dark premium palette with a single lime accent, subtle grid/noise, glass cards, hover micro-interactions, reduced-motion support, no horizontal scroll from 320px.
+- Hero includes a live visualiser preview (sample animation, clearly labelled). Do not add a logos/trust strip unless the marks are factual.
+- Keep comparison and pricing sections clean; starter prices remain labelled as starter figures.
+
+Leave Domain settings unchanged.
+

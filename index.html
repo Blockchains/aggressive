@@ -26,10 +26,9 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/app.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Aggressive.ai","url":"https://blockchains.github.io/aggressive/","description":"Find what attackers see before they do. One no-login public scan, then one Run full scan button on a host you own. Safe, non-destructive defaults. One prioritised report."},{"@type":"Organization","name":"Aggressive.ai","url":"https://aggressive.ai/","logo":"https://blockchains.github.io/aggressive/favicon.svg"}]}</script>
-  
 </head>
 <body class="grid-fade">
 <header class="site-header">
@@ -43,90 +42,209 @@
   <div class="header-right">
     <nav class="nav" aria-label="Primary">
       <a href="index.html" aria-current="page">Scan</a>
+      <a class="nav-demo" href="demo/">Watch the live demo</a>
       <a href="tools.html">Tools</a>
       <a href="compare.html">Compare</a>
       <a href="pricing.html">Pricing</a>
       <a href="msp.html">MSP</a>
       <a href="login.html">Sign in</a>
     </nav>
-    <span class="badge">NO LOGIN TO START</span>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="eyebrow">01 / Surface</p>
-  <div class="hero">
-    <h1 class="glow">Find what attackers see before they do.</h1>
-    <p class="lede">Built to be the sharpest public-surface audit for SMBs and MSPs, and the single most comprehensive automated scan you can run on a host you own. One no-login scan reads what is already public. Prove ownership, then one Run full scan button launches the whole catalogue — safe, non-destructive defaults, automatic skips when a tool does not apply, one prioritised report. No exploit traffic. No module picker.</p>
-  </div>
-  <section class="pillars" aria-label="Three pillars">
-    <article class="pillar bracket">
-      <h2>Public scan, no login</h2>
-      <p>TLS posture, security headers, DNS and mail records, Certificate Transparency names, stack clues, CISA KEV and OSV lookups, and public intel pointers — in one pass, clearer than hopping between free scanners.</p>
-    </article>
-    <article class="pillar bracket">
-      <h2>One full scan, when you own it</h2>
-      <p>After DNS TXT or a /.well-known file check, signed-in operators get one button. Every catalogue tool is queued. If the host is not WordPress, or there is no Kubernetes, that tool is skipped automatically.</p>
-    </article>
-    <article class="pillar bracket">
-      <h2>One report, with fixes</h2>
-      <p>Findings are merged, deduplicated and ranked by severity, with evidence and copy-paste remediation. Download Markdown, JSON, or print to PDF.</p>
-    </article>
+  <section class="hero-grid" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Threat intel + surface testing</p>
+      <h1 id="hero-title" class="glow">Find what attackers see before they do.</h1>
+      <p class="lede">The single most comprehensive automated scan you can run on a host you own. Start with a no-login public pass, prove ownership, then press one button. Safe, non-destructive defaults. One prioritised report.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#scan">Run a public scan</a>
+        <a class="btn ghost" href="demo/">Watch the live demo</a>
+      </div>
+    </div>
+    <div class="hero-viz">
+      <p class="preview-label">Live visualiser preview · sample animation</p>
+      <div id="home-viz" class="viz-preview"></div>
+    </div>
   </section>
 
-  <form id="scan-form" class="form-block bracket" action="#" method="post">
-    <label class="kicker" for="target">Target</label>
-    <div class="row inline">
-      <input id="target" name="target" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://example.com" value="">
-      <button class="btn" type="submit">Run public scan</button>
+  <section class="section-block" aria-labelledby="features-title">
+    <p class="eyebrow">Product</p>
+    <h2 id="features-title">Three moves, one picture.</h2>
+    <div class="pillars">
+      <article class="pillar">
+        <h3>Public scan, no login</h3>
+        <p>Headers, DNS and mail posture, Certificate Transparency names, stack clues, CISA KEV and OSV lookups, and intel pointers — in one pass, clearer than hopping between free scanners.</p>
+      </article>
+      <article class="pillar">
+        <h3>One full scan, when you own it</h3>
+        <p>After a DNS TXT or /.well-known proof, one Run full scan button queues the whole catalogue. Tools that do not apply are skipped automatically. No module picker.</p>
+      </article>
+      <article class="pillar">
+        <h3>One report, with fixes</h3>
+        <p>Findings are merged, deduplicated and ranked by severity, with evidence and copy-paste remediation. Download Markdown, JSON, or print to PDF.</p>
+      </article>
     </div>
-    <label class="kicker" for="known-software" style="display:block;margin-top:0.85rem">Known software (optional)</label>
-    <input id="known-software" name="known" type="text" placeholder="nginx 1.25 or WordPress 6.4" value="" autocomplete="off">
-    <div class="chips">
-      <button type="button" class="btn ghost" data-fill-target="example.com">example.com</button>
-      <button type="button" class="btn ghost" data-fill-target="wikipedia.org">wikipedia.org</button>
-      <button type="button" class="btn ghost" data-fill-target="github.com">github.com</button>
-    </div>
-    <p id="scan-error" class="err-text" hidden></p>
-  </form>
+  </section>
 
-  <form id="owner-form" class="form-block bracket" action="#" method="post">
-    <p class="kicker">Owner gate</p>
-    <h2>Prove the host, then run the full scan.</h2>
-    <p class="disclaimer">Publish a DNS TXT record or a verification file. The public scan stays passive. The full catalogue runs only after the proof is re-checked, you are signed in, and you accept the consent terms. No exploit payloads are sent. Private networks are refused.</p>
-    <button class="btn cyan" type="submit">Issue proof</button>
-    <p id="owner-error" class="err-text" hidden></p>
-    <div id="owner-panel" hidden>
-      <p class="meta">Host: <span data-host></span></p>
-      <p class="kicker" style="margin-top:0.75rem">DNS TXT</p>
-      <div class="token-box" data-txt></div>
-      <p class="kicker" style="margin-top:0.75rem">Verification file</p>
-      <p class="meta" data-file></p>
-      <div class="token-box" data-file-body></div>
-      <div class="actions">
-        <button type="button" class="btn ghost" id="owner-check">Re-check TXT</button>
-        <a class="btn" href="login.html">Sign in to run the full scan</a>
+  <section class="section-block" aria-labelledby="how-title">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">From a public look to a verified full scan.</h2>
+    <div class="steps">
+      <article class="step pillar">
+        <p class="kicker">01</p>
+        <h3>Point at a host</h3>
+        <p>Run a public scan on any public hostname. Private networks are refused. No exploit traffic is sent.</p>
+      </article>
+      <article class="step pillar">
+        <p class="kicker">02</p>
+        <h3>Prove you own it</h3>
+        <p>Publish a verification TXT record or file. The server re-checks that proof before every full scan.</p>
+      </article>
+      <article class="step pillar">
+        <p class="kicker">03</p>
+        <h3>Read one report</h3>
+        <p>Watch the live visualiser, then get a single prioritised fix list. A quiet result is not proof the host is safe.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="compare-title">
+    <p class="eyebrow">Compare</p>
+    <h2 id="compare-title">A clearer first look. A deeper owned-host scan.</h2>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col">Capability</th>
+            <th scope="col">Free scanners</th>
+            <th scope="col">Intruder / Detectify</th>
+            <th scope="col">Aggressive.ai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Capability">Opening scan</td>
+            <td data-label="Free scanners">Usually one slice per site. You stitch the picture yourself.</td>
+            <td data-label="Intruder / Detectify">Account-first commercial platforms for infra, apps and cloud.</td>
+            <td data-label="Aggressive.ai">No-login public pass covering headers, DNS, CT, KEV/OSV and intel pointers in one report.</td>
+          </tr>
+          <tr>
+            <td data-label="Capability">Owned-host depth</td>
+            <td data-label="Free scanners">Mostly a point-in-time check.</td>
+            <td data-label="Intruder / Detectify">Continuous commercial coverage. We do not claim feature parity.</td>
+            <td data-label="Aggressive.ai">One button after proof. The whole catalogue, automatic skips, one merged report.</td>
+          </tr>
+          <tr>
+            <td data-label="Capability">What we do not do</td>
+            <td data-label="Free scanners">—</td>
+            <td data-label="Intruder / Detectify">They remain a benchmark for many mid-market buyers.</td>
+            <td data-label="Aggressive.ai">No all-port sweeps, no exploit or injection payloads, no claim to replace enterprise EASM.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="actions"><a class="btn ghost" href="compare.html">Full comparison</a></p>
+  </section>
+
+  <section class="section-block" aria-labelledby="pricing-title">
+    <p class="eyebrow">Pricing</p>
+    <h2 id="pricing-title">Start free. Pay when you own the host.</h2>
+    <div class="plans">
+      <article class="plan">
+        <p class="kicker">Scout</p>
+        <p class="price">Free</p>
+        <ul>
+          <li>No-login public scan</li>
+          <li>On-screen findings and export</li>
+        </ul>
+        <a class="btn" href="#scan">Run a public scan</a>
+      </article>
+      <article class="plan featured">
+        <p class="kicker">Watch</p>
+        <p class="price">$29 <span>/ domain / month</span></p>
+        <p class="starter-note">Starter figure. Confirm before payment.</p>
+        <ul>
+          <li>One Run full scan button</li>
+          <li>The full catalogue, automatic skips</li>
+          <li>Monitoring once mail is connected</li>
+        </ul>
+        <a class="btn" href="login.html">Sign in</a>
+      </article>
+      <article class="plan">
+        <p class="kicker">Command</p>
+        <p class="price">$99 <span>/ month for 10 domains</span></p>
+        <p class="starter-note">Then $8 per extra domain. Starter figures.</p>
+        <ul>
+          <li>MSP multi-domain workspace</li>
+          <li>Client-ready reports</li>
+        </ul>
+        <a class="btn ghost" href="pricing.html">All plans</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-block" id="scan" aria-labelledby="scan-title">
+    <p class="eyebrow">Public scan</p>
+    <h2 id="scan-title">Point it at a public host.</h2>
+    <p class="lede">No account required. This pass only reads what is already public.</p>
+
+    <form id="scan-form" class="form-block" action="#" method="post">
+      <label class="kicker" for="target">Target</label>
+      <div class="row inline">
+        <input id="target" name="target" type="text" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://example.com" value="">
+        <button class="btn" type="submit">Run public scan</button>
       </div>
-      <p id="owner-status" class="notice"></p>
-    </div>
-  </form>
+      <label class="kicker" for="known-software" style="display:block;margin-top:16px">Known software (optional)</label>
+      <input id="known-software" name="known" type="text" placeholder="nginx 1.25 or WordPress 6.4" value="" autocomplete="off">
+      <div class="chips">
+        <button type="button" class="btn ghost" data-fill-target="example.com">example.com</button>
+        <button type="button" class="btn ghost" data-fill-target="wikipedia.org">wikipedia.org</button>
+        <button type="button" class="btn ghost" data-fill-target="github.com">github.com</button>
+      </div>
+      <p id="scan-error" class="err-text" hidden></p>
+    </form>
 
-  <ol class="agents" aria-label="Scan agents">
-    <li data-agent="recon"><span class="n">01</span><span class="name">Recon</span><span class="st">Idle</span></li>
-    <li data-agent="transport"><span class="n">02</span><span class="name">Transport</span><span class="st">Idle</span></li>
-    <li data-agent="headers"><span class="n">03</span><span class="name">Headers</span><span class="st">Idle</span></li>
-    <li data-agent="session"><span class="n">04</span><span class="name">Session</span><span class="st">Idle</span></li>
-    <li data-agent="surface"><span class="n">05</span><span class="name">Surface</span><span class="st">Idle</span></li>
-    <li data-agent="exposure"><span class="n">06</span><span class="name">Exposure</span><span class="st">Idle</span></li>
-    <li data-agent="validator"><span class="n">07</span><span class="name">Validator</span><span class="st">Idle</span></li>
-  </ol>
-  <p class="disclaimer">Private networks are refused. Scripts on the page are not executed, so anything they add later is unknown. Certificate Transparency lists public names — only scan hosts you operate. A quiet result is not proof the site is safe.</p>
-  <div id="results"></div>
+    <form id="owner-form" class="form-block" action="#" method="post">
+      <p class="kicker">Owner gate</p>
+      <h2>Prove the host, then run the full scan.</h2>
+      <p class="disclaimer">Publish a DNS TXT record or a verification file. The full catalogue runs only after the proof is re-checked, you are signed in, and you accept the terms.</p>
+      <button class="btn cyan" type="submit">Issue proof</button>
+      <p id="owner-error" class="err-text" hidden></p>
+      <div id="owner-panel" hidden>
+        <p class="meta">Host: <span data-host></span></p>
+        <p class="kicker" style="margin-top:16px">DNS TXT</p>
+        <div class="token-box" data-txt></div>
+        <p class="kicker" style="margin-top:16px">Verification file</p>
+        <p class="meta" data-file></p>
+        <div class="token-box" data-file-body></div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="owner-check">Re-check TXT</button>
+          <a class="btn" href="login.html">Sign in to run the full scan</a>
+        </div>
+        <p id="owner-status" class="notice"></p>
+      </div>
+    </form>
+
+    <ol class="agents" aria-label="Scan agents">
+      <li data-agent="recon"><span class="n">01</span><span class="name">Recon</span><span class="st">Idle</span></li>
+      <li data-agent="transport"><span class="n">02</span><span class="name">Transport</span><span class="st">Idle</span></li>
+      <li data-agent="headers"><span class="n">03</span><span class="name">Headers</span><span class="st">Idle</span></li>
+      <li data-agent="session"><span class="n">04</span><span class="name">Session</span><span class="st">Idle</span></li>
+      <li data-agent="surface"><span class="n">05</span><span class="name">Surface</span><span class="st">Idle</span></li>
+      <li data-agent="exposure"><span class="n">06</span><span class="name">Exposure</span><span class="st">Idle</span></li>
+      <li data-agent="validator"><span class="n">07</span><span class="name">Validator</span><span class="st">Idle</span></li>
+    </ol>
+    <p class="disclaimer">Private networks are refused. Scripts on the page are not executed. Certificate Transparency lists public names — only scan hosts you operate. A quiet result is not proof the site is safe.</p>
+    <div id="results"></div>
+  </section>
 </main>
 <footer class="site-footer">
   <p id="visitors" class="visitors" hidden>Visitors: —</p>
   <p>A quiet result is not proof a host is safe. Public scans read only what is already public. The full scan runs only on a host you have proven you own.</p>
   <p>
+    <a href="demo/">Watch the live demo</a> ·
     <a href="terms.html">Terms</a> ·
     <a href="tools.html">Tool catalogue</a> ·
     <a href="https://github.com/Blockchains/aggressive">Source</a> ·
@@ -134,7 +252,8 @@
     · © <span id="year">2026</span> Aggressive.ai
   </p>
 </footer>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script src="assets/js/scan.js" defer></script>
+<script src="assets/js/visualiser.js" defer></script>
 <script src="assets/js/site.js" defer></script>
-
 </body></html>

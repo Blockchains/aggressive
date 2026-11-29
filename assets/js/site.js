@@ -582,6 +582,39 @@
     }
   };
 
+  
+  AGG.bindHomePreview = function () {
+    const stage = document.getElementById("home-viz");
+    if (!stage || !AGG.Visualiser) return;
+    const viz = AGG.Visualiser.mount(stage, { preview: true });
+    window.__aggHomeViz = viz;
+    viz.setTarget("atlas-health.example");
+    viz.setGraph({
+      subdomains: ["www", "api", "mail", "staging", "cdn"],
+      ports: ["443", "80"],
+      services: ["nginx", "cloudflare"]
+    });
+    viz.setScore(12);
+    viz.addTerminal("Preview only — sample animation, not a live scan", "skip");
+    const steps = [
+      { id: "dnsx", name: "dnsx", input: "A / MX / TXT", output: "records collected", status: "ok" },
+      { id: "tlsx", name: "tlsx", input: "TLS handshake", output: "TLS 1.2 · 18 days to expiry", status: "warn", findings: [{ sev: "high", title: "Certificate expires in 18 days" }] },
+      { id: "headers", name: "Observatory", input: "security headers", output: "Grade D · CSP missing", status: "warn", findings: [{ sev: "high", title: "No Content-Security-Policy" }] },
+      { id: "nuclei", name: "nuclei", input: "passive templates", output: "3 info findings", status: "ok" },
+      { id: "kev", name: "KEV", input: "nginx 1.18", output: "product-family match — confirm version", status: "warn", findings: [{ sev: "med", title: "KEV product match — confirm version" }] }
+    ];
+    const reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let i = 0;
+    function tick() {
+      if (i >= steps.length) return;
+      const s = steps[i++];
+      viz.toolStart(s);
+      const later = reduced ? 0 : 700;
+      setTimeout(() => { viz.toolOutput(s); viz.toolDone(s); if (i < steps.length) setTimeout(tick, reduced ? 0 : 550); }, later);
+    }
+    tick();
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     AGG.counter(document.getElementById("visitors"));
     AGG.bindScanForm();
@@ -589,6 +622,7 @@
     AGG.bindLogin();
     AGG.bindDashboard();
     AGG.bindToolsPage();
+    AGG.bindHomePreview();
     const y = document.getElementById("year");
     if (y) y.textContent = String(new Date().getUTCFullYear());
   });
