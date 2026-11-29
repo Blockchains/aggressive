@@ -1,7 +1,7 @@
 {
   "generated": "2026-11-29",
   "org": "Blockchains",
-  "count": 122,
+  "count": 125,
   "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues every tool. Tools auto-skip when they do not apply or have no non-destructive mode.",
   "tools": [
     {
@@ -1589,6 +1589,48 @@
       "execution": "skip-no-safe-mode",
       "owner": "commixproject",
       "repo": "commixproject/commix"
+    },
+    {
+      "id": "nikto",
+      "name": "Nikto",
+      "category": "web-dast",
+      "license": "GPL-3.0 (code); database licence handled by owner",
+      "license_note": "licence handled by owner",
+      "upstream": "https://github.com/sullo/nikto",
+      "fork": "https://github.com/Blockchains/nikto",
+      "stars": 10893,
+      "safe_defaults": "Verified-owner host only. No -mutate. Tuning excludes DoS, injection, command execution and SQLi (-Tuning x4689). Rate-limited with -Pause 1 and a time cap.",
+      "execution": "nikto-safe",
+      "owner": "sullo",
+      "repo": "sullo/nikto"
+    },
+    {
+      "id": "wpscan",
+      "name": "WPScan",
+      "category": "cms",
+      "license": "WPScan Public Source License; licence handled by owner",
+      "license_note": "licence handled by owner",
+      "upstream": "https://github.com/wpscanteam/wpscan",
+      "fork": "https://github.com/Blockchains/wpscan",
+      "stars": 9874,
+      "safe_defaults": "Auto-runs only when a WordPress fingerprint matches. Enumeration of plugins, themes and config backups only. No password attacks. Optional WPSCAN_API_TOKEN Actions secret. Rate-limited, low thread count.",
+      "execution": "wpscan-enum",
+      "owner": "wpscanteam",
+      "repo": "wpscanteam/wpscan"
+    },
+    {
+      "id": "dirsearch",
+      "name": "dirsearch",
+      "category": "fuzzing",
+      "license": "licence handled by owner",
+      "license_note": "licence handled by owner",
+      "upstream": "https://github.com/maurosoria/dirsearch",
+      "fork": "https://github.com/Blockchains/dirsearch",
+      "stars": 15131,
+      "safe_defaults": "Verified-owner host only. Low thread count (4), delay 0.4s, max-rate 20. Uses the repo\u2019s common wordlist (well-known public paths), time-capped. Not a large attack wordlist.",
+      "execution": "dirsearch-common",
+      "owner": "maurosoria",
+      "repo": "maurosoria/dirsearch"
     }
   ],
   "skipped": [
@@ -1603,10 +1645,6 @@
     {
       "repo": "projectdiscovery/networkpolicy-pg",
       "reason": "Repository not found or not visible"
-    },
-    {
-      "repo": "sullo/nikto",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "commixproject/commix",
@@ -1625,10 +1663,6 @@
       "reason": "Repository not found or not visible"
     },
     {
-      "repo": "maurosoria/dirsearch",
-      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
-    },
-    {
       "repo": "tomnomnom/waybackurls",
       "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
@@ -1643,10 +1677,6 @@
     {
       "repo": "duo-labs/cloudmapper",
       "reason": "Last push 2024-07-15T08:42:49Z is older than 12 months and not an official org with a current release exception"
-    },
-    {
-      "repo": "wpscanteam/wpscan",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "Samuirai/droopescan",

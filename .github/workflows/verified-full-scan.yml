@@ -84,11 +84,29 @@ jobs:
           - recon-util
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install nikto (web-dast)
+        if: matrix.category == 'web-dast'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nikto perl
+          git clone --depth 1 https://github.com/Blockchains/nikto.git vendor/nikto
+      - name: Install WPScan (cms)
+        if: matrix.category == 'cms'
+        run: |
+          sudo gem install wpscan --no-document
+      - name: Install dirsearch (fuzzing)
+        if: matrix.category == 'fuzzing'
+        run: |
+          pip install --user "git+https://github.com/Blockchains/dirsearch.git"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Run category with safe defaults
         env:
           DOMAIN: ${{ needs.verify.outputs.domain }}
           FINGERPRINT: ${{ needs.verify.outputs.fingerprint }}
           CATEGORY: ${{ matrix.category }}
+          WPSCAN_API_TOKEN: ${{ secrets.WPSCAN_API_TOKEN }}
         run: python3 scripts/run_category.py
       - uses: actions/upload-artifact@v4
         if: always()
