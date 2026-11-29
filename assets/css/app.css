@@ -577,3 +577,49 @@ pre, .snippet, .token-box {
 .status-not-external { color: var(--muted); }
 .cannot-list { padding-left: 1.15rem; }
 .cannot-list li { margin: 0 0 8px; }
+
+.pentest-callout {
+  margin-top: var(--s4);
+  padding: var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--glass-2);
+  max-width: 42rem;
+}
+.auth-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+@media (min-width: 720px) {
+  .auth-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.auth-steps li {
+  min-width: 0;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+.auth-steps h3 { margin: var(--s1) 0; }
+.auth-steps p { color: var(--muted); font-size: 0.9375rem; }
+.auth-steps code, .lede code, .disclaimer code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  word-break: break-word;
+}
+.tier-pill {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--accent);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  white-space: nowrap;
+}

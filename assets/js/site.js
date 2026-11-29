@@ -616,6 +616,11 @@
           cannot.appendChild(li);
         });
       }
+      const pentestNote = document.getElementById("coverage-pentest-note");
+      if (pentestNote && data.pentest_note) {
+        pentestNote.hidden = false;
+        pentestNote.textContent = data.pentest_note;
+      }
     } catch (err) {
       if (note) note.textContent = "The coverage matrix could not be loaded.";
     }
@@ -636,9 +641,14 @@
         const c = tool.category || "other";
         (byCat[c] = byCat[c] || []).push(tool);
       });
+      const gated = tools.filter((tool) => tool.gated || tool.requires_authorization || tool.tier === "pentest");
+      const gatedIds = new Set(gated.map((tool) => tool.id));
       if (summary) {
-        summary.textContent = (data.count || tools.length) + " tools in the full-scan catalogue, across " +
+        const autoCount = data.automatic_scan_count != null ? data.automatic_scan_count : (tools.length - gated.length);
+        summary.textContent = (data.count || tools.length) + " tools catalogued, across " +
           Object.keys(byCat).length + " categories. " +
+          autoCount + " run or skip in the automatic full scan. " +
+          gated.length + " are gated Advanced Pentest tools and are never auto-executed. " +
           (skipped.length ? skipped.length + " candidates were not forked (see the skipped list at the bottom). " : "") +
           "This page is informational — there is nothing to select.";
       }
@@ -668,6 +678,12 @@
           a.target = "_blank";
           a.textContent = tool.name || tool.id;
           td1.appendChild(a);
+          if (gatedIds.has(tool.id)) {
+            const pill = document.createElement("span");
+            pill.className = "tier-pill";
+            pill.textContent = "Pentest only";
+            td1.appendChild(pill);
+          }
           const td2 = document.createElement("td");
           td2.setAttribute("data-label", "Licence");
           td2.textContent = tool.license || "—";
@@ -703,6 +719,46 @@
   };
 
   
+  AGG.bindPentestPage = async function () {
+    const body = document.getElementById("pentest-tools-body");
+    const summary = document.getElementById("pentest-tools-summary");
+    if (!body) return;
+    function isGated(tool) {
+      return !!(tool.gated || tool.requires_authorization || tool.tier === "pentest");
+    }
+    try {
+      const r = await fetch(AGG.href("data/tools.json"));
+      if (!r.ok) throw new Error("Could not load tools.json");
+      const data = await r.json();
+      const gated = (data.tools || []).filter(isGated);
+      if (summary) {
+        summary.textContent = gated.length + " gated tools. They are never queued by the automatic 153-check scan.";
+      }
+      body.replaceChildren();
+      gated.forEach((tool) => {
+        const tr = document.createElement("tr");
+        const td1 = document.createElement("td");
+        td1.setAttribute("data-label", "Tool");
+        const a = document.createElement("a");
+        a.href = tool.upstream || tool.fork || "#";
+        a.rel = "noopener noreferrer";
+        a.target = "_blank";
+        a.textContent = tool.name || tool.id;
+        td1.appendChild(a);
+        const td2 = document.createElement("td");
+        td2.setAttribute("data-label", "Licence");
+        td2.textContent = tool.license || "—";
+        const td3 = document.createElement("td");
+        td3.setAttribute("data-label", "Why it is gated");
+        td3.textContent = tool.safe_defaults || "";
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+        body.appendChild(tr);
+      });
+    } catch (e) {
+      if (summary) summary.textContent = e.message || String(e);
+    }
+  };
+
   AGG.bindHomePreview = function () {
     const stage = document.getElementById("home-viz");
     if (!stage) return;
@@ -744,6 +800,7 @@
     AGG.bindDashboard();
     AGG.bindToolsPage();
     AGG.bindCoveragePage();
+    AGG.bindPentestPage();
     AGG.bindHomePreview();
     const y = document.getElementById("year");
     if (y) y.textContent = String(new Date().getUTCFullYear());

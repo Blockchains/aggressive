@@ -37,7 +37,7 @@
     { id: "prowler", name: "prowler", category: "cloud", input: "no cloud role", output: "skipped — no verified-owner cloud credentials", status: "skip", reason: "no cloud role" },
     { id: "kube-bench", name: "kube-bench", category: "cloud", input: "no kubeconfig", output: "skipped — no Kubernetes context", status: "skip", reason: "no k8s" },
     { id: "cmseek", name: "CMSeeK", category: "cms", input: "CMS fingerprint", output: "skipped — no WordPress, Joomla or Drupal fingerprint", status: "skip", reason: "no CMS" },
-    { id: "sqlmap", name: "sqlmap", category: "web-dast", input: "not executed", output: "skipped — no non-destructive mode (injection payloads)", status: "skip", reason: "no non-destructive mode" },
+    { id: "sqlmap", name: "sqlmap", category: "web-dast", input: "not executed", output: "skipped — gated Advanced Pentest tool, never auto-executed", status: "skip", reason: "requires signed authorization" },
     { id: "gitleaks", name: "gitleaks", category: "secrets", input: "public JS and HTML already fetched", output: "1 suspected token pattern in /static/app.js (demo data)", status: "warn",
       findings: [{ sev: "high", title: "Likely API key pattern in a public JavaScript file" }] },
     { id: "naabu", name: "naabu", category: "network-port", input: "verified host ports 80,443,8080,8443", output: "80 and 443 open · 8080 filtered", status: "ok" }

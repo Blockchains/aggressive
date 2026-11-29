@@ -2492,5 +2492,6 @@
       "item": "Full .git repository dump into public logs",
       "reason": "Exposure of /.git/HEAD is reported. The working tree is not dumped into Actions logs."
     }
-  ]
+  ],
+  "pentest_note": "Injection, exploit-validation and related tools stay out of the automatic verified-owner full scan. They may be requested only as a signed Advanced Pentest engagement (/pentest/), where a verified owner authorizes a written scope and a human tester validates every finding. Phishing, third-party credential attacks, internet-wide sweeps, and dumping secrets into public logs remain out of scope even then."
 }

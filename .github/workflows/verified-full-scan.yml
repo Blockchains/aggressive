@@ -4,6 +4,7 @@ name: verified-full-scan
 # Re-verifies ownership, requires consent, rate-limits, fans out by category,
 # then merges one prioritised report. Safe, non-destructive defaults only.
 # Tools with no non-destructive mode, or that do not apply, are skipped and recorded.
+# Gated Advanced Pentest tools (tier=pentest) must never be added to this matrix and must never be invoked here.
 # Do not run this workflow against hosts you do not own.
 # On a public repository, Actions logs and artifacts are public — Build must store reports privately.
 

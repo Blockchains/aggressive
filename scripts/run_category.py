@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Run one catalogue category with safe, non-destructive defaults. Skip when it does not apply."""
+"""Run one catalogue category with safe, non-destructive defaults. Skip when it does not apply.
+
+Gated Advanced Pentest tools (tier=pentest, gated, requires_authorization) are always skipped here.
+They are never auto-executed. Do not add exploit, injection, or smuggling invocations to this runner.
+"""
 import json, os, pathlib, re, urllib.request, urllib.parse, ssl, socket, datetime, shutil, subprocess
 
 DOMAIN = (os.environ.get("DOMAIN") or "").strip().lower()
@@ -55,9 +59,25 @@ def run_tool(cmd, timeout=480):
         return 124, out[-4000:], "timed out"
 
 
+def is_pentest_gated(tool):
+    """Exploit-validation tools never run on the automatic full-scan path."""
+    if tool.get("gated") is True:
+        return True
+    if tool.get("requires_authorization") is True:
+        return True
+    if tool.get("tier") == "pentest":
+        return True
+    if tool.get("auto_execute") is False and tool.get("execution") == "skip-no-safe-mode":
+        return True
+    return False
+
+
 for tool in tools:
     exe = tool.get("execution") or ""
     name = (tool.get("name") or tool.get("id") or "").lower()
+    if is_pentest_gated(tool):
+        add_skip(tool, "Gated Advanced Pentest tool. Requires a signed scope-and-authorization agreement. Never executed by the automatic full scan.")
+        continue
     if exe == "skip-no-safe-mode":
         add_skip(tool, "No non-destructive mode — this tool sends attack, injection or fuzz payloads and is not executed.")
         continue

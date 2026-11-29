@@ -2,7 +2,19 @@
   "generated": "2026-11-29",
   "org": "Blockchains",
   "count": 153,
-  "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues every tool. Tools auto-skip when they do not apply or have no non-destructive mode.",
+  "automatic_scan_count": 143,
+  "pentest_gated_count": 10,
+  "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues the automatic, non-destructive catalogue. Tools auto-skip when they do not apply. Tools marked tier 'pentest', gated true, or requires_authorization true are isolated from the automatic scan — they are listed for an authorized tester to run manually under a signed Advanced Pentest engagement and are never auto-executed.",
+  "pentest": {
+    "tier": "pentest",
+    "gated": true,
+    "requires_authorization": true,
+    "auto_execute": false,
+    "page": "/pentest/",
+    "authorization_spec": "docs/pentest-authorization.md",
+    "authorization_template": "pentest/authorization-template.md",
+    "note": "Exploit-validation tools stay out of the automatic 153-check scan. They may be used only after a verified owner signs a scope-and-authorization agreement, and only by an authorized tester running them manually under that engagement."
+  },
   "tools": [
     {
       "id": "rustscan",
@@ -155,10 +167,14 @@
       "upstream": "https://github.com/hahwul/dalfox",
       "fork": "https://github.com/Blockchains/dalfox",
       "stars": 5404,
-      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "safe_defaults": "Gated Advanced Pentest tool. XSS injection and exploit payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "hahwul",
-      "repo": "hahwul/dalfox"
+      "repo": "hahwul/dalfox",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "xsstrike",
@@ -168,10 +184,14 @@
       "upstream": "https://github.com/s0md3v/XSStrike",
       "fork": "https://github.com/Blockchains/XSStrike",
       "stars": 15292,
-      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "safe_defaults": "Gated Advanced Pentest tool. XSS injection and exploit payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "s0md3v",
-      "repo": "s0md3v/XSStrike"
+      "repo": "s0md3v/XSStrike",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "wafw00f",
@@ -337,10 +357,14 @@
       "upstream": "https://github.com/xmendez/wfuzz",
       "fork": "https://github.com/Blockchains/wfuzz",
       "stars": 6611,
-      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "safe_defaults": "Gated Advanced Pentest tool. Web fuzzing with attack payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "xmendez",
-      "repo": "xmendez/wfuzz"
+      "repo": "xmendez/wfuzz",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "meg",
@@ -545,10 +569,14 @@
       "upstream": "https://github.com/microsoft/restler-fuzzer",
       "fork": "https://github.com/Blockchains/restler-fuzzer",
       "stars": 2975,
-      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "safe_defaults": "Gated Advanced Pentest tool. API fuzzing with attack payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "microsoft",
-      "repo": "microsoft/restler-fuzzer"
+      "repo": "microsoft/restler-fuzzer",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "graphw00f",
@@ -649,10 +677,14 @@
       "upstream": "https://github.com/tlsfuzzer/tlsfuzzer",
       "fork": "https://github.com/Blockchains/tlsfuzzer",
       "stars": 641,
-      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "safe_defaults": "Gated Advanced Pentest tool. TLS protocol fuzzing. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "tlsfuzzer",
-      "repo": "tlsfuzzer/tlsfuzzer"
+      "repo": "tlsfuzzer/tlsfuzzer",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "mdn-http-observatory",
@@ -1390,10 +1422,14 @@
       "upstream": "https://github.com/s0md3v/Bolt",
       "fork": "https://github.com/Blockchains/Bolt",
       "stars": 595,
-      "safe_defaults": "Auto-skipped: this tool\u2019s purpose is injection, exploit, or fuzz payloads. It is catalogued but not executed.",
+      "safe_defaults": "Gated Advanced Pentest tool. CSRF tests that send attack requests. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "s0md3v",
-      "repo": "s0md3v/Bolt"
+      "repo": "s0md3v/Bolt",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "zmap",
@@ -1572,10 +1608,14 @@
       "upstream": "https://github.com/sqlmapproject/sqlmap",
       "fork": "https://github.com/Blockchains/sqlmap",
       "stars": 39080,
-      "safe_defaults": "AUTO-SKIP in the runnable job: even detect mode sends injection payloads",
+      "safe_defaults": "Gated Advanced Pentest tool. Even detect mode sends SQL injection payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "sqlmapproject",
-      "repo": "sqlmapproject/sqlmap"
+      "repo": "sqlmapproject/sqlmap",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "commix",
@@ -1585,10 +1625,14 @@
       "upstream": "https://github.com/commixproject/commix",
       "fork": "https://github.com/Blockchains/commix",
       "stars": 5917,
-      "safe_defaults": "AUTO-SKIP in the runnable job: sends command-injection payloads",
+      "safe_defaults": "Gated Advanced Pentest tool. Sends command-injection payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "commixproject",
-      "repo": "commixproject/commix"
+      "repo": "commixproject/commix",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "nikto",
@@ -1627,7 +1671,7 @@
       "upstream": "https://github.com/maurosoria/dirsearch",
       "fork": "https://github.com/Blockchains/dirsearch",
       "stars": 15131,
-      "safe_defaults": "Verified-owner host only. Low thread count (4), delay 0.4s, max-rate 20. Uses the repo\u2019s common wordlist (well-known public paths), time-capped. Not a large attack wordlist.",
+      "safe_defaults": "Verified-owner host only. Low thread count (4), delay 0.4s, max-rate 20. Uses the repo’s common wordlist (well-known public paths), time-capped. Not a large attack wordlist.",
       "execution": "dirsearch-common",
       "owner": "maurosoria",
       "repo": "maurosoria/dirsearch"
@@ -1757,10 +1801,14 @@
       "upstream": "https://github.com/Hackmanit/Web-Cache-Vulnerability-Scanner",
       "fork": "https://github.com/Blockchains/Web-Cache-Vulnerability-Scanner",
       "stars": 1216,
-      "safe_defaults": "Not executed. Cache-poisoning tests can persist attacker-controlled responses on production caches.",
+      "safe_defaults": "Gated Advanced Pentest tool. Cache-poisoning tests can persist attacker-controlled responses. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "Hackmanit",
-      "repo": "Hackmanit/Web-Cache-Vulnerability-Scanner"
+      "repo": "Hackmanit/Web-Cache-Vulnerability-Scanner",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "grpcurl",
@@ -1822,10 +1870,14 @@
       "upstream": "https://github.com/dwisiswant0/crlfuzz",
       "fork": "https://github.com/Blockchains/crlfuzz",
       "stars": 1577,
-      "safe_defaults": "Not executed. CRLF tests send header-injection payloads.",
+      "safe_defaults": "Gated Advanced Pentest tool. CRLF / header-injection payloads. Listed for an authorized tester to run manually under a signed engagement. Never auto-executed.",
       "execution": "skip-no-safe-mode",
       "owner": "dwisiswant0",
-      "repo": "dwisiswant0/crlfuzz"
+      "repo": "dwisiswant0/crlfuzz",
+      "tier": "pentest",
+      "gated": true,
+      "requires_authorization": true,
+      "auto_execute": false
     },
     {
       "id": "csp-evaluator",
@@ -2010,7 +2062,7 @@
   "skipped": [
     {
       "repo": "nmap/nmap",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "praetorian-inc/fingerprintx",
@@ -2022,11 +2074,11 @@
     },
     {
       "repo": "commixproject/commix",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "sqlmapproject/sqlmap",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "defparam/smuggler",
@@ -2038,11 +2090,11 @@
     },
     {
       "repo": "tomnomnom/waybackurls",
-      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "hakluke/hakoriginfinder",
-      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "swisskyrepo/GraphQLmap",
@@ -2078,7 +2130,7 @@
     },
     {
       "repo": "owasp-amass/amass",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "ice3man543/SubOver",
@@ -2098,7 +2150,7 @@
     },
     {
       "repo": "internetstandards/Internet.nl",
-      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "SSB-CMS/checkdmarc",
@@ -2106,7 +2158,7 @@
     },
     {
       "repo": "open-policy-agent/conftest",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "tenable/terrascan",
@@ -2126,7 +2178,7 @@
     },
     {
       "repo": "cisagov/kev-data",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "jeremylong/DependencyCheck",
@@ -2138,7 +2190,7 @@
     },
     {
       "repo": "package-url/purl-spec",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "AliasIO/wappalyzer",
@@ -2150,7 +2202,7 @@
     },
     {
       "repo": "CVEProject/cvelistV5",
-      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "github/advisory-database",
@@ -2178,7 +2230,7 @@
     },
     {
       "repo": "zmap/zgrab2",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "trufflesecurity/driftwood",
@@ -2194,7 +2246,7 @@
     },
     {
       "repo": "OWASP/Amass",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "projectdiscovery/retryablehttp",
@@ -2202,11 +2254,11 @@
     },
     {
       "repo": "certbot/certbot",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "gitleaks/gitleaks-action",
-      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "andresriancho/w3af",
@@ -2238,7 +2290,7 @@
     },
     {
       "repo": "s0md3v/Blazy",
-      "reason": "Login brute-force tool \u2014 excluded from the catalogue."
+      "reason": "Login brute-force tool — excluded from the catalogue."
     },
     {
       "repo": "neex/http2smugl",
@@ -2270,7 +2322,7 @@
     },
     {
       "repo": "0xInfection/XSRFProbe",
-      "reason": "CSRF exploitation toolkit \u2014 not executed. Cookie and header posture is checked instead."
+      "reason": "CSRF exploitation toolkit — not executed. Cookie and header posture is checked instead."
     },
     {
       "repo": "MISP/misp-warninglists",
@@ -2286,7 +2338,7 @@
     },
     {
       "repo": "swisskyrepo/SSRFmap",
-      "reason": "SSRF exploitation tool \u2014 not forked, not executed."
+      "reason": "SSRF exploitation tool — not forked, not executed."
     }
   ]
 }
