@@ -1,10 +1,10 @@
 {
   "generated": "2026-11-29",
   "org": "Blockchains",
-  "count": 153,
-  "automatic_scan_count": 143,
+  "count": 163,
+  "automatic_scan_count": 148,
   "pentest_gated_count": 10,
-  "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues the automatic, non-destructive catalogue. Tools auto-skip when they do not apply. Tools marked tier 'pentest', gated true, or requires_authorization true are isolated from the automatic scan — they are listed for an authorized tester to run manually under a signed Advanced Pentest engagement and are never auto-executed.",
+  "note": "Informational catalogue. Operators do not select modules. One Run full scan button queues the automatic, non-destructive catalogue. Tools auto-skip when they do not apply. Tools marked tier 'pentest', gated true, or requires_authorization true are isolated from the automatic scan \u2014 they are listed for an authorized tester to run manually under a signed Advanced Pentest engagement and are never auto-executed. Orchestration, alerting and vulnerability-management platforms are catalogued for a permissioned self-hosted deployment and are also not auto-executed.",
   "pentest": {
     "tier": "pentest",
     "gated": true,
@@ -13,7 +13,7 @@
     "page": "/pentest/",
     "authorization_spec": "docs/pentest-authorization.md",
     "authorization_template": "pentest/authorization-template.md",
-    "note": "Exploit-validation tools stay out of the automatic 153-check scan. They may be used only after a verified owner signs a scope-and-authorization agreement, and only by an authorized tester running them manually under that engagement."
+    "note": "Exploit-validation tools stay out of the automatic verified-owner scan. They may be used only after a verified owner signs a scope-and-authorization agreement, and only by an authorized tester running them manually under that engagement."
   },
   "tools": [
     {
@@ -24,7 +24,7 @@
       "upstream": "https://github.com/bee-san/RustScan",
       "fork": "https://github.com/Blockchains/RustScan",
       "stars": 20857,
-      "safe_defaults": "Verified host only, ports 80,443,8080,8443, rate-limited. No full-range sweep.",
+      "safe_defaults": "Verified host only. Automatic scan: ports 80,443,8080,8443, rate-limited. A full 1-65535 scan is available only in the permissioned stack against hosts the operator has proven they own, and is never auto-executed. Internet-wide sweeps are out of scope.",
       "execution": "limited-ports",
       "owner": "bee-san",
       "repo": "bee-san/RustScan"
@@ -37,7 +37,7 @@
       "upstream": "https://github.com/projectdiscovery/naabu",
       "fork": "https://github.com/Blockchains/naabu",
       "stars": 6418,
-      "safe_defaults": "Verified host only, ports 80,443,8080,8443, rate-limited. No full-range sweep.",
+      "safe_defaults": "Verified host only. Automatic scan: ports 80,443,8080,8443, rate-limited. A full 1-65535 scan is available only in the permissioned stack against hosts the operator has proven they own, and is never auto-executed. Internet-wide sweeps are out of scope.",
       "execution": "limited-ports",
       "owner": "projectdiscovery",
       "repo": "projectdiscovery/naabu"
@@ -50,7 +50,7 @@
       "upstream": "https://github.com/robertdavidgraham/masscan",
       "fork": "https://github.com/Blockchains/masscan",
       "stars": 26196,
-      "safe_defaults": "Never used for internet-wide or full-range sweeps. At most a rate-limited check of 80/443 on the verified host; otherwise skipped.",
+      "safe_defaults": "Never used for internet-wide sweeps. Automatic scan: at most a rate-limited check of 80/443 on the verified host; otherwise skipped. A full 1-65535 scan is available only in the permissioned stack against proven-owned hosts, and is never auto-executed.",
       "execution": "fingerprint-skip-or-limited",
       "owner": "robertdavidgraham",
       "repo": "robertdavidgraham/masscan"
@@ -1439,7 +1439,7 @@
       "upstream": "https://github.com/zmap/zmap",
       "fork": "https://github.com/Blockchains/zmap",
       "stars": 6440,
-      "safe_defaults": "Never used for internet-wide or full-range sweeps. At most a rate-limited check of 80/443 on the verified host; otherwise skipped.",
+      "safe_defaults": "Never used for internet-wide sweeps. Automatic scan: at most a rate-limited check of 80/443 on the verified host; otherwise skipped. A full 1-65535 scan is available only in the permissioned stack against proven-owned hosts, and is never auto-executed.",
       "execution": "fingerprint-skip-or-limited",
       "owner": "zmap",
       "repo": "zmap/zmap"
@@ -1671,7 +1671,7 @@
       "upstream": "https://github.com/maurosoria/dirsearch",
       "fork": "https://github.com/Blockchains/dirsearch",
       "stars": 15131,
-      "safe_defaults": "Verified-owner host only. Low thread count (4), delay 0.4s, max-rate 20. Uses the repo’s common wordlist (well-known public paths), time-capped. Not a large attack wordlist.",
+      "safe_defaults": "Verified-owner host only. Low thread count (4), delay 0.4s, max-rate 20. Uses the repo\u2019s common wordlist (well-known public paths), time-capped. Not a large attack wordlist.",
       "execution": "dirsearch-common",
       "owner": "maurosoria",
       "repo": "maurosoria/dirsearch"
@@ -2057,12 +2057,148 @@
       "owner": "Blockchains",
       "repo": "Blockchains/aggressive",
       "first_party": true
+    },
+    {
+      "id": "rengine",
+      "name": "reNgine",
+      "category": "orchestration",
+      "license": "GPL-3.0",
+      "upstream": "https://github.com/yogeshojha/rengine",
+      "fork": "https://github.com/Blockchains/rengine",
+      "stars": 8966,
+      "safe_defaults": "Self-hosted recon framework with scheduling and continuous monitoring of configured, permissioned targets. Too heavy for the automatic Actions scan and is never auto-executed.",
+      "execution": "orchestration-not-auto",
+      "owner": "yogeshojha",
+      "repo": "yogeshojha/rengine",
+      "auto_execute": false
+    },
+    {
+      "id": "osmedeus",
+      "name": "Osmedeus",
+      "category": "orchestration",
+      "license": "MIT",
+      "upstream": "https://github.com/j3ssie/osmedeus",
+      "fork": "https://github.com/Blockchains/osmedeus",
+      "stars": 6677,
+      "safe_defaults": "Self-hosted workflow orchestration for scoped recon. Not auto-executed. Intrusive workflow modules stay permissioned and manual.",
+      "execution": "orchestration-not-auto",
+      "owner": "j3ssie",
+      "repo": "j3ssie/osmedeus",
+      "auto_execute": false
+    },
+    {
+      "id": "reconftw",
+      "name": "reconFTW",
+      "category": "orchestration",
+      "license": "MIT",
+      "upstream": "https://github.com/six2dez/reconftw",
+      "fork": "https://github.com/Blockchains/reconftw",
+      "stars": 8421,
+      "safe_defaults": "Self-hosted opinionated recon workflow. Some modules go beyond passive OSINT; the platform is never auto-executed.",
+      "execution": "orchestration-not-auto",
+      "owner": "six2dez",
+      "repo": "six2dez/reconftw",
+      "auto_execute": false
+    },
+    {
+      "id": "notify",
+      "name": "notify",
+      "category": "alerting",
+      "license": "MIT",
+      "upstream": "https://github.com/projectdiscovery/notify",
+      "fork": "https://github.com/Blockchains/notify",
+      "stars": 1625,
+      "safe_defaults": "Alert transport for scan-diff output (Slack, Discord, Telegram, email). Not a scanner and not auto-executed as a check.",
+      "execution": "alerting-not-auto",
+      "owner": "projectdiscovery",
+      "repo": "projectdiscovery/notify",
+      "auto_execute": false
+    },
+    {
+      "id": "defectdojo",
+      "name": "DefectDojo",
+      "category": "vuln-management",
+      "license": "BSD-3-Clause",
+      "upstream": "https://github.com/DefectDojo/django-DefectDojo",
+      "fork": "https://github.com/Blockchains/django-DefectDojo",
+      "stars": 5296,
+      "safe_defaults": "Self-hosted vulnerability management: import, deduplicate, trend and ticket findings across repeated scans. Never auto-executed as a scanner.",
+      "execution": "platform-not-auto",
+      "owner": "DefectDojo",
+      "repo": "DefectDojo/django-DefectDojo",
+      "auto_execute": false
+    },
+    {
+      "id": "smap",
+      "name": "Smap",
+      "category": "network-port",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/s0md3v/Smap",
+      "fork": "https://github.com/Blockchains/Smap",
+      "stars": 3319,
+      "safe_defaults": "Passive, Shodan-backed port intel for the verified host only. Does not flood packets or sweep the internet. A Shodan key is the operator's to provide and is never committed. Full 1-65535 active scans stay permissioned and non-automatic.",
+      "execution": "passive-port-intel",
+      "owner": "s0md3v",
+      "repo": "s0md3v/Smap"
+    },
+    {
+      "id": "bbot",
+      "name": "bbot",
+      "category": "subdomain",
+      "license": "AGPL-3.0",
+      "upstream": "https://github.com/blacklanternsecurity/bbot",
+      "fork": "https://github.com/Blockchains/bbot",
+      "stars": 11275,
+      "safe_defaults": "Passive/safe OSINT modules only against the verified registrable domain (CT, favicon attribution, related names). Discovered names are not scanned unless they are the verified host. Recursive or aggressive modules are not auto-executed.",
+      "execution": "passive-names",
+      "owner": "blacklanternsecurity",
+      "repo": "blacklanternsecurity/bbot"
+    },
+    {
+      "id": "metabigor",
+      "name": "metabigor",
+      "category": "recon-util",
+      "license": "MIT",
+      "upstream": "https://github.com/j3ssie/metabigor",
+      "fork": "https://github.com/Blockchains/metabigor",
+      "stars": 1879,
+      "safe_defaults": "Org, ASN and IP intelligence lookups for the verified domain or its resolved addresses. No paid API key required. Does not scan discovered netblocks.",
+      "execution": "safe-default",
+      "owner": "j3ssie",
+      "repo": "j3ssie/metabigor"
+    },
+    {
+      "id": "nitefood-asn",
+      "name": "asn",
+      "category": "recon-util",
+      "license": "MIT",
+      "upstream": "https://github.com/nitefood/asn",
+      "fork": "https://github.com/Blockchains/asn",
+      "stars": 1956,
+      "safe_defaults": "ASN, netblock, RPKI, organisation and related-prefix lookup for the verified host's addresses. Lookup only; no port sweep of the netblock.",
+      "execution": "safe-default",
+      "owner": "nitefood",
+      "repo": "nitefood/asn"
+    },
+    {
+      "id": "aggressive-hibp-domain",
+      "name": "Have I Been Pwned domain search",
+      "category": "threat-intel",
+      "license": "MIT",
+      "upstream": "https://github.com/Blockchains/aggressive",
+      "fork": "https://github.com/Blockchains/aggressive",
+      "stars": 0,
+      "safe_defaults": "Official Have I Been Pwned domain search for a verified-owned domain only (scheduled default: hackers.college). Requires a HIBP API key and HIBP domain verification. Reports breach names and account counts; never prints email local-parts, passwords, or stealer dumps. No third-party harvesting.",
+      "execution": "hibp-domain",
+      "owner": "Blockchains",
+      "repo": "Blockchains/aggressive",
+      "first_party": true
     }
   ],
   "skipped": [
     {
       "repo": "nmap/nmap",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "praetorian-inc/fingerprintx",
@@ -2074,11 +2210,11 @@
     },
     {
       "repo": "commixproject/commix",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "sqlmapproject/sqlmap",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "defparam/smuggler",
@@ -2090,11 +2226,11 @@
     },
     {
       "repo": "tomnomnom/waybackurls",
-      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "hakluke/hakoriginfinder",
-      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "swisskyrepo/GraphQLmap",
@@ -2130,7 +2266,7 @@
     },
     {
       "repo": "owasp-amass/amass",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "ice3man543/SubOver",
@@ -2150,7 +2286,7 @@
     },
     {
       "repo": "internetstandards/Internet.nl",
-      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "SSB-CMS/checkdmarc",
@@ -2158,7 +2294,7 @@
     },
     {
       "repo": "open-policy-agent/conftest",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "tenable/terrascan",
@@ -2178,7 +2314,7 @@
     },
     {
       "repo": "cisagov/kev-data",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "jeremylong/DependencyCheck",
@@ -2190,7 +2326,7 @@
     },
     {
       "repo": "package-url/purl-spec",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "AliasIO/wappalyzer",
@@ -2202,7 +2338,7 @@
     },
     {
       "repo": "CVEProject/cvelistV5",
-      "reason": "License is 'NONE' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NONE' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "github/advisory-database",
@@ -2230,7 +2366,7 @@
     },
     {
       "repo": "zmap/zgrab2",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "trufflesecurity/driftwood",
@@ -2246,7 +2382,7 @@
     },
     {
       "repo": "OWASP/Amass",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "projectdiscovery/retryablehttp",
@@ -2254,11 +2390,11 @@
     },
     {
       "repo": "certbot/certbot",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "gitleaks/gitleaks-action",
-      "reason": "License is 'NOASSERTION' — needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
+      "reason": "License is 'NOASSERTION' \u2014 needs a documented permissive or GPL-compatible SPDX license (will try LICENSE peek later if high-value)"
     },
     {
       "repo": "andresriancho/w3af",
@@ -2290,7 +2426,7 @@
     },
     {
       "repo": "s0md3v/Blazy",
-      "reason": "Login brute-force tool — excluded from the catalogue."
+      "reason": "Login brute-force tool \u2014 excluded from the catalogue."
     },
     {
       "repo": "neex/http2smugl",
@@ -2322,7 +2458,7 @@
     },
     {
       "repo": "0xInfection/XSRFProbe",
-      "reason": "CSRF exploitation toolkit — not executed. Cookie and header posture is checked instead."
+      "reason": "CSRF exploitation toolkit \u2014 not executed. Cookie and header posture is checked instead."
     },
     {
       "repo": "MISP/misp-warninglists",
@@ -2338,7 +2474,36 @@
     },
     {
       "repo": "swisskyrepo/SSRFmap",
-      "reason": "SSRF exploitation tool — not forked, not executed."
+      "reason": "SSRF exploitation tool \u2014 not forked, not executed."
+    },
+    {
+      "repo": "pry0cc/axiom",
+      "reason": "Not actively maintained (last push older than 12 months). Distributed scanning infrastructure was not forked."
+    },
+    {
+      "repo": "ArcherySec/archerysec",
+      "reason": "Not actively maintained (last push older than 12 months). Vulnerability management uses the maintained DefectDojo fork."
+    },
+    {
+      "repo": "elceef/dnstwist",
+      "reason": "Not actively maintained (last push older than 12 months)."
+    },
+    {
+      "repo": "devanshbatham/FavFreak",
+      "reason": "Not actively maintained. Favicon attribution is covered by the maintained bbot fork and httpx."
+    },
+    {
+      "repo": "pielco11/fav-up",
+      "reason": "Not actively maintained. Favicon attribution is covered by the maintained bbot fork and httpx."
+    },
+    {
+      "repo": "UnaPibaGeek/ctfr",
+      "reason": "Not actively maintained. Certificate Transparency is covered by the maintained certspotter fork and bbot."
+    },
+    {
+      "repo": "1N3/Sn1per",
+      "reason": "Exploit-automation platform \u2014 not forked, not executed."
     }
-  ]
+  ],
+  "platform_count": 5
 }

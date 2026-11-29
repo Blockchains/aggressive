@@ -645,10 +645,12 @@
       const gatedIds = new Set(gated.map((tool) => tool.id));
       if (summary) {
         const autoCount = data.automatic_scan_count != null ? data.automatic_scan_count : (tools.length - gated.length);
+        const platformCount = data.platform_count != null ? data.platform_count : tools.filter((tool) => tool.auto_execute === false && !gatedIds.has(tool.id)).length;
         summary.textContent = (data.count || tools.length) + " tools catalogued, across " +
           Object.keys(byCat).length + " categories. " +
           autoCount + " run or skip in the automatic full scan. " +
           gated.length + " are gated Advanced Pentest tools and are never auto-executed. " +
+          (platformCount ? platformCount + " orchestration, alerting or vulnerability-management platforms are catalogued but not auto-executed. " : "") +
           (skipped.length ? skipped.length + " candidates were not forked (see the skipped list at the bottom). " : "") +
           "This page is informational — there is nothing to select.";
       }
@@ -682,6 +684,11 @@
             const pill = document.createElement("span");
             pill.className = "tier-pill";
             pill.textContent = "Pentest only";
+            td1.appendChild(pill);
+          } else if (tool.auto_execute === false) {
+            const pill = document.createElement("span");
+            pill.className = "tier-pill";
+            pill.textContent = "Not automatic";
             td1.appendChild(pill);
           }
           const td2 = document.createElement("td");
@@ -732,7 +739,8 @@
       const data = await r.json();
       const gated = (data.tools || []).filter(isGated);
       if (summary) {
-        summary.textContent = gated.length + " gated tools. They are never queued by the automatic 153-check scan.";
+        const autoCount = data.automatic_scan_count != null ? data.automatic_scan_count : ((data.tools || []).length - gated.length);
+        summary.textContent = gated.length + " gated tools. They are never queued by the automatic verified-owner scan (" + autoCount + " checks).";
       }
       body.replaceChildren();
       gated.forEach((tool) => {

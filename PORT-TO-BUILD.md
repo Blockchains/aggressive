@@ -55,7 +55,7 @@ Build needs:
 - **Audit log** — who started, paused, stopped, or exported; which scoped asset; which tool; when; and the outcome. Keep this private, not in public Actions logs.
 - **Ownership re-check** — reuse DNS TXT / `/.well-known/aggressive-verify.txt`. Re-verify before the engagement opens and before tester work. Failed proof, expiry, revocation, or an emergency stop returns the tier to dark.
 
-Findings are not final until a human tester has validated them. The safe 153-check automatic scan stays exactly as it is.
+Findings are not final until a human tester has validated them. The safe automatic verified-owner scan stays non-destructive: orchestration platforms are not auto-executed, and a full 65,535-port scan remains permissioned.
 
 ## SEO and domain
 

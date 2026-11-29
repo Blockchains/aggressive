@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-29",
-  "catalogue_tools": 153,
+  "catalogue_tools": 163,
   "note": "Coverage is mapped to tools in the automatic verified-owner full scan. 'covered' means a safe automated test runs when it applies. 'partial' means fingerprint, header, OSINT or limited probe only. 'unsafe' means we will not automate it. 'not-external' needs source, accounts or internal access.",
   "frameworks": [
     {
@@ -18,7 +18,9 @@
             "amass",
             "gau",
             "urlfinder",
-            "subfinder"
+            "subfinder",
+            "bbot",
+            "metabigor"
           ],
           "note": "Passive public sources only."
         },
@@ -130,7 +132,10 @@
             "httpx",
             "dnsx",
             "asnmap",
-            "mapcidr"
+            "mapcidr",
+            "bbot",
+            "metabigor",
+            "nitefood-asn"
           ],
           "note": ""
         },
@@ -999,7 +1004,8 @@
             "kiterunner",
             "graphw00f",
             "amass",
-            "subfinder"
+            "subfinder",
+            "bbot"
           ],
           "note": ""
         },
@@ -1620,7 +1626,10 @@
             "subfinder",
             "httpx",
             "cloudlist",
-            "asnmap"
+            "asnmap",
+            "bbot",
+            "metabigor",
+            "nitefood-asn"
           ],
           "note": "External attack-surface inventory of the owned domain."
         },
@@ -1646,7 +1655,9 @@
             "mapcidr",
             "cdncheck",
             "aggressive-ipv6",
-            "aggressive-banners"
+            "aggressive-banners",
+            "nitefood-asn",
+            "metabigor"
           ],
           "note": ""
         },
@@ -1660,7 +1671,8 @@
             "retire-js",
             "nuclei",
             "nikto",
-            "wpscan"
+            "wpscan",
+            "defectdojo"
           ],
           "note": "Passive/advisory and safe scanners only."
         },
@@ -1680,9 +1692,10 @@
           "status": "partial",
           "tools": [
             "aggressive-oidc-oauth",
-            "ssh-audit"
+            "ssh-audit",
+            "aggressive-hibp-domain"
           ],
-          "note": "Discovery and transport only."
+          "note": "Discovery and transport only. Owner-scoped Have I Been Pwned domain search reports whether the operator's own domain accounts appeared in known breaches; credentials are not harvested."
         },
         {
           "id": "PR.AA-03",
@@ -1755,9 +1768,13 @@
           "tools": [
             "ipsum",
             "asnmap",
-            "cdncheck"
+            "cdncheck",
+            "rengine",
+            "notify",
+            "defectdojo",
+            "aggressive-hibp-domain"
           ],
-          "note": "Point-in-time enrichment, not continuous monitoring unless the owner schedules scans."
+          "note": "On-demand scan plus an optional scheduled pattern: repeat the verified-owner scan, diff results, and alert with notify; self-hosted reNgine or DefectDojo can hold history. Owner-scoped HIBP domain search monitors the operator's own domain (default hackers.college). This is still not managed 24/7 commercial monitoring."
         },
         {
           "id": "DE.CM-02",
@@ -1774,7 +1791,8 @@
             "cdncheck",
             "cloud-enum",
             "s3scanner",
-            "certspotter"
+            "certspotter",
+            "aggressive-hibp-domain"
           ],
           "note": ""
         },
@@ -1819,7 +1837,10 @@
             "amass",
             "subfinder",
             "httpx",
-            "cloudlist"
+            "cloudlist",
+            "bbot",
+            "metabigor",
+            "nitefood-asn"
           ],
           "note": ""
         },
@@ -1903,7 +1924,7 @@
           "name": "Establish and maintain an inventory of accounts (IG1)",
           "status": "not-external",
           "tools": [],
-          "note": "Requires IdP or directory access. Account guessing is not executed."
+          "note": "Requires IdP or directory access. Account guessing is not executed. Owner-scoped Have I Been Pwned domain search reports only accounts already in known breaches, not a full account inventory."
         },
         {
           "id": "CIS-7.3",
@@ -2061,9 +2082,10 @@
           "status": "partial",
           "tools": [
             "mapcidr",
-            "naabu"
+            "naabu",
+            "smap"
           ],
-          "note": "Limited ports on the owned host only. No wide Internet sweeps."
+          "note": "Automatic scan: limited ports on the owned host only. A full 65,535-port scan is permissioned and non-automatic, and only against a proven-owned host. No wide Internet sweeps. Smap adds passive, Shodan-backed port intel for the verified host."
         },
         {
           "id": "T1595.002",
@@ -2123,7 +2145,10 @@
             "amass",
             "cdncheck",
             "aggressive-ipv6",
-            "mapcidr"
+            "mapcidr",
+            "bbot",
+            "metabigor",
+            "nitefood-asn"
           ],
           "note": ""
         },
@@ -2160,7 +2185,9 @@
             "asnmap",
             "mapcidr",
             "ipsum",
-            "aggressive-ipv6"
+            "aggressive-ipv6",
+            "nitefood-asn",
+            "metabigor"
           ],
           "note": ""
         },
@@ -2169,16 +2196,17 @@
           "name": "Gather Victim Identity Information",
           "status": "partial",
           "tools": [
-            "theharvester"
+            "theharvester",
+            "aggressive-hibp-domain"
           ],
-          "note": "Public OSINT only. No social-engineering."
+          "note": "Public OSINT only. No social-engineering. Owner-scoped Have I Been Pwned domain search reports whether the operator's own domain accounts appeared in named breaches; identifiers are not published."
         },
         {
           "id": "T1589.001",
           "name": "Credentials",
           "status": "unsafe",
           "tools": [],
-          "note": "Credential harvesting and phishing are not executed."
+          "note": "Credential harvesting, stealer-log scraping and phishing are not executed. Official Have I Been Pwned domain search is a separate, owner-scoped check and does not collect passwords."
         },
         {
           "id": "T1596",
@@ -2234,7 +2262,8 @@
           "tools": [
             "cdncheck",
             "uncover",
-            "wafw00f"
+            "wafw00f",
+            "smap"
           ],
           "note": ""
         },
@@ -2244,7 +2273,9 @@
           "status": "partial",
           "tools": [
             "uncover",
-            "kev-data"
+            "kev-data",
+            "smap",
+            "aggressive-hibp-domain"
           ],
           "note": ""
         },
@@ -2288,7 +2319,10 @@
           "tools": [
             "theharvester",
             "asnmap",
-            "rdap"
+            "rdap",
+            "metabigor",
+            "nitefood-asn",
+            "bbot"
           ],
           "note": ""
         },
@@ -2485,12 +2519,16 @@
       "reason": "Banner and null-session info only. No community strings, no password attacks."
     },
     {
-      "item": "Wide Internet or IPv6 attack-toolkit scans (masscan/zmap full range, ipv6toolkit attacks)",
-      "reason": "Port discovery is limited to a short list on the owned host."
+      "item": "Wide Internet or IPv6 attack-toolkit scans (masscan/zmap internet-wide, ipv6toolkit attacks)",
+      "reason": "Internet-wide sweeps remain out of scope. A full 65,535-port scan may be requested only against a proven-owned host in the permissioned stack and is not part of the automatic scan."
     },
     {
       "item": "Full .git repository dump into public logs",
       "reason": "Exposure of /.git/HEAD is reported. The working tree is not dumped into Actions logs."
+    },
+    {
+      "item": "Third-party leaked-credential harvesting, stealer-log scraping, and breach-corpus downloads",
+      "reason": "Only the official Have I Been Pwned domain search is used, and only for a domain the operator has proven they own and have verified with HIBP (scheduled default: hackers.college). Passwords and account identifiers are not written to the public repository or workflow logs."
     }
   ],
   "pentest_note": "Injection, exploit-validation and related tools stay out of the automatic verified-owner full scan. They may be requested only as a signed Advanced Pentest engagement (/pentest/), where a verified owner authorizes a written scope and a human tester validates every finding. Phishing, third-party credential attacks, internet-wide sweeps, and dumping secrets into public logs remain out of scope even then."

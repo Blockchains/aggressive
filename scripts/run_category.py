@@ -78,6 +78,9 @@ for tool in tools:
     if is_pentest_gated(tool):
         add_skip(tool, "Gated Advanced Pentest tool. Requires a signed scope-and-authorization agreement. Never executed by the automatic full scan.")
         continue
+    if exe in {"orchestration-not-auto", "alerting-not-auto", "platform-not-auto"} or tool.get("auto_execute") is False:
+        add_skip(tool, "Catalogued for a permissioned self-hosted deployment (orchestration, alerting, or vulnerability management). Never auto-executed by the automatic full scan.")
+        continue
     if exe == "skip-no-safe-mode":
         add_skip(tool, "No non-destructive mode — this tool sends attack, injection or fuzz payloads and is not executed.")
         continue
@@ -527,6 +530,43 @@ for tool in tools:
                 findings.append({"sev": "info", "title": "SMB null-session information collected", "evidence": stdout[:300], "tool": "enum4linux-ng"})
             add_ok(tool, f"enum4linux-ng exit {code}", findings)
         continue
+    if exe == "hibp-domain":
+        import os as _os
+        script = ROOT / "scripts" / "hibp_domain_monitor.py"
+        if not script.exists():
+            add_skip(tool, "HIBP domain monitor script is missing.")
+            continue
+        if not (_os.environ.get("HIBP_API_KEY") or "").strip():
+            add_skip(tool, "Skipped automatically: HIBP_API_KEY is not configured. Owner-scoped Have I Been Pwned domain search only; no request was sent.")
+            continue
+        outp = Path("out") / "hibp-summary.json"
+        code, stdout, stderr = run_tool(
+            ["python3", str(script), "--domain", DOMAIN, "--out", str(outp)],
+            timeout=60,
+        )
+        findings = []
+        summary = {}
+        if outp.exists():
+            try:
+                summary = json.loads(outp.read_text())
+            except Exception:
+                summary = {}
+        # Never promote identifiers. The monitor writes aggregates only.
+        if summary.get("status") == "ok":
+            n = summary.get("account_count") or 0
+            breaches = summary.get("breach_counts") or {}
+            if n:
+                findings.append({
+                    "sev": "medium",
+                    "title": f"{n} account(s) on the owned domain appear in {len(breaches)} named Have I Been Pwned breach(es)",
+                    "evidence": ", ".join(list(breaches)[:8]),
+                    "tool": "aggressive-hibp-domain",
+                })
+            add_ok(tool, f"HIBP domain search aggregate: accounts={n} breaches={len(breaches)}", findings)
+        else:
+            add_skip(tool, summary.get("reason") or (stdout or stderr or "HIBP domain search skipped").strip()[:300])
+        continue
+
     if exe == "csp-eval":
         from detectors import run_detector
         findings, output = run_detector("aggressive-csp-clickjacking", DOMAIN, FINGERPRINT)

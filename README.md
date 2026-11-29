@@ -14,6 +14,8 @@ Tool catalogue (informational): https://blockchains.github.io/aggressive/tools.h
 
 Coverage matrix (framework controls to tools): https://blockchains.github.io/aggressive/coverage.html
 
+Continuous monitoring, permissioned full-port discovery, org-wide mapping, and owner-scoped Have I Been Pwned domain search (default domain: hackers.college): [docs/continuous-monitoring.md](docs/continuous-monitoring.md).
+
 Advanced Pentest (permission only, signed authorization required): https://blockchains.github.io/aggressive/pentest/
 
 Forks of screened open-source tools live under the Blockchains GitHub user account and are listed in `data/tools.json`. Gated exploit-validation tools are catalogued for authorized testers and are never auto-executed. Do not run untrusted tool code on a developer workstation; the verified-owner workflow runs on GitHub Actions with safe defaults.
