@@ -1,0 +1,2101 @@
+{
+  "generated": "2026-11-29",
+  "as_of": "2026-11-29",
+  "timezone": "Europe/London",
+  "methodology": {
+    "title": "Based on public documentation as of 29 November 2026 (Europe/London)",
+    "summary": "Competitor cells are filled only from official product, documentation, or help pages reviewed on this date. Where a capability is not clearly described in those materials, the cell is marked unknown — it is not treated as a no, and it is not inferred from third-party reviews, pricing hearsay, or prior knowledge. Aggressive.ai cells are filled from this repository's existing catalogue (data/tools.json, 153 entries) and the published Advanced Pentest authorization flow. This page does not add tools, expand the automatic scan, or change the gated pentest tier. It is a capability matrix, not a ranking, and it does not claim that Aggressive.ai is better than these platforms combined.",
+    "status_values": {
+      "yes": "Public documentation (or, for Aggressive.ai, the existing catalogue) describes this as a product capability.",
+      "partial": "The capability exists but is limited in depth, scope, prerequisites, or automation.",
+      "no": "Official materials indicate the product does not offer this, or the product category clearly does not include it.",
+      "unknown": "Not clearly documented in the official pages reviewed."
+    },
+    "limitations": [
+      "Public marketing and documentation can over- or under-state what a paid SKU actually includes.",
+      "Plan, add-on, and regional differences are not scored; a yes means the vendor documents the capability somewhere in the product family reviewed.",
+      "No hands-on trials, private datasheets, or non-public feature comparisons were used.",
+      "Tool execution quality, false-positive rates, and pricing are out of scope."
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "subdomain_enum",
+      "name": "Subdomain enumeration",
+      "description": "Discovery of hostnames under a domain (certificate transparency, DNS enumeration, brute force, or similar)."
+    },
+    {
+      "id": "port_service_scan",
+      "name": "Port and service scan",
+      "description": "Finding open ports and fingerprinting services on discovered hosts."
+    },
+    {
+      "id": "web_vuln_scan",
+      "name": "Web vulnerability scan",
+      "description": "Testing web applications for vulnerabilities (DAST, payload-based tests, or equivalent)."
+    },
+    {
+      "id": "tls",
+      "name": "TLS and certificates",
+      "description": "TLS/SSL protocol, cipher, and certificate posture checks."
+    },
+    {
+      "id": "dns",
+      "name": "DNS",
+      "description": "DNS record enumeration, zone-transfer attempts, mail-auth records, or dangling-DNS checks."
+    },
+    {
+      "id": "cloud_posture",
+      "name": "Cloud posture",
+      "description": "Cloud-account or cloud-resource posture (CSPM-style checks, cloud connectors, or cloud misconfiguration tests)."
+    },
+    {
+      "id": "container_iac",
+      "name": "Container and IaC",
+      "description": "Container image, Kubernetes, or infrastructure-as-code scanning."
+    },
+    {
+      "id": "secrets",
+      "name": "Secrets",
+      "description": "Detection of exposed keys, credentials, or secret material (source, public paths, or leak sources)."
+    },
+    {
+      "id": "api_security",
+      "name": "API security",
+      "description": "Testing of HTTP, GraphQL, gRPC or similar APIs beyond a generic web crawl."
+    },
+    {
+      "id": "waf_cdn_detect",
+      "name": "WAF / CDN detection",
+      "description": "Identifying a web application firewall or content-delivery network in front of a host."
+    },
+    {
+      "id": "asm",
+      "name": "Attack surface management",
+      "description": "Ongoing inventory and attribution of an organisation's internet-facing assets, including unknown or shadow IT."
+    },
+    {
+      "id": "passive_osint",
+      "name": "Passive OSINT",
+      "description": "Collection from public sources (CT logs, WHOIS, public datasets, threat or leak sources) without probing the target as a scan."
+    },
+    {
+      "id": "continuous_monitoring",
+      "name": "Continuous monitoring",
+      "description": "Scheduled or always-on re-discovery, change detection, or recurring scans as a product capability."
+    },
+    {
+      "id": "authorized_pentest",
+      "name": "Authorized pentest",
+      "description": "Scoped, permissioned exploit validation or penetration testing (human, agentic, or automated) distinct from a routine vulnerability scan."
+    }
+  ],
+  "aggressive_ai": {
+    "id": "aggressive-ai",
+    "name": "Aggressive.ai",
+    "short_name": "Aggressive.ai",
+    "kind": "verified-owner scan + open-source catalogue + gated pentest",
+    "url": "https://blockchains.github.io/aggressive/",
+    "catalogue": {
+      "source": "data/tools.json",
+      "coverage_source": "data/coverage.json",
+      "generated": "2026-11-29",
+      "total": 153,
+      "automatic_scan": 143,
+      "pentest_gated": 10,
+      "note": "The automatic verified-owner full scan queues 143 non-destructive catalogue tools and skips those that do not apply. Ten tools are marked gated, require a signed Advanced Pentest authorization, and are never auto-executed. Injection payloads are not part of the automatic scan."
+    },
+    "capabilities": {
+      "subdomain_enum": {
+        "status": "yes",
+        "note": "Nine catalogue tools (including Subfinder, Amass, and Cloudlist) do passive name discovery for the verified registrable domain. Discovered names are not scanned unless they are the verified host.",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "port_service_scan": {
+        "status": "partial",
+        "note": "Port discovery on the verified host is limited to a short list (80, 443, 8080, 8443) plus rate-limited banner grabs on common ports. Full-range and internet-wide sweeps are explicitly out of scope.",
+        "sources": [
+          "data/tools.json",
+          "data/coverage.json"
+        ]
+      },
+      "web_vuln_scan": {
+        "status": "partial",
+        "note": "The automatic scan includes a large web-DAST, crawling, CMS, and fingerprint set (Nuclei is limited to passive/info templates). XSS, SQLi, command injection, and similar payloads are not sent automatically. Deeper exploit-validation tools are listed only in the gated Advanced Pentest tier (10 tools) and are never auto-executed.",
+        "sources": [
+          "data/tools.json",
+          "data/coverage.json",
+          "docs/pentest-authorization.md"
+        ]
+      },
+      "tls": {
+        "status": "yes",
+        "note": "Eight automatic TLS/certificate tools run non-destructive posture checks on the verified host (including testssl.sh, SSLyze, sslscan, tlsx, Cert Spotter, SSL Labs, and MDN HTTP Observatory). tlsfuzzer is gated for authorized testers only.",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "dns": {
+        "status": "yes",
+        "note": "Eight DNS tools plus mail-auth checks (SPF/DKIM/DMARC/BIMI) and an AXFR attempt against the domain's own name servers only.",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "cloud_posture": {
+        "status": "partial",
+        "note": "The catalogue includes Prowler, ScoutSuite, CloudSploit, and related tools, but they are skipped automatically unless the verified owner provides the matching cloud role or cluster context. Unauthenticated checks are limited (for example S3 names derived from the owned domain, time-capped cloud_enum).",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "container_iac": {
+        "status": "partial",
+        "note": "Seventeen container/IaC catalogue tools (Checkov, KICS, Grype, Semgrep, and others) plus Kubernetes-oriented cloud tools. They skip automatically without source, cluster, or image context from the owner.",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "secrets": {
+        "status": "partial",
+        "note": "Eight secrets tools are catalogued (Gitleaks, TruffleHog, and others) and typically need a provided repository. Exposed .git, .env, and backup paths are reported by a first-party probe; the working tree is not dumped into public logs.",
+        "sources": [
+          "data/tools.json",
+          "data/coverage.json"
+        ]
+      },
+      "api_security": {
+        "status": "partial",
+        "note": "Eight API tools: GraphQL fingerprint/info (graphw00f, GraphQL Cop, Clairvoyance), a tiny well-known path allowlist, gRPC reflection, and a single WebSocket handshake. restler-fuzzer is gated. There is no documented authenticated OpenAPI DAST comparable to a dedicated API-scanning product.",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "waf_cdn_detect": {
+        "status": "yes",
+        "note": "cdncheck (CDN/WAF classification) and wafw00f run in the automatic catalogue, alongside HTTP fingerprinting (httpx, WhatWeb, Wappalyzer).",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "asm": {
+        "status": "partial",
+        "note": "The product is a verified-host public pass plus an owned-host full scan, with passive name discovery for that domain. It is not documented as an organisation-wide, continuously updated inventory of subsidiaries, shadow IT, or unseeded assets.",
+        "sources": [
+          "index.html",
+          "data/tools.json"
+        ]
+      },
+      "passive_osint": {
+        "status": "yes",
+        "note": "Passive sources include certificate-transparency and equivalent name discovery, theHarvester (result cap 50, no credentialed APIs), optional Uncover lookups when keys are present, and ipsum enrichment of resolved public IPs. Scope is the verified domain, not an unseeded organisation graph.",
+        "sources": [
+          "data/tools.json"
+        ]
+      },
+      "continuous_monitoring": {
+        "status": "no",
+        "note": "Public and full scans are documented as on-demand. The materials reviewed in this repository do not describe always-on asset monitoring, daily port scans, or emerging-threat recrawls as a product feature.",
+        "sources": [
+          "index.html",
+          "compare.html"
+        ]
+      },
+      "authorized_pentest": {
+        "status": "yes",
+        "note": "A published Advanced Pentest tier: verified ownership is re-checked, a signed scope-and-authorization agreement is required, ten catalogued tools stay dark until then, a human tester runs them manually and validates findings, and runs are logged. The automatic 153-check scan is unchanged. This is a permission-only engagement, not a continuous autonomous pentest platform.",
+        "sources": [
+          "docs/pentest-authorization.md",
+          "pentest/index.html",
+          "data/tools.json"
+        ]
+      }
+    },
+    "category_tool_counts": {
+      "network-port": 12,
+      "web-dast": 33,
+      "fuzzing": 7,
+      "crawling": 10,
+      "api": 8,
+      "tls": 9,
+      "cloud": 12,
+      "secrets": 8,
+      "cms": 3,
+      "subdomain": 9,
+      "dns": 8,
+      "email": 2,
+      "container-iac": 17,
+      "cve-kev": 4,
+      "recon-util": 5,
+      "js-analysis": 2,
+      "identity": 3,
+      "threat-intel": 1
+    },
+    "pentest_tools": [
+      "dalfox",
+      "xsstrike",
+      "wfuzz",
+      "restler-fuzzer",
+      "tlsfuzzer",
+      "bolt",
+      "sqlmap",
+      "commix",
+      "web-cache-vulnerability-scanner",
+      "crlfuzz"
+    ]
+  },
+  "competitors": [
+    {
+      "id": "intruder",
+      "name": "Intruder",
+      "short_name": "Intruder",
+      "kind": "vulnerability management + ASM",
+      "url": "https://www.intruder.io/",
+      "sources": [
+        "https://www.intruder.io/",
+        "https://www.intruder.io/platform/attack-surface-management",
+        "https://www.intruder.io/product/vulnerability-assessment-software",
+        "https://help.intruder.io/en/articles/4808243-which-service-is-right-for-me",
+        "https://help.intruder.io/en/articles/7146685-faqs-api-scanning",
+        "https://www.intruder.io/blog/improved-attack-surface-discovery",
+        "https://help.intruder.io/en/articles/9278968-attack-surface-explained"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Automated asset discovery uses passive DNS and Certificate Transparency; Enterprise is documented as including subdomain discovery, with new assets able to trigger scans.",
+          "sources": [
+            "https://www.intruder.io/blog/improved-attack-surface-discovery",
+            "https://help.intruder.io/en/articles/4808243-which-service-is-right-for-me"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Port scans are documented as running daily; the attack-surface view lists monitored ports, services, and versions. Enterprise is documented as including all-port monitoring. Lower plans may monitor a smaller port set.",
+          "sources": [
+            "https://www.intruder.io/platform/attack-surface-management",
+            "https://help.intruder.io/en/articles/4808243-which-service-is-right-for-me"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Documents continuous DAST for web apps and single-page apps, including authenticated scanning, and vulnerability assessments covering injection flaws among other checks.",
+          "sources": [
+            "https://www.intruder.io/",
+            "https://www.intruder.io/product/vulnerability-assessment-software"
+          ]
+        },
+        "tls": {
+          "status": "partial",
+          "note": "The Attack Surface view is documented as showing TLS/SSL certificate expiry per target port, with filters for expired or soon-expiring certificates. Broader cipher-suite or protocol-suite testing is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://help.intruder.io/en/articles/9278968-attack-surface-explained"
+          ]
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Public pages reviewed emphasise domains, CT-based discovery, and cloud/DNS connectors, but do not clearly describe dedicated DNS posture tests (for example zone transfers or mail-auth records)."
+        },
+        "cloud_posture": {
+          "status": "yes",
+          "note": "Cloud connectors for AWS, Azure, Google Cloud, and Cloudflare are documented; new cloud assets are picked up and scanned. Plans also mention infrastructure, container-image, and cloud-asset scanning.",
+          "sources": [
+            "https://www.intruder.io/platform/attack-surface-management",
+            "https://help.intruder.io/en/articles/4808243-which-service-is-right-for-me"
+          ]
+        },
+        "container_iac": {
+          "status": "partial",
+          "note": "Pricing and product pages document container-image scans. Kubernetes or IaC source scanning is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://www.intruder.io/pricing"
+          ]
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "API scanning is documented: upload a Swagger/OpenAPI schema; endpoints are scanned using ZAP, with header, HTTP, or session-cookie authentication.",
+          "sources": [
+            "https://help.intruder.io/en/articles/7146685-faqs-api-scanning"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated WAF/CDN detection capability in the pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Attack Surface Management is a named product area: shadow-IT discovery, real-time change detection, and a searchable view of exposed ports, services, and certificates.",
+          "sources": [
+            "https://www.intruder.io/platform/attack-surface-management"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "Asset discovery is documented as using passive DNS data and Certificate Transparency logs.",
+          "sources": [
+            "https://www.intruder.io/blog/improved-attack-surface-discovery"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous scanning, daily port scans, change-triggered service scans, and emerging-threat scans after critical disclosures are documented. Higher plans add unlimited scheduled and on-demand scanning.",
+          "sources": [
+            "https://www.intruder.io/",
+            "https://www.intruder.io/platform/attack-surface-management",
+            "https://help.intruder.io/en/articles/4808243-which-service-is-right-for-me"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe vulnerability assessment and DAST, not a scoped penetration-testing or exploit-validation engagement product."
+        }
+      }
+    },
+    {
+      "id": "detectify",
+      "name": "Detectify",
+      "short_name": "Detectify",
+      "kind": "ASM + DAST",
+      "url": "https://detectify.com/",
+      "sources": [
+        "https://detectify.com/product/surface-monitoring",
+        "https://detectify.com/product/application-scanning",
+        "https://detectify.com/product/api-scanning",
+        "https://docs.detectify.com/attack-surface-management/use-cases",
+        "https://docs.detectify.com/platform",
+        "https://blog.detectify.com/product-updates/introducing-ip-range-scanning-continuous-surface-monitoring-for-your-entire-network/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Surface Monitoring maps subdomains from certificate-transparency logs, DNS enumeration, and brute-forcing, and offers DNS-provider connectors.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Open ports and protocol fingerprinting are documented. IP-range scanning is described as checking around 8,500 ports per IP, with ports 80 and 443 re-checked every 24 hours.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring",
+            "https://blog.detectify.com/product-updates/introducing-ip-range-scanning-continuous-surface-monitoring-for-your-entire-network/"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Surface Monitoring runs payload-based tests from 1,765+ Crowdsource modules. Application Scanning crawls and fuzzes custom apps (including SPAs) with payloads for issues such as SQL injection, XSS, SSRF, and RCE, including behind login. Surface Monitoring alone is documented as not logging in, fuzzing inputs, or running out-of-band tests.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring",
+            "https://detectify.com/product/application-scanning"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "SSL/TLS and certificate checks are documented alongside Surface Monitoring payload tests and in Application Scanning coverage.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring",
+            "https://detectify.com/product/application-scanning"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "DNS enumeration, DNS-provider connectors, and dangling-DNS / subdomain-takeover checks (including every 8 hours, with GCP bucket takeover) are documented.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "DNS and cloud DNS connectors (including AWS, Azure, GCP, and Cloudflare) are documented. A full credentialed CSPM product is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring"
+          ]
+        },
+        "container_iac": {
+          "status": "partial",
+          "note": "Surface Monitoring payload tests are documented as covering Kubernetes and container misconfigurations among other classes. IaC source scanning is not clearly described.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring"
+          ]
+        },
+        "secrets": {
+          "status": "yes",
+          "note": "Surface Monitoring payload tests are documented as covering exposed keys and credentials.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring"
+          ]
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "API Scanning is a named product for REST and GraphQL, including certificate/TLS tests and API-key, Basic, and OAuth authentication.",
+          "sources": [
+            "https://detectify.com/product/api-scanning"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated WAF/CDN detection capability in the pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Discovery is described as the system of record for internet-facing domains, IPs, ports, technologies, and Shadow IT, with Surface Monitoring providing continuous testing.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring",
+            "https://docs.detectify.com/platform"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "Certificate Transparency logs and DNS enumeration are documented as discovery sources.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring",
+            "https://docs.detectify.com/attack-surface-management/use-cases"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous Surface Monitoring is documented, including discovery cycles (docs mention checks every 72 hours for subdomains of monitored roots), 8-hour takeover checks, and daily re-checks of ports 80/443 on IP ranges.",
+          "sources": [
+            "https://detectify.com/product/surface-monitoring",
+            "https://docs.detectify.com/attack-surface-management/use-cases"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Application Scanning is DAST with payload-based tests; official FAQs state it does not test business logic or authorization flaws such as BOLA or BFLA. It is not documented as a penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "attaxion",
+      "name": "Attaxion",
+      "short_name": "Attaxion",
+      "kind": "exposure management / EASM",
+      "url": "https://attaxion.com/products/attaxion-core/",
+      "sources": [
+        "https://attaxion.com/products/attaxion-core/",
+        "https://attaxion.com/capability/attack-surface-discovery/",
+        "https://attaxion.com/capability/continuous-monitoring/",
+        "https://attaxion.com/products/attaxion-livesight/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Attaxion Core is documented as discovering internet-facing assets, including forgotten subdomains and shadow IT, from a root asset using reconnaissance techniques and datasets.",
+          "sources": [
+            "https://attaxion.com/products/attaxion-core/",
+            "https://attaxion.com/capability/attack-surface-discovery/"
+          ]
+        },
+        "port_service_scan": {
+          "status": "unknown",
+          "note": "Asset and technology discovery is documented; a specific port-scan scope is not clearly described in the pages reviewed."
+        },
+        "web_vuln_scan": {
+          "status": "partial",
+          "note": "Vulnerability assessment of external assets is documented, with prioritisation using CVSS, EPSS, vendor advisories, and CISA KEV. A crawler-and-payload DAST engine is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://attaxion.com/products/attaxion-core/"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "dns": {
+          "status": "partial",
+          "note": "Domain and brand-exposure monitoring, including newly registered domains associated with brand keywords, is documented. Dedicated DNS-posture tests are not clearly described.",
+          "sources": [
+            "https://attaxion.com/products/attaxion-core/"
+          ]
+        },
+        "cloud_posture": {
+          "status": "unknown",
+          "note": "Not clearly documented as credentialed cloud-posture scanning in the pages reviewed."
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Attaxion Core is documented as an exposure-management platform with asset inventory, issue inventory, historical attack-surface views, and asset-connection mapping.",
+          "sources": [
+            "https://attaxion.com/products/attaxion-core/",
+            "https://attaxion.com/capability/attack-surface-discovery/"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "Discovery is described as using a wide variety of cyber reconnaissance techniques and premium datasets, plus domain brand monitoring.",
+          "sources": [
+            "https://attaxion.com/products/attaxion-core/"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous monitoring of new assets and emerging vulnerabilities is documented, with alerts via email, Slack, and Jira. LiveSight adds optional NetFlow-enhanced near-real-time visibility.",
+          "sources": [
+            "https://attaxion.com/capability/continuous-monitoring/",
+            "https://attaxion.com/products/attaxion-livesight/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe exposure management and optional traffic monitoring, not a scoped penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "halo-security",
+      "name": "Halo Security",
+      "short_name": "Halo",
+      "kind": "EASM + scanning + manual pentest",
+      "url": "https://www.halosecurity.com/",
+      "sources": [
+        "https://www.halosecurity.com/",
+        "https://www.halosecurity.com/features",
+        "https://www.halosecurity.com/inventory-attack-surface",
+        "https://www.halosecurity.com/integrations/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Discovery of internet-facing assets, including unknown and forgotten websites, IPs, services, and applications, is documented, with recursive discovery from known seeds.",
+          "sources": [
+            "https://www.halosecurity.com/features",
+            "https://www.halosecurity.com/inventory-attack-surface"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Firewall scanning is documented as identifying open ports and internet-facing services and monitoring changes.",
+          "sources": [
+            "https://www.halosecurity.com/features"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Application scanning is documented as scanning web applications for vulnerabilities such as SQL injection and cross-site scripting. Website and server scanning cover headers, certificates, third-party scripts, and known server vulnerabilities.",
+          "sources": [
+            "https://www.halosecurity.com/features"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "Website scanning is documented as tracking certificates, security headers, third-party scripts, and other website security controls.",
+          "sources": [
+            "https://www.halosecurity.com/features"
+          ]
+        },
+        "dns": {
+          "status": "partial",
+          "note": "Integrations import DNS from AWS Route 53, Azure DNS, Google Cloud DNS, GoDaddy, and others. Dedicated DNS-posture tests are not clearly described.",
+          "sources": [
+            "https://www.halosecurity.com/integrations/"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Cloud connectors and DNS/asset import from AWS, Azure, GCP, Cloudflare, and others are documented. A full credentialed CSPM suite is not clearly described.",
+          "sources": [
+            "https://www.halosecurity.com/integrations/",
+            "https://www.halosecurity.com/inventory-attack-surface"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "Dark-web monitoring is documented for leaked employee credentials, exposed data, and mentions of the organisation. Source-repository secret scanning is not clearly described.",
+          "sources": [
+            "https://www.halosecurity.com/features"
+          ]
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated API-security product in the pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "partial",
+          "note": "A Cloudflare integration is documented as discovering origin IPs of assets behind the Cloudflare CDN. A general WAF fingerprint capability is not clearly described.",
+          "sources": [
+            "https://www.halosecurity.com/integrations/"
+          ]
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Attack surface management, agentless discovery, inventory, ownership assignment, and risk scoring are documented product areas.",
+          "sources": [
+            "https://www.halosecurity.com/",
+            "https://www.halosecurity.com/inventory-attack-surface"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "External discovery of unknown assets and dark-web monitoring are documented.",
+          "sources": [
+            "https://www.halosecurity.com/features",
+            "https://www.halosecurity.com/inventory-attack-surface"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous attack-surface monitoring between tests is documented, alongside vulnerability scanning and change tracking.",
+          "sources": [
+            "https://www.halosecurity.com/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "yes",
+          "note": "The company documents US-based manual penetration testing as a product alongside continuous attack-surface monitoring.",
+          "sources": [
+            "https://www.halosecurity.com/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "upguard",
+      "name": "UpGuard",
+      "short_name": "UpGuard",
+      "kind": "cyber risk + EASM",
+      "url": "https://www.upguard.com/product/breach-risk",
+      "sources": [
+        "https://www.upguard.com/product/breach-risk",
+        "https://www.upguard.com/pricing/breach-risk",
+        "https://www.upguard.com/platform"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Breach Risk is documented as discovering hidden subdomains, shadow IT, and domains/IPs as part of daily external-asset discovery.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk",
+            "https://www.upguard.com/pricing/breach-risk"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Internet-facing assets are fingerprinted and checked against known vulnerabilities, misconfigurations, and open ports.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "partial",
+          "note": "Vulnerability detection is documented as identifying misconfigurations and prioritising with EPSS/KEV, plus technology/version fingerprinting. A crawler-and-payload DAST engine is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk",
+            "https://www.upguard.com/pricing/breach-risk"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated TLS protocol-testing capability in the pages reviewed."
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Domain inventory is documented; dedicated DNS-posture tests are not clearly described in the pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Daily scans are documented as surfacing misconfigured cloud resources as they appear, from an external viewpoint. Credentialed in-account CSPM is not clearly described.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "Data-leak detection and dark-web monitoring for exposed data and stolen credentials are documented. Source-repository secret scanning is not clearly described.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk"
+          ]
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "External attack-surface management with unlimited domain and IP inventory and external asset discovery is a named Breach Risk capability.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk",
+            "https://www.upguard.com/pricing/breach-risk"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "Open, deep, and dark-web monitoring, typosquatting / brand-impersonation detection, and external footprint mapping are documented.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk",
+            "https://www.upguard.com/pricing/breach-risk"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Internet-facing assets are documented as being scanned daily, with continuous visibility and threat monitoring.",
+          "sources": [
+            "https://www.upguard.com/product/breach-risk"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe cyber-risk, ASM, and leak/brand monitoring, not a scoped penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "censys",
+      "name": "Censys",
+      "short_name": "Censys",
+      "kind": "internet map + ASM",
+      "url": "https://censys.com/product/attack-surface-management/",
+      "sources": [
+        "https://censys.com/product/attack-surface-management/",
+        "https://docs.censys.com/docs/asm-quick-start-guide",
+        "https://docs.censys.com/docs/asm-cloud-connectors"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "ASM is documented as discovering internet-exposed assets including dangling DNS records and as mapping DNS-linked assets in the inventory.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Censys ASM is documented as continuously mapping exposure across all 65,535 ports, including services on non-standard ports.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "partial",
+          "note": "The product maps JavaScript libraries, web technologies, and plugins, then detects and flags vulnerabilities and risks, with screenshots and redirect chains. A crawler-and-payload DAST engine is not clearly described.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "First-party scanning is documented as finding self-signed certificates and alerting on reissued certificates among other exposure-drift events.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "Dangling DNS records and links between assets and DNS entries are documented discovery and investigation features.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Cloud connectors (AWS, Azure, GCP) and asking which cloud providers are in use are documented. This is inventory and exposure visibility, not a clearly documented in-account CSPM suite.",
+          "sources": [
+            "https://docs.censys.com/docs/asm-cloud-connectors",
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Web-technology mapping is documented; dedicated WAF/CDN detection is not clearly described."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Censys Attack Surface Management is a named product: first-party internet scanning, inventory, exposure drift, risk ranking, and remediation-workflow integrations.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "The product is powered by the Censys Internet Map; threat hunters can pivot into the Censys Platform to investigate reused certificates, domains, and campaigns.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous mapping, exposure-drift alerts (new hosts and services, open ports, reissued certificates), and ARC rapid-response for newly flagged critical exposures are documented.",
+          "sources": [
+            "https://censys.com/product/attack-surface-management/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe internet visibility and ASM, not a scoped penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "microsoft-defender-easm",
+      "name": "Microsoft Defender EASM",
+      "short_name": "Defender EASM",
+      "kind": "enterprise EASM",
+      "url": "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview",
+      "sources": [
+        "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview",
+        "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards",
+        "https://www.microsoft.com/en-us/security/business/cloud-security/microsoft-defender-external-attack-surface-management"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Discovery includes domains and hosts, recursively inferred from seed assets via observed connections.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview"
+          ]
+        },
+        "port_service_scan": {
+          "status": "partial",
+          "note": "The security-posture dashboard is documented as providing insight on open ports and hosting/networking. The exact scan method and port scope are not clearly described in the pages reviewed.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "partial",
+          "note": "Dashboards map approved inventory to CVE exposure, an OWASP Top 10 view, CWE Top 25, and CISA known exploits. Public docs reviewed do not describe an active authenticated DAST engine.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "Dashboards are documented as covering SSL certificate and domain expiry, SSL certificate configuration, and SSL certificate issues (including on the GDPR dashboard).",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "Discovery includes domains; dashboards cover domain administration and configuration and domain expiry.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview",
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Inventory and dashboards provide insight into cloud hosting and new cloud resources. This is external discovery of cloud-hosted assets, not a clearly documented in-account CSPM product on this page set.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview",
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "The GDPR dashboard is documented as surfacing exposed personal identifiable information among other compliance issues. Source-repository secret scanning is not clearly described.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Defender EASM is documented as continuously discovering and mapping the external attack surface, including unknowns, with an inventory of domains, IP blocks, hosts, email contacts, ASNs, and WHOIS organisations.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "Discovery uses observed connections, WHOIS organisations, email contacts, and ASNs, and tracks recent versus historic assets and third-party dependencies.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "The product is described as continuous discovery and mapping, with an inventory-changes dashboard for additions, removals, and assets no longer live or owned.",
+          "sources": [
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview",
+            "https://learn.microsoft.com/en-us/azure/external-attack-surface-management/understanding-dashboards"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe external attack-surface discovery and risk dashboards, not a penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike Falcon Exposure Management",
+      "short_name": "CrowdStrike",
+      "kind": "exposure management + EASM",
+      "url": "https://www.crowdstrike.com/en-us/platform/exposure-management/",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/platform/exposure-management/",
+        "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-expands-falcon-platform-with-external-attack-surface-management-technology/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "unknown",
+          "note": "External-asset discovery is documented at a platform level; a specific subdomain-enumeration method is not clearly described in the pages reviewed."
+        },
+        "port_service_scan": {
+          "status": "unknown",
+          "note": "External-asset and exposure visibility is documented; port-scan scope is not clearly described in the pages reviewed."
+        },
+        "web_vuln_scan": {
+          "status": "unknown",
+          "note": "The product finds exploitable vulnerabilities and misconfigurations. A web DAST engine is not clearly described in the pages reviewed."
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "yes",
+          "note": "Falcon Exposure Management is documented as covering exposure across cloud and multi-cloud infrastructure, as well as endpoints, network, OT/IoT, external assets, and shadow AI.",
+          "sources": [
+            "https://www.crowdstrike.com/en-us/platform/exposure-management/"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Cloud and hybrid coverage is documented; container or IaC source scanning is not clearly described in the pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "The platform includes External Attack Surface Management with 24/7 internet monitoring and discovery of known, unknown, and shadow internet-facing assets, as described in CrowdStrike's EASM/Falcon Surface materials and the Exposure Management product page.",
+          "sources": [
+            "https://www.crowdstrike.com/en-us/platform/exposure-management/",
+            "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-expands-falcon-platform-with-external-attack-surface-management-technology/"
+          ]
+        },
+        "passive_osint": {
+          "status": "partial",
+          "note": "Prioritisation uses adversary intelligence and exploitability analysis. The pages reviewed do not clearly describe a standalone OSINT collection module.",
+          "sources": [
+            "https://www.crowdstrike.com/en-us/platform/exposure-management/"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous monitoring of vulnerabilities, misconfigurations, and attack paths, and 24/7 internet monitoring of the external attack surface, are documented.",
+          "sources": [
+            "https://www.crowdstrike.com/en-us/platform/exposure-management/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe exposure management and EASM, not a scoped penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "cortex-xpanse",
+      "name": "Cortex Xpanse",
+      "short_name": "Xpanse",
+      "kind": "enterprise ASM",
+      "url": "https://www.paloaltonetworks.com/cortex/cortex-xpanse",
+      "sources": [
+        "https://www.paloaltonetworks.com/cortex/cortex-xpanse",
+        "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse",
+        "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/attack-surface-testing",
+        "https://www.paloaltonetworks.com/blog/security-operations/confirm-attack-surface-vulnerabilities-with-cortex-xpanse-attack-surface-testing/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "The platform inventories domains, certificates, websites, and services attributed to the organisation as part of internet-wide discovery.",
+          "sources": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Official materials document continuous scanning of the IPv4 internet, with a published figure of all IPv4 addresses scanned multiple times a day and 500B+ ports scanned daily.",
+          "sources": [
+            "https://www.paloaltonetworks.com/cortex/cortex-xpanse"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "partial",
+          "note": "The platform identifies vulnerabilities and policy risks (800+ policies). Deeper confirmation is documented via the Attack Surface Testing add-on (hundreds of vulnerability tests). A general-purpose web DAST crawler is not clearly described.",
+          "sources": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "Certificates are a documented asset type in the inventory, alongside IP ranges, domains, websites, and services.",
+          "sources": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "Domains are a documented inventory type discovered through internet-wide ASM.",
+          "sources": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Discovery of on-prem and cloud assets, including 'shadow cloud', is documented. This is external/cloud-asset discovery rather than a clearly documented in-account CSPM suite on the pages reviewed.",
+          "sources": [
+            "https://www.paloaltonetworks.com/cortex/cortex-xpanse",
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Cortex Xpanse is documented as an agentless, cloud-based ASM platform that continuously discovers and inventories internet-facing assets and generates incidents from attack-surface rules.",
+          "sources": [
+            "https://www.paloaltonetworks.com/cortex/cortex-xpanse",
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "The product is built on global internet collection and attribution of devices and services connected to the public internet.",
+          "sources": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous internet scanning, historical inventory, a Threat Response Center for emerging CVEs, and alerting on attack-surface rules are documented.",
+          "sources": [
+            "https://www.paloaltonetworks.com/cortex/cortex-xpanse",
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "partial",
+          "note": "Attack Surface Testing is a documented add-on: customer-approved, benign versions of real exploits against organisation-owned external services to confirm exploitability. It is not documented as a full-scope application penetration test.",
+          "sources": [
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/readme/what-is-cortex-xpanse",
+            "https://cortex-docs.paloaltonetworks.com/cortex-xpanse/attack-surface-testing",
+            "https://www.paloaltonetworks.com/blog/security-operations/confirm-attack-surface-vulnerabilities-with-cortex-xpanse-attack-surface-testing/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bitsight",
+      "name": "Bitsight Attack Surface Intelligence",
+      "short_name": "Bitsight",
+      "kind": "EASM + threat intelligence",
+      "url": "https://www.bitsight.com/products/attack-surface-intelligence",
+      "sources": [
+        "https://www.bitsight.com/products/attack-surface-intelligence",
+        "https://www.bitsight.com/security-ratings"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "ASI is documented as discovering and mapping domains, subdomains, IPs, hosts, certificates, software, CVEs, cloud storage, and exposed services.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "port_service_scan": {
+          "status": "partial",
+          "note": "Exposed services are a documented asset type. Port-scan method and scope are not clearly described in the pages reviewed.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "partial",
+          "note": "CVEs are auto-attributed to affected assets and prioritised with a Dynamic Vulnerability Exploitability (DVE) score. A crawler-and-payload DAST engine is not clearly described.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "Certificates are a documented inventoried asset type.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "Domains and subdomains are documented discovery types in the continuous asset map.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Shadow IT and unsanctioned assets across AWS, Azure, GCP, and SaaS, plus cloud storage, are documented. This is external discovery, not a clearly documented in-account CSPM suite.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "Threat intelligence from the clear, deep, and dark web, including underground forums, is documented. Source-repository secret scanning is not clearly described.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Bitsight ASI is documented as continuous discovery and mapping of the external attack surface, with business-criticality scoring and subsidiary/M&A mapping.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "The product fuses asset discovery with AI-curated threat intelligence from the deep, dark, and clear web (the page cites 1,500+ underground forums and marketplaces and 7M+ intelligence items curated daily).",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous discovery and real-time (sub-one-minute) enrichment of alerts are documented.",
+          "sources": [
+            "https://www.bitsight.com/products/attack-surface-intelligence"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe attack-surface intelligence and ratings, not a penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "cycognito",
+      "name": "CyCognito",
+      "short_name": "CyCognito",
+      "kind": "EASM + active validation",
+      "url": "https://www.cycognito.com/platform/attack-surface-management.php",
+      "sources": [
+        "https://www.cycognito.com/platform/attack-surface-management.php",
+        "https://www.cycognito.com/platform/integrations.php",
+        "https://www.cycognito.com/solutions/ctem.php"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Zero-input discovery from the organisation name is documented, including shadow IT, acquired infrastructure, and forgotten services, via a global reconnaissance network.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "port_service_scan": {
+          "status": "unknown",
+          "note": "External-footprint mapping is documented; port-scan scope is not clearly described in the pages reviewed."
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Continuous active security tests and 'continuous AI pentesting' are documented, including abandoned assets, authentication bypass, and OWASP issues, with exploitability validation.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Discovery is documented as covering cloud, SaaS, APIs, web apps, and AI infrastructure from the outside. Credentialed in-account CSPM is not clearly described.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "partial",
+          "note": "APIs are listed among discovered and tested external asset types. A dedicated API-spec-driven scanning product is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "CyCognito documents unseeded external-asset discovery, graph-based attribution to subsidiaries, brands, and business units, and risk prioritisation.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "A 60,000-node global network mapping the footprint from the organisation name alone, without seed data or IP lists, is documented.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Continuous discovery and continuous active validation as the surface changes are documented.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "partial",
+          "note": "The platform markets continuous AI pentesting and active exploitability validation across the external footprint. It is not documented in the pages reviewed as a classic signed, human-led engagement with a customer-written scope, though testing is performed on the customer's attributed assets.",
+          "sources": [
+            "https://www.cycognito.com/platform/attack-surface-management.php"
+          ]
+        }
+      }
+    },
+    {
+      "id": "runzero",
+      "name": "runZero",
+      "short_name": "runZero",
+      "kind": "asset inventory + exposure management",
+      "url": "https://www.runzero.com/platform/",
+      "sources": [
+        "https://www.runzero.com/platform/",
+        "https://help.runzero.com/docs/what-is-runzero/",
+        "https://help.runzero.com/docs/gathering-data/",
+        "https://help.runzero.com/docs/discovering-assets/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "unknown",
+          "note": "The platform inventories assets across internal and external surfaces; a specific subdomain-enumeration method is not clearly described in the pages reviewed."
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Unauthenticated active network scanning and service fingerprinting are core documented capabilities, described as safe for IT, OT, and IoT, alongside always-on passive discovery.",
+          "sources": [
+            "https://www.runzero.com/platform/",
+            "https://help.runzero.com/docs/what-is-runzero/",
+            "https://help.runzero.com/docs/discovering-assets/"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "no",
+          "note": "runZero is documented as an asset-inventory and exposure-management platform that goes beyond CVEs via fingerprinting and integrations. It is not documented as a web DAST or application vulnerability scanner."
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Service fingerprinting may include TLS services; dedicated TLS posture testing is not clearly described in the pages reviewed."
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Cloud integrations and visibility across cloud assets are documented as part of a unified inventory. A full in-account CSPM engine is not clearly described.",
+          "sources": [
+            "https://www.runzero.com/platform/"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "The platform is documented as covering internal and external attack-surface visibility across IT, OT, IoT, mobile, and cloud, without agents, credentials, or appliances.",
+          "sources": [
+            "https://www.runzero.com/platform/"
+          ]
+        },
+        "passive_osint": {
+          "status": "partial",
+          "note": "Always-on passive traffic/PCAP discovery is documented (on-network). External OSINT collection is not clearly described in the pages reviewed.",
+          "sources": [
+            "https://www.runzero.com/platform/",
+            "https://help.runzero.com/docs/gathering-data/"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Always-on passive discovery, recurring active scans, and continuous inventory updates are documented.",
+          "sources": [
+            "https://www.runzero.com/platform/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Public materials reviewed describe discovery and exposure management, not a penetration-testing engagement product."
+        }
+      }
+    },
+    {
+      "id": "xbow",
+      "name": "XBOW",
+      "short_name": "XBOW",
+      "kind": "autonomous application pentest",
+      "url": "https://xbow.com/platform",
+      "sources": [
+        "https://xbow.com/platform",
+        "https://docs.xbow.com/console/get-started/trust-and-safety/",
+        "https://docs.xbow.com/console/reference/scope-configuration/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "no",
+          "note": "XBOW is documented as testing web applications and APIs you point it at (with a target list and optional onboarding help). It is not documented as an organisation-wide subdomain-enumeration or ASM product."
+        },
+        "port_service_scan": {
+          "status": "no",
+          "note": "Not documented as a port or service scanner in the official pages reviewed."
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Autonomous agents discover endpoints, map auth flows, chain and exploit vulnerabilities in web applications, and prove findings with a working exploit, then re-test fixes.",
+          "sources": [
+            "https://xbow.com/platform"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented as a TLS posture scanner in the pages reviewed."
+        },
+        "dns": {
+          "status": "no",
+          "note": "Not documented as a DNS-posture product in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "no",
+          "note": "Not documented as a cloud-posture or CSPM product in the official pages reviewed."
+        },
+        "container_iac": {
+          "status": "no",
+          "note": "Not documented as a container or IaC scanner in the official pages reviewed. Source code may be given as context for application testing."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "Web applications and APIs, authenticated and unauthenticated, are a documented test target; API specs can be provided as context.",
+          "sources": [
+            "https://xbow.com/platform"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "no",
+          "note": "The product tests a defined application portfolio, not an unseeded organisation attack-surface inventory."
+        },
+        "passive_osint": {
+          "status": "no",
+          "note": "Not documented as a passive OSINT or threat-intelligence collection product."
+        },
+        "continuous_monitoring": {
+          "status": "partial",
+          "note": "Assessments can run autonomously, continuously, or on demand, including when applications change and via API/pipeline triggers. This is continuous application testing, not ASM-style asset monitoring.",
+          "sources": [
+            "https://xbow.com/platform"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "yes",
+          "note": "XBOW is documented as a scoped, governed autonomous penetration-testing platform: the customer sets scope, impact level, and windows; actions are logged; a safety judge reviews actions; production-safe checks are claimed; findings are validated before they surface.",
+          "sources": [
+            "https://xbow.com/platform",
+            "https://docs.xbow.com/console/get-started/trust-and-safety/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hadrian",
+      "name": "Hadrian",
+      "short_name": "Hadrian",
+      "kind": "ASM (Atlas) + agentic pentest (Nova)",
+      "url": "https://hadrian.io/products/hadrian-platform",
+      "sources": [
+        "https://hadrian.io/products/hadrian-platform",
+        "https://hadrian.io/products/atlas",
+        "https://hadrian.io/solutions/agentic-penetration-testing"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "yes",
+          "note": "Atlas is documented as continuously discovering domains, DNS, IPs, certificates, cloud, and apps on the internet-facing surface.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Event-driven testing is documented as triggering when a new subdomain or opened port is seen. Service-point discovery is part of Atlas.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Atlas validates exposures and is documented as reasoning about application behaviour and chaining weaknesses, then trying to exploit them. Nova runs deeper web-app and API pentests.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "Certificates are a documented Atlas discovery type.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "DNS is a documented Atlas discovery type.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Cloud services are a documented Atlas discovery type (external view). Credentialed in-account CSPM is not clearly described.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "Nova is documented as AI penetration testing for web applications and APIs, including authenticated roles, business logic, authorization/IDOR, and related issues.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform",
+            "https://hadrian.io/solutions/agentic-penetration-testing"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "yes",
+          "note": "Atlas is documented as continuous external attack-surface management: live inventory, change-triggered tests, and CVE-triggered tests.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform",
+            "https://hadrian.io/products/atlas"
+          ]
+        },
+        "passive_osint": {
+          "status": "yes",
+          "note": "Passive scans are documented as running every hour, with event-driven testing when a new asset or change is detected.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "yes",
+          "note": "Atlas is documented as running continuously and never stopping, with hourly passive scans and tests on change or new CVEs.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "yes",
+          "note": "Nova is documented as on-demand agentic pentesting of a chosen application, with visible reasoning and request/response evidence, and with Hadrian's offensive security team checking findings before they are marked proven.",
+          "sources": [
+            "https://hadrian.io/products/hadrian-platform"
+          ]
+        }
+      }
+    },
+    {
+      "id": "runsybil",
+      "name": "RunSybil",
+      "short_name": "RunSybil",
+      "kind": "autonomous application pentest",
+      "url": "https://www.runsybil.com/platform",
+      "sources": [
+        "https://www.runsybil.com/platform",
+        "https://www.runsybil.com/blog/introducing-continuous-coverage-test-every-change-with-sybil"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "no",
+          "note": "Sybil is documented as testing a scoped web/API application. It is not documented as an organisation-wide subdomain-enumeration product."
+        },
+        "port_service_scan": {
+          "status": "no",
+          "note": "Not documented as a port or service scanner in the official pages reviewed."
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Specialised agents test authentication, business logic, injection, access control, and client-side issues, and chain findings into exploit paths, with a multi-stage validation pipeline.",
+          "sources": [
+            "https://www.runsybil.com/platform"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented as a TLS posture scanner in the pages reviewed."
+        },
+        "dns": {
+          "status": "no",
+          "note": "Not documented as a DNS-posture product in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "no",
+          "note": "Not documented as a cloud-posture or CSPM product in the official pages reviewed."
+        },
+        "container_iac": {
+          "status": "no",
+          "note": "White-box mode can use source code for application context. A container/IaC scanning product is not documented."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "Sybil is documented as testing the web and API attack surface, including authenticated functionality and access control. Grey-box mode can use API docs.",
+          "sources": [
+            "https://www.runsybil.com/platform"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "no",
+          "note": "The product maps a given application's attack surface, not an unseeded organisation inventory."
+        },
+        "passive_osint": {
+          "status": "no",
+          "note": "Not documented as a passive OSINT or threat-intelligence collection product."
+        },
+        "continuous_monitoring": {
+          "status": "partial",
+          "note": "Continuous Coverage is documented: watching code and live-app changes, with scheduled or on-demand tests and optional human review of test plans. This is continuous application testing, not ASM-style asset monitoring.",
+          "sources": [
+            "https://www.runsybil.com/platform"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "yes",
+          "note": "Sybil is documented as an autonomous offensive-security system you scope like a third-party pentest (black-, grey-, or white-box), with logged actions, validated findings, and auditor-oriented reporting.",
+          "sources": [
+            "https://www.runsybil.com/platform"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nodezero",
+      "name": "Horizon3 NodeZero",
+      "short_name": "NodeZero",
+      "kind": "autonomous pentest platform",
+      "url": "https://horizon3.ai/nodezero/",
+      "sources": [
+        "https://horizon3.ai/nodezero/",
+        "https://docs.horizon3.ai/portal/test_types/",
+        "https://docs.horizon3.ai/portal/features/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "partial",
+          "note": "An External test is documented as discovering and testing vulnerable external-facing assets, and tests can be customised with OSINT. A dedicated subdomain-enumeration product is not clearly described.",
+          "sources": [
+            "https://horizon3.ai/nodezero/",
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "port_service_scan": {
+          "status": "yes",
+          "note": "Segmentation testing enumerates IPs, ports, services, and applications within the network. Internal and external pentests also discover services as they chain weaknesses.",
+          "sources": [
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "A WebApp test is a documented operation type, alongside broader autonomous pentests that safely exploit discovered weaknesses.",
+          "sources": [
+            "https://docs.horizon3.ai/portal/test_types/",
+            "https://horizon3.ai/nodezero/"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated TLS posture scanner in the pages reviewed."
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "yes",
+          "note": "Documented cloud operations include AWS tests (privileged role), Azure Cloud tests, Entra ID Hybrid tests, and Kubernetes tests.",
+          "sources": [
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "container_iac": {
+          "status": "partial",
+          "note": "Kubernetes pentest is a documented operation (cluster security controls and vulnerabilities). IaC source scanning is not clearly described.",
+          "sources": [
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "Weak, breached, and reused Active Directory passwords are a documented audit. Source-repository secret scanning is not clearly described.",
+          "sources": [
+            "https://horizon3.ai/nodezero/",
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "api_security": {
+          "status": "unknown",
+          "note": "WebApp testing is documented; a dedicated API-spec-driven product is not clearly described in the pages reviewed."
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "partial",
+          "note": "External tests discover public-facing assets, and segmentation tests enumerate an internal surface. NodeZero is documented as an autonomous pentest platform rather than a continuous EASM inventory product.",
+          "sources": [
+            "https://horizon3.ai/nodezero/",
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "passive_osint": {
+          "status": "partial",
+          "note": "OSINT is documented as an optional customisation when launching a test.",
+          "sources": [
+            "https://horizon3.ai/nodezero/"
+          ]
+        },
+        "continuous_monitoring": {
+          "status": "partial",
+          "note": "Tests can be scheduled to run repeatedly (including daily) from the portal or CLI, with 1-Click Verify after fixes. This is scheduled autonomous testing, not always-on ASM monitoring.",
+          "sources": [
+            "https://horizon3.ai/nodezero/",
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "yes",
+          "note": "NodeZero is documented as autonomous penetration testing of internal, external, cloud, Kubernetes, identity, and web-app environments, with customer-controlled setup, safe-execution defaults, proof of exploitation, and fix verification.",
+          "sources": [
+            "https://horizon3.ai/nodezero/",
+            "https://docs.horizon3.ai/portal/test_types/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pentera",
+      "name": "Pentera",
+      "short_name": "Pentera",
+      "kind": "automated security validation",
+      "url": "https://pentera.io/pentera-platform/",
+      "sources": [
+        "https://pentera.io/pentera-platform/",
+        "https://pentera.io/solution/automated-pentesting/",
+        "https://pentera.io/pentera-apps/",
+        "https://pentera.io/pentera-cloud/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "unknown",
+          "note": "Pentera Surface tests internet-facing assets. A specific subdomain-enumeration method is not clearly described in the pages reviewed."
+        },
+        "port_service_scan": {
+          "status": "partial",
+          "note": "Core and Surface validate attack paths across internal networks and internet-facing systems. A standalone port-scan inventory product is not clearly described.",
+          "sources": [
+            "https://pentera.io/pentera-platform/"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Pentera Apps is documented as agentic pentesting of web applications, APIs, and business logic, including authenticated workflows and access controls, with deterministic exploitability checks. Surface tests web applications among internet-facing systems.",
+          "sources": [
+            "https://pentera.io/pentera-platform/",
+            "https://pentera.io/pentera-apps/"
+          ]
+        },
+        "tls": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated TLS posture scanner in the pages reviewed."
+        },
+        "dns": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "cloud_posture": {
+          "status": "yes",
+          "note": "Pentera Cloud is documented as testing cloud-native attacks involving compromised identities and misconfigurations leading to compromise of cloud resources.",
+          "sources": [
+            "https://pentera.io/pentera-platform/",
+            "https://pentera.io/pentera-cloud/"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Cloud testing is documented; container image or IaC source scanning is not clearly described in the pages reviewed."
+        },
+        "secrets": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "Pentera Apps is documented as testing APIs and business logic as well as web applications.",
+          "sources": [
+            "https://pentera.io/pentera-platform/",
+            "https://pentera.io/pentera-apps/"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "asm": {
+          "status": "partial",
+          "note": "Surface covers internet-facing assets, but the product is documented as a security-validation / automated-pentest platform rather than a continuous EASM inventory product.",
+          "sources": [
+            "https://pentera.io/pentera-platform/"
+          ]
+        },
+        "passive_osint": {
+          "status": "unknown",
+          "note": "Not clearly documented in the official pages reviewed."
+        },
+        "continuous_monitoring": {
+          "status": "partial",
+          "note": "On-demand, scheduled, and (per platform materials) natural-language-triggered tests, plus automated revalidation after fixes, are documented. This is recurring adversarial testing, not ASM-style asset monitoring.",
+          "sources": [
+            "https://pentera.io/pentera-platform/"
+          ]
+        },
+        "authorized_pentest": {
+          "status": "yes",
+          "note": "The platform is documented as automated, scoped, throttled, auditable testing in production, with customer-controlled guardrails, impact limits, emergency-stop controls, and full audit logs.",
+          "sources": [
+            "https://pentera.io/pentera-platform/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nuclei",
+      "name": "Nuclei (ProjectDiscovery)",
+      "short_name": "Nuclei",
+      "kind": "open-source vulnerability scanner",
+      "url": "https://docs.projectdiscovery.io/opensource/nuclei/overview",
+      "sources": [
+        "https://docs.projectdiscovery.io/opensource/nuclei/overview",
+        "https://github.com/projectdiscovery/nuclei",
+        "https://github.com/projectdiscovery/nuclei-templates"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "no",
+          "note": "Nuclei is a template-driven vulnerability scanner you point at targets. Subdomain enumeration is not a documented core Nuclei feature (other ProjectDiscovery tools exist separately)."
+        },
+        "port_service_scan": {
+          "status": "partial",
+          "note": "Templates can target network/TCP and infrastructure issues, and targets can include IP ranges. Nuclei is not documented as a general-purpose port scanner.",
+          "sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+          ]
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Official docs describe a large community template library for web-application and other vulnerabilities, including known CVEs and misconfigurations, with optional authentication and custom templates.",
+          "sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+          ]
+        },
+        "tls": {
+          "status": "yes",
+          "note": "SSL is a documented template protocol alongside HTTP, DNS, TCP, and others.",
+          "sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+          ]
+        },
+        "dns": {
+          "status": "yes",
+          "note": "DNS is a documented scan protocol and use case.",
+          "sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+          ]
+        },
+        "cloud_posture": {
+          "status": "partial",
+          "note": "Cloud-security scanning for misconfigurations is documented as an alpha use case.",
+          "sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+          ]
+        },
+        "container_iac": {
+          "status": "unknown",
+          "note": "Not clearly documented as a first-class container/IaC scanner in the overview pages reviewed."
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "Community templates can detect exposed panels, keys, or misconfigurations; a dedicated secrets-scanning product is not what the overview describes."
+        },
+        "api_security": {
+          "status": "partial",
+          "note": "API security testing is documented as an alpha use case.",
+          "sources": [
+            "https://docs.projectdiscovery.io/opensource/nuclei/overview"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated feature in the pages reviewed."
+        },
+        "asm": {
+          "status": "no",
+          "note": "Nuclei is a scanner, not an attack-surface management inventory platform. ProjectDiscovery Cloud adds reporting and ticketing, but the open-source engine is not documented as ASM."
+        },
+        "passive_osint": {
+          "status": "no",
+          "note": "Nuclei probes targets with templates. It is not a passive OSINT collection platform."
+        },
+        "continuous_monitoring": {
+          "status": "no",
+          "note": "Scheduling or CI integration can be built by the operator. Continuous monitoring is not a built-in product capability of the open-source scanner."
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "Nuclei is a scanner often used inside assessments. It is not itself a scoped penetration-testing platform."
+        }
+      }
+    },
+    {
+      "id": "owasp-zap",
+      "name": "OWASP ZAP",
+      "short_name": "OWASP ZAP",
+      "kind": "open-source DAST proxy",
+      "url": "https://www.zaproxy.org/docs/desktop/start/features/",
+      "sources": [
+        "https://www.zaproxy.org/docs/desktop/start/features/",
+        "https://www.zaproxy.org/docs/docker/api-scan/",
+        "https://www.zaproxy.org/docs/docker/",
+        "https://www.zaproxy.org/docs/desktop/addons/openapi-support/"
+      ],
+      "capabilities": {
+        "subdomain_enum": {
+          "status": "no",
+          "note": "ZAP is a web-app DAST proxy. Organisation-wide subdomain enumeration is not a documented feature."
+        },
+        "port_service_scan": {
+          "status": "no",
+          "note": "Not documented as a network port scanner in the official feature list reviewed."
+        },
+        "web_vuln_scan": {
+          "status": "yes",
+          "note": "Official features include active scan, passive scan, spider, authentication, scan policies, and automation for dynamic testing of web applications.",
+          "sources": [
+            "https://www.zaproxy.org/docs/desktop/start/features/"
+          ]
+        },
+        "tls": {
+          "status": "partial",
+          "note": "ZAP inspects HTTP/HTTPS traffic and can raise HTTPS-related alerts; it is not documented as a dedicated TLS cipher/protocol laboratory comparable to testssl.sh or SSL Labs."
+        },
+        "dns": {
+          "status": "no",
+          "note": "Not documented as a DNS-posture tool in the official feature list reviewed."
+        },
+        "cloud_posture": {
+          "status": "no",
+          "note": "Not documented as a cloud-posture or CSPM tool."
+        },
+        "container_iac": {
+          "status": "no",
+          "note": "Not documented as a container or IaC scanner."
+        },
+        "secrets": {
+          "status": "partial",
+          "note": "Passive scanning can flag some sensitive information in observed traffic or pages. It is not a source-repository secrets scanner."
+        },
+        "api_security": {
+          "status": "yes",
+          "note": "ZAP Docker API Scan imports OpenAPI, SOAP, or GraphQL definitions and runs an API-tuned active scan; OpenAPI add-on support includes authenticated imports.",
+          "sources": [
+            "https://www.zaproxy.org/docs/docker/api-scan/",
+            "https://www.zaproxy.org/docs/desktop/addons/openapi-support/"
+          ]
+        },
+        "waf_cdn_detect": {
+          "status": "unknown",
+          "note": "Not clearly documented as a dedicated WAF/CDN detection feature in the pages reviewed."
+        },
+        "asm": {
+          "status": "no",
+          "note": "ZAP is a DAST tool, not an attack-surface management inventory platform."
+        },
+        "passive_osint": {
+          "status": "no",
+          "note": "Not documented as a passive OSINT collection platform."
+        },
+        "continuous_monitoring": {
+          "status": "no",
+          "note": "Automation and CI can be set up by the operator. Continuous monitoring is not a built-in SaaS product capability."
+        },
+        "authorized_pentest": {
+          "status": "no",
+          "note": "ZAP is a testing tool commonly used in authorized assessments. It is not itself a penetration-testing engagement platform."
+        }
+      }
+    }
+  ],
+  "observations": {
+    "where_catalogue_is_broader": [
+      "Aggressive.ai publishes an inspectable catalogue of 153 named open-source tools (143 in the automatic verified-owner scan, 10 gated). The commercial platforms reviewed typically document proprietary engines or undisclosed tool combinations, not a public list of this size.",
+      "TLS posture in the automatic catalogue includes eight dedicated tools (testssl.sh, SSLyze, sslscan, tlsx, Cert Spotter, SSL Labs, MDN HTTP Observatory, and related checks). Several ASM platforms document certificate inventory or expiry only.",
+      "Dedicated WAF/CDN detection (wafw00f and cdncheck) is in the automatic catalogue. Most commercial pages reviewed do not clearly document an equivalent dedicated detector.",
+      "The container/IaC and secrets catalogues are broad (17 and 8 tools) when the owner provides source, image, or repository context. Many EASM platforms do not document this class of check at all — though those tools do not run in a context-free external scan."
+    ],
+    "where_competitors_lead": [
+      "Managed continuous monitoring: Intruder, Detectify, Attaxion, Halo Security, UpGuard, Censys, Microsoft Defender EASM, CrowdStrike, Cortex Xpanse, Bitsight, CyCognito, and Hadrian Atlas document always-on or frequently scheduled discovery and change detection. Aggressive.ai documents on-demand public and full scans only.",
+      "Internet-wide or full-port discovery: Censys documents mapping across all 65,535 ports; Cortex Xpanse documents continuous IPv4-internet scanning. Detectify documents around 8,500 ports per IP. Aggressive.ai limits automatic port checks to a short list on a verified host (80, 443, 8080, 8443).",
+      "Organisation-wide ASM and attribution: Microsoft Defender EASM, CrowdStrike, Cortex Xpanse, Censys, CyCognito, Bitsight, and others document unseeded or recursively attributed inventories (subsidiaries, shadow IT, M&A). Aggressive.ai focuses on a host the user has proven they own.",
+      "Proprietary threat intelligence and leak sources: Bitsight documents dark-web and underground-forum intelligence; UpGuard and Halo Security document dark-web and leaked-credential monitoring; CrowdStrike documents adversary intelligence; Censys documents the Internet Map and ARC. Aggressive.ai's automatic intel is a limited public-IP enrichment (ipsum) plus KEV/OSV lookups.",
+      "Authenticated, payload-based DAST: Detectify Application Scanning and Intruder document crawling, fuzzing, and authenticated application or API scanning as product features. Aggressive.ai's automatic scan does not send injection payloads.",
+      "Platform-scale authorized or autonomous pentesting: XBOW, Hadrian Nova, RunSybil, NodeZero, and Pentera document scoped autonomous or agentic pentest platforms (and Halo Security documents human pentest services). Aggressive.ai's Advanced Pentest is a permission-only, human-run engagement over 10 catalogued tools, not a continuous autonomous pentest platform.",
+      "Turnkey cloud, identity, OT/IoT, or internal-network coverage: NodeZero, Pentera, runZero, and CrowdStrike document these as product areas. Aggressive.ai's cloud, Kubernetes, and IaC tools skip unless the owner provides context, and there is no documented OT or internal-network product."
+    ]
+  }
+}

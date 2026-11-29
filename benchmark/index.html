@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Capability benchmark · Aggressive.ai</title>
+  <meta name="description" content="A dated, source-cited capability matrix of Aggressive.ai’s existing 153-tool catalogue against publicly documented features of major ASM, EASM, and pentest platforms. Not a ranking.">
+  <link rel="canonical" href="https://blockchains.github.io/aggressive/benchmark/">
+  <meta name="theme-color" content="#07080C">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aggressive.ai">
+  <meta property="og:title" content="Capability benchmark · Aggressive.ai">
+  <meta property="og:description" content="A dated, source-cited capability matrix of Aggressive.ai’s existing 153-tool catalogue against publicly documented features of major ASM, EASM, and pentest platforms. Not a ranking.">
+  <meta property="og:url" content="https://blockchains.github.io/aggressive/benchmark/">
+  <meta property="og:image" content="https://blockchains.github.io/aggressive/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Capability benchmark · Aggressive.ai">
+  <meta name="twitter:description" content="A dated, source-cited capability matrix of Aggressive.ai’s existing 153-tool catalogue against publicly documented features of major ASM, EASM, and pentest platforms. Not a ranking.">
+  <meta name="twitter:image" content="https://blockchains.github.io/aggressive/og.jpg">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Capability benchmark · Aggressive.ai","url":"https://blockchains.github.io/aggressive/benchmark/","description":"A dated, source-cited capability matrix of Aggressive.ai’s existing 153-tool catalogue against publicly documented features of major ASM, EASM, and pentest platforms. Not a ranking."},{"@type":"Organization","name":"Aggressive.ai","url":"https://aggressive.ai/","logo":"https://blockchains.github.io/aggressive/favicon.svg"}]}</script>
+  <style>
+    .bench-legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin: 1rem 0 0; font-size: 0.875rem; color: var(--muted); }
+    .bench-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .st { display: inline-block; font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.2rem 0.4rem; border-radius: 4px; border: 1px solid var(--line); }
+    .st-yes { color: #8fe3b0; border-color: #2e6b48; background: #10281a; }
+    .st-partial { color: #e6c36a; border-color: #6b5420; background: #2a210c; }
+    .st-no { color: #9aa3b2; border-color: var(--line); background: transparent; }
+    .st-unknown { color: #7a8494; border-color: var(--line); background: #12151c; }
+    .bench-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); }
+    table.bench { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
+    table.bench th, table.bench td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 0.55rem 0.6rem; vertical-align: middle; text-align: center; }
+    table.bench th { font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: #0b0d12; }
+    table.bench thead th { position: sticky; top: 0; z-index: 2; }
+    table.bench th.cap, table.bench td.cap { text-align: left; position: sticky; left: 0; z-index: 3; background: #0b0d12; min-width: 11.5rem; max-width: 14rem; font-weight: 500; color: var(--text, #e8eaef); }
+    table.bench thead th.cap { z-index: 4; }
+    table.bench th.product { min-width: 6.4rem; max-width: 7.5rem; white-space: normal; line-height: 1.25; }
+    table.bench th.ours, table.bench td.ours { background: #10181a; }
+    table.bench thead th.ours { z-index: 2; }
+    table.bench td.ours { border-left: 1px solid rgba(80, 200, 160, 0.25); border-right: 1px solid rgba(80, 200, 160, 0.25); }
+    table.bench tbody tr:hover td { background: rgba(255,255,255,0.02); }
+    table.bench tbody tr:hover td.cap { background: #12151c; }
+    table.bench tbody tr:hover td.ours { background: #152226; }
+    table.bench button.cell { all: unset; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-width: 4.6rem; min-height: 1.6rem; border-radius: 4px; }
+    table.bench button.cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .bench-detail { margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); min-height: 4rem; }
+    .bench-detail h2 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+    .bench-detail p { margin: 0.35rem 0; color: var(--muted); }
+    .bench-detail ul { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+    .bench-detail a { word-break: break-all; }
+    .obs { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+    @media (min-width: 880px) { .obs { grid-template-columns: 1fr 1fr; } }
+    .obs article { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--glass); }
+    .obs h2 { font-size: 1.05rem; margin: 0 0 0.6rem; }
+    .obs ul { margin: 0; padding-left: 1.1rem; color: var(--muted); display: grid; gap: 0.55rem; }
+    .counts { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin: 1rem 0 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    .source-list { columns: 1; gap: 1.5rem; margin: 0.75rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.875rem; }
+    @media (min-width: 720px) { .source-list { columns: 2; } }
+    .source-list li { break-inside: avoid; margin: 0 0 0.45rem; }
+    #bench-error { color: #e08a8a; }
+  </style>
+</head>
+<body class="grid-fade">
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>
+      <span class="brand-name">AGGRESSIVE.AI</span>
+      <span class="brand-tag">Threat intel + surface testing</span>
+    </span>
+  </a>
+  <div class="header-right">
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html">Scan</a>
+      <a class="nav-demo" href="../demo/">Watch the live demo</a>
+      <a href="../tools.html">Tools</a>
+      <a href="../coverage.html">Coverage</a>
+      <a href="../pentest/">Pentest</a>
+      <a href="../compare.html">Compare</a>
+      <a href="./" aria-current="page">Benchmark</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../msp.html">MSP</a>
+      <a href="../login.html">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Capability benchmark</p>
+  <h1 class="glow">What the public record actually says.</h1>
+  <p class="lede">This is a capability matrix, not a ranking. Cells for other platforms are filled only from official product, documentation, or help pages reviewed on <strong>29 November 2026 (Europe/London)</strong>. Where a capability is not clearly documented, the cell is <strong>unknown</strong> — it is not a hidden no, and it is not inferred. Aggressive.ai cells come from the existing catalogue in this repository and the published Advanced Pentest authorization flow. No tools were added for this page.</p>
+
+  <p class="notice" id="catalogue-note">Loading catalogue counts…</p>
+  <div class="counts" id="catalogue-counts" hidden></div>
+
+  <div class="bench-legend" aria-label="Status legend">
+    <span><i class="st st-yes">Yes</i> Documented as a product capability</span>
+    <span><i class="st st-partial">Partial</i> Documented, but limited in depth or scope</span>
+    <span><i class="st st-no">No</i> Official materials indicate it is not offered</span>
+    <span><i class="st st-unknown">Unknown</i> Not clearly documented in the pages reviewed</span>
+  </div>
+
+  <p id="bench-error" class="notice" hidden></p>
+  <div class="bench-scroll" id="bench-scroll" hidden>
+    <table class="bench" id="bench-table">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="disclaimer">Click or focus a cell to read the note and cited sources. This table is wide on purpose; scroll horizontally to compare vendors.</p>
+
+  <div class="bench-detail" id="bench-detail" hidden>
+    <p class="disclaimer" style="margin:0">Select a cell in the matrix for the note and sources behind it.</p>
+  </div>
+
+  <div class="obs" id="observations" hidden></div>
+
+  <section class="section-block" aria-labelledby="method-title">
+    <p class="eyebrow">Methodology</p>
+    <h2 id="method-title">Based on public documentation as of 29 November 2026.</h2>
+    <p id="method-summary" class="lede"></p>
+    <ul id="method-limits" class="cannot-list"></ul>
+    <h2>Sources cited</h2>
+    <p class="disclaimer">Every competitor URL below was used to fill that vendor’s cells. Aggressive.ai also cites <a href="../data/tools.json">data/tools.json</a>, <a href="../data/coverage.json">data/coverage.json</a>, and <a href="../docs/pentest-authorization.md">docs/pentest-authorization.md</a>.</p>
+    <ul class="source-list" id="source-list"></ul>
+  </section>
+
+  <p class="actions">
+    <a class="btn ghost" href="../coverage.html">Coverage matrix</a>
+    <a class="btn ghost" href="../tools.html">Tool catalogue</a>
+    <a class="btn ghost" href="../pentest/">Advanced Pentest</a>
+    <a class="btn ghost" href="../compare.html">Product-shape compare</a>
+  </p>
+  <p class="disclaimer">A quiet result is not proof a host is safe. This comparison does not measure accuracy, false-positive rates, or price, and it does not claim that Aggressive.ai is better than these platforms combined.</p>
+</main>
+
+<footer class="site-footer">
+  <p id="visitors" class="visitors" hidden>Visitors: —</p>
+  <p>A quiet result is not proof a host is safe. Public scans read only what is already public. The full scan runs only on a host you have proven you own.</p>
+  <p>
+    <a href="../terms.html">Terms</a> ·
+    <a href="../tools.html">Tool catalogue</a> ·
+    <a href="../coverage.html">Coverage</a> ·
+    <a href="../pentest/">Advanced Pentest</a> ·
+    <a href="./">Benchmark</a> ·
+    <a href="https://github.com/Blockchains/aggressive">Source</a> ·
+    <a href="https://aggressive.ai">aggressive.ai</a>
+    · © <span id="year">2026</span> Aggressive.ai
+  </p>
+</footer>
+<script src="../assets/js/scan.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+<script src="benchmark.js" defer></script>
+</body>
+</html>
