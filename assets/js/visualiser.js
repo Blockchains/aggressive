@@ -168,17 +168,19 @@ class Visualiser {
 
   _resize() {
     const box = this.canvasWrap.getBoundingClientRect();
-    const side = Math.max(160, Math.min(box.width || 320, box.height || box.width || 320));
-    const cap = this._quality < 1 || box.width <= 480 ? 1 : Math.min(1.5, devicePixelRatio || 1);
-    this.w = Math.max(1, Math.floor(box.width || side));
-    this.h = Math.max(1, Math.floor(box.height || side));
+    const raw = box.width || box.height || 320;
+    // Always render a square framebuffer so the globe is never squashed.
+    const side = Math.max(160, Math.round(raw));
+    const cap = this._quality < 1 || side <= 480 ? 1 : Math.min(1.5, devicePixelRatio || 1);
+    this.w = side;
+    this.h = side;
     this.dpr = cap;
     if (this.renderer) {
       this.renderer.setPixelRatio(this.dpr);
       this.renderer.setSize(this.w, this.h, false);
       if (this.composer) this.composer.setSize(this.w, this.h);
       if (this.labelRenderer) this.labelRenderer.setSize(this.w, this.h);
-      this.camera.aspect = this.w / this.h;
+      this.camera.aspect = 1;
       this.camera.updateProjectionMatrix();
       if (this.bloom) this.bloom.resolution.set(this.w, this.h);
     }
@@ -195,7 +197,7 @@ class Visualiser {
       renderer.setClearColor(BG, 1);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMappingExposure = 1.18;
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(BG, 0.045);
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
@@ -315,7 +317,7 @@ class Visualiser {
 
       const composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));
-      const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.85, 0.55, 0.18);
+      const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 1.15, 0.7, 0.12);
       composer.addPass(bloom);
       const fx = new ShaderPass(FXShader);
       composer.addPass(fx);
@@ -722,19 +724,42 @@ class Visualiser {
   }
 
   _solveLabels() {
-    const labels = this.nodes.map((n) => n.div).filter(Boolean);
-    const rects = labels.map((d) => {
-      const r = d.getBoundingClientRect();
-      return { d, x: r.left, y: r.top, w: r.width, h: r.height };
+    const host = this.canvasWrap.getBoundingClientRect();
+    const cx = host.left + host.width / 2;
+    const cy = host.top + host.height / 2;
+    const labels = [];
+    if (this._coreLabel && this._coreLabel.element) labels.push({ d: this._coreLabel.element, core: true });
+    this.nodes.forEach((n) => { if (n.div) labels.push({ d: n.div, core: false }); });
+    labels.forEach((item) => {
+      const r = item.d.getBoundingClientRect();
+      item.x = r.left; item.y = r.top; item.w = r.width; item.h = r.height;
+      item.ox = 0; item.oy = item.core ? -12 : -8;
     });
-    for (let i = 0; i < rects.length; i++) {
-      for (let j = i + 1; j < rects.length; j++) {
-        const a = rects[i], b = rects[j];
-        if (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y) {
-          b.d.style.transform = "translate(-50%, " + (18 + (j * 5) % 28) + "px)";
+    for (let pass = 0; pass < 8; pass++) {
+      for (let i = 0; i < labels.length; i++) {
+        for (let j = i + 1; j < labels.length; j++) {
+          const a = labels[i], b = labels[j];
+          if (a.x < b.x + b.w + 4 && a.x + a.w + 4 > b.x && a.y < b.y + b.h + 4 && a.y + a.h + 4 > b.y) {
+            const acx = a.x + a.w / 2, acy = a.y + a.h / 2;
+            const bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+            let dx = bcx - acx, dy = bcy - acy;
+            const len = Math.hypot(dx, dy) || 1;
+            const push = (Math.min(a.w, b.w) * 0.22) + 6;
+            if (!b.core) { b.ox += (dx / len) * push; b.oy += (dy / len) * push; b.x += (dx / len) * push; b.y += (dy / len) * push; }
+            if (!a.core) { a.ox -= (dx / len) * push; a.oy -= (dy / len) * push; a.x -= (dx / len) * push; a.y -= (dy / len) * push; }
+          }
         }
       }
     }
+    labels.forEach((item) => {
+      // Keep labels inside the square stage
+      const pad = 4;
+      const nx = Math.min(host.right - pad - item.w, Math.max(host.left + pad, item.x));
+      const ny = Math.min(host.bottom - pad - item.h, Math.max(host.top + pad, item.y));
+      item.ox += nx - item.x;
+      item.oy += ny - item.y;
+      item.d.style.transform = "translate(calc(-50% + " + item.ox.toFixed(1) + "px), calc(-120% + " + item.oy.toFixed(1) + "px))";
+    });
   }
 
   _updateHud(t, dt) {

@@ -189,7 +189,7 @@ button, input, select, textarea { font: inherit; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 .hero-viz { min-width: 0; display: flex; flex-direction: column; }
 .hero-viz .viz-shell { margin-top: 0; }
-.hero-viz .viz-stage { width: min(100%, 72vh, 520px); max-height: min(72vh, 520px); border-radius: var(--radius) var(--radius) 0 0; }
+.hero-viz .viz-stage { width: min(100%, 64vh, 520px); max-height: none; border-radius: var(--radius) var(--radius) 0 0; }
 .hero-viz .viz-hud { padding: var(--s2); }
 .hero-viz .viz-term { height: 7rem; }
 .hero-viz .lanes { max-height: 4.5rem; overflow: auto; }
@@ -427,16 +427,19 @@ pre, .snippet, .token-box {
 .viz-layout { display: flex; flex-direction: column; min-width: 0; }
 .viz-stage {
   position: relative;
-  width: min(100%, 72vh, 640px);
+  width: min(100%, 70vh, 640px);
   aspect-ratio: 1 / 1;
-  height: auto;
-  max-height: min(72vh, 640px);
+  height: auto !important;
+  max-height: none;
   margin-inline: auto;
   overflow: clip;
   background: #05060a;
   touch-action: none;
+  flex: none;
+  align-self: center;
+  justify-self: center;
 }
-.viz-stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: none; }
+.viz-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 .viz-css2d { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .viz-label-layer { position: absolute; inset: 0; pointer-events: none; }
 .viz-label {
@@ -480,7 +483,7 @@ pre, .snippet, .token-box {
 .lane-spark { width: 48px; height: 14px; flex: none; }
 @media (min-width: 481px) {
   .viz-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.78fr); align-items: start; }
-  .viz-stage { width: min(100%, 70vh, 640px); }
+  .viz-stage { width: min(100%, 64vh, 640px); }
 }
 @media (max-width: 480px) {
   .viz-layout { display: flex; flex-direction: column; }
